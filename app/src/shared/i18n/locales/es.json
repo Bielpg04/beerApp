@@ -300,6 +300,11 @@
       "hours_other": "hace {{count}} h",
       "days_one": "hace {{count}} día",
       "days_other": "hace {{count}} días"
+    },
+    "empty": {
+      "title": "Todavía no hay nada por aquí",
+      "message": "Aquí verás las cervezas de tus amigos. Añade algunos o registra la primera.",
+      "findFriends": "Buscar amigos"
     }
   }
 }
