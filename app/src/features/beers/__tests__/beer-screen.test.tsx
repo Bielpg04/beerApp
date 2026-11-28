@@ -18,6 +18,7 @@ const westmalle: Beer = {
   imageUrl: 'https://img/x.jpg',
   styleCode: 'trappist',
   brewery: { name: 'Brouwerij Westmalle', city: 'Westmalle' },
+  pending: false,
 };
 
 async function renderWith(beer: Beer | null) {
@@ -63,6 +64,16 @@ it('copes with a beer that only has a name and a brand', async () => {
 it('shows a country outside Europe by its flag and code', async () => {
   await renderWith({ ...westmalle, country: 'JP' });
   expect(screen.getByText('🇯🇵 JP')).toBeOnTheScreen();
+});
+
+it('marks a beer I added that is pending review', async () => {
+  await renderWith({ ...westmalle, pending: true });
+  expect(screen.getByText(t('beers.new.pending'))).toBeOnTheScreen();
+});
+
+it('does not mark approved beers', async () => {
+  await renderWith(westmalle);
+  expect(screen.queryByText(t('beers.new.pending'))).toBeNull();
 });
 
 it('says so when the beer does not exist', async () => {
