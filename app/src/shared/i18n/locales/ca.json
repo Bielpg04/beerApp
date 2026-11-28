@@ -300,6 +300,11 @@
       "hours_other": "fa {{count}} h",
       "days_one": "fa {{count}} dia",
       "days_other": "fa {{count}} dies"
+    },
+    "empty": {
+      "title": "Encara no hi ha res per aquí",
+      "message": "Aquí veuràs les cerveses dels teus amics. Afegeix-ne alguns o registra la teva primera.",
+      "findFriends": "Busca amics"
     }
   }
 }

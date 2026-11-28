@@ -300,6 +300,11 @@
       "hours_other": "{{count}} h ago",
       "days_one": "{{count}} day ago",
       "days_other": "{{count}} days ago"
+    },
+    "empty": {
+      "title": "Nothing here yet",
+      "message": "Your friends’ beers will show up here. Add some friends or log your first beer.",
+      "findFriends": "Find friends"
     }
   }
 }
