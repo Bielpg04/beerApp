@@ -204,7 +204,8 @@
       "photoGone": "La foto que habías elegido ya no está. Elige otra o sigue sin ella.",
       "discard": "Descarta",
       "discardConfirm": "¿Quieres descartar este registro?",
-      "discardConfirmYes": "Sí, descártalo"
+      "discardConfirmYes": "Sí, descártalo",
+      "tagError": "Alguna de las personas etiquetadas ya no es amiga tuya. Revisa las etiquetas."
     },
     "when": {
       "label": "¿Cuándo?",
@@ -289,6 +290,14 @@
       "unblockConfirm": "¿Quieres desbloquear a @{{username}}?",
       "unblockHint": "Volveréis a veros según la privacidad de cada uno. La amistad no se recupera: hará falta una solicitud nueva.",
       "unblockYes": "Sí, desbloquear"
+    },
+    "tags": {
+      "title": "¿Con quién?",
+      "add": "Etiquetar amigos",
+      "filter": "Busca entre tus amigos",
+      "done": "Hecho",
+      "with": "Con {{names}}",
+      "noFriends": "Todavía no tienes amigos para etiquetar."
     }
   },
   "feed": {

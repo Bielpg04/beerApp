@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
@@ -19,10 +20,13 @@ export function DetailsStep({
   onPublish,
   publishing,
   error,
+  tagPicker,
 }: {
   onPublish: () => void;
   publishing: boolean;
   error: string | null;
+  /** "With whom?", composed by the route (friends belong to another feature). */
+  tagPicker?: ReactNode;
 }) {
   const { t, i18n } = useTranslation();
   const { spacing } = useTheme();
@@ -64,6 +68,8 @@ export function DetailsStep({
         maxLength={500}
         style={{ minHeight: 88, textAlignVertical: 'top', paddingTop: spacing.sm }}
       />
+
+      {tagPicker}
 
       {error ? <Text accessibilityRole="alert">{error}</Text> : null}
       <Button
