@@ -9,7 +9,7 @@ import { Button, EmptyState } from '@/shared/ui';
 
 import { useFeed } from '../api/feed';
 import { PostCard } from '../components/post-card';
-import { ReactionBar } from '../components/reaction-bar';
+import { ReactionsWithList } from '../components/reactions-sheet';
 import type { FeedPost } from '../types';
 
 /** The friends feed: infinite list with pull-to-refresh. */
@@ -59,7 +59,9 @@ function FeedItem({ post }: { post: FeedPost }) {
   return (
     <PostCard
       post={post}
-      footer={<ReactionBar postId={post.id} counts={post.reactionCounts} myReaction={post.myReaction} />}
+      footer={
+        <ReactionsWithList postId={post.id} counts={post.reactionCounts} myReaction={post.myReaction} />
+      }
     />
   );
 }
