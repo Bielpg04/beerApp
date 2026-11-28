@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo, type ReactNode } from 'react';
+import { useMemo } from 'react';
 import { ActivityIndicator, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,15 +9,11 @@ import { Button, EmptyState } from '@/shared/ui';
 
 import { useFeed } from '../api/feed';
 import { PostCard } from '../components/post-card';
+import { ReactionBar } from '../components/reaction-bar';
 import type { FeedPost } from '../types';
 
-export interface FeedScreenProps {
-  /** The bar under each card (reactions), composed by the feature itself or a test. */
-  renderFooter?: (post: FeedPost) => ReactNode;
-}
-
 /** The friends feed: infinite list with pull-to-refresh. */
-export function FeedScreen({ renderFooter }: FeedScreenProps = {}) {
+export function FeedScreen() {
   const { t } = useTranslation();
   const { colors, spacing } = useTheme();
   const feed = useFeed();
@@ -45,7 +41,7 @@ export function FeedScreen({ renderFooter }: FeedScreenProps = {}) {
         testID="feed-list"
         data={posts}
         keyExtractor={(post) => post.id}
-        renderItem={({ item }) => <PostCard post={item} footer={renderFooter?.(item)} />}
+        renderItem={({ item }) => <FeedItem post={item} />}
         contentContainerStyle={{ padding: spacing.lg, gap: spacing.lg }}
         onEndReachedThreshold={0.5}
         onEndReached={() => {
@@ -56,5 +52,14 @@ export function FeedScreen({ renderFooter }: FeedScreenProps = {}) {
         ListFooterComponent={feed.isFetchingNextPage ? <ActivityIndicator /> : undefined}
       />
     </SafeAreaView>
+  );
+}
+
+function FeedItem({ post }: { post: FeedPost }) {
+  return (
+    <PostCard
+      post={post}
+      footer={<ReactionBar postId={post.id} counts={post.reactionCounts} myReaction={post.myReaction} />}
+    />
   );
 }
