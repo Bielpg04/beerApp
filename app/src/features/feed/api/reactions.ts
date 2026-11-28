@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { supabase } from '@/shared/lib/supabase';
 
+import { feedKey } from './feed';
 import type { Author, ReactionType } from '../types';
 
 export const reactionsKey = (postId: string) => ['reactions', postId] as const;
@@ -16,7 +17,7 @@ export function useReact(postId: string) {
     },
     onSuccess: () =>
       Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['feed'] }),
+        queryClient.invalidateQueries({ queryKey: feedKey }),
         queryClient.invalidateQueries({ queryKey: reactionsKey(postId) }),
       ]),
   });
