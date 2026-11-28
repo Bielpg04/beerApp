@@ -7,6 +7,7 @@ export { AuthorLine } from './components/author-line';
 export { BeerHistory } from './components/beer-history';
 export { PostComments } from './components/post-comments';
 export { PostReactions, ReactionsSheet, ReactionsWithList } from './components/reactions-sheet';
+export { MyTag, type MyTagProps } from './components/my-tag';
 export { TaggedPostsLink } from './components/tagged-posts-link';
 export { PostTags, TaggedLine } from './components/tagged-line';
 export { PostCard, type PostCardProps } from './components/post-card';

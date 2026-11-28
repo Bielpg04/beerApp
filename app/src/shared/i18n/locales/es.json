@@ -240,6 +240,12 @@
       "more": "Mostrar más",
       "empty": "Todavía no hay ningún registro.",
       "emptyMine": "Todavía no has registrado ninguna cerveza."
+    },
+    "meToo": {
+      "open": "Yo también estaba → registra la mía",
+      "replaceTitle": "Tienes un registro a medias",
+      "replaceHint": "Si continúas, se sustituirá por el nuevo.",
+      "replaceYes": "Sustituirlo"
     }
   },
   "social": {
@@ -352,7 +358,10 @@
     },
     "tagged": {
       "title": "Dónde me han etiquetado",
-      "empty": "Todavía no te han etiquetado en ningún sitio."
+      "empty": "Todavía no te han etiquetado en ningún sitio.",
+      "remove": "Quitarme la etiqueta",
+      "removeConfirm": "¿Quieres quitarte de este registro?",
+      "removeYes": "Sí, quítame"
     }
   }
 }
