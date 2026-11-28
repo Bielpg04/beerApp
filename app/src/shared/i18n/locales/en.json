@@ -240,6 +240,12 @@
       "more": "Show more",
       "empty": "No posts yet.",
       "emptyMine": "You haven’t logged a beer yet."
+    },
+    "meToo": {
+      "open": "I was there too → log mine",
+      "replaceTitle": "You have a post in progress",
+      "replaceHint": "If you continue, it will be replaced by the new one.",
+      "replaceYes": "Replace it"
     }
   },
   "social": {
@@ -352,7 +358,10 @@
     },
     "tagged": {
       "title": "Where I’ve been tagged",
-      "empty": "Nobody has tagged you yet."
+      "empty": "Nobody has tagged you yet.",
+      "remove": "Remove my tag",
+      "removeConfirm": "Remove yourself from this post?",
+      "removeYes": "Yes, remove me"
     }
   }
 }

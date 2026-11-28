@@ -240,6 +240,12 @@
       "more": "Mostra’n més",
       "empty": "Encara no hi ha cap registre.",
       "emptyMine": "Encara no has registrat cap cervesa."
+    },
+    "meToo": {
+      "open": "Jo també hi era → registra la meva",
+      "replaceTitle": "Tens un registre a mitges",
+      "replaceHint": "Si continues, es substituirà pel nou.",
+      "replaceYes": "Substitueix-lo"
     }
   },
   "social": {
@@ -352,7 +358,10 @@
     },
     "tagged": {
       "title": "On m’han etiquetat",
-      "empty": "Encara no t’han etiquetat enlloc."
+      "empty": "Encara no t’han etiquetat enlloc.",
+      "remove": "Treure’m l’etiqueta",
+      "removeConfirm": "Vols treure’t d’aquest registre?",
+      "removeYes": "Sí, treu-me’n"
     }
   }
 }
