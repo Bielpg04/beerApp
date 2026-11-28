@@ -345,6 +345,10 @@
       "friends": "Friends who’ve had it",
       "times_one": "{{count}} time",
       "times_other": "{{count}} times"
+    },
+    "tags": {
+      "with": "with",
+      "and": "and"
     }
   }
 }

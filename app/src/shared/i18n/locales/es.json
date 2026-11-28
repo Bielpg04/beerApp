@@ -345,6 +345,10 @@
       "friends": "Amigos que la han bebido",
       "times_one": "{{count}} vez",
       "times_other": "{{count}} veces"
+    },
+    "tags": {
+      "with": "con",
+      "and": "y"
     }
   }
 }

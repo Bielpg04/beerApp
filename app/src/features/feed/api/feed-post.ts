@@ -1,6 +1,6 @@
 import type { Serving, VerificationLevel } from '@/features/posts';
 
-import type { FeedPost, ReactionType } from '../types';
+import type { Author, FeedPost, ReactionType } from '../types';
 
 export type FeedPostRow = {
   id: string;
@@ -26,7 +26,14 @@ export type FeedPostRow = {
   reaction_counts: unknown;
   my_reaction: string | null;
   comment_count: number;
+  tagged?: unknown;
 };
+
+type TaggedRow = { id: string; username: string; display_name: string | null; avatar_path: string | null };
+
+export function toAuthor(row: TaggedRow): Author {
+  return { id: row.id, username: row.username, displayName: row.display_name, avatarPath: row.avatar_path };
+}
 
 export function toFeedPost(row: FeedPostRow): FeedPost {
   const counts = (row.reaction_counts ?? {}) as Partial<Record<ReactionType, number>>;
@@ -64,5 +71,6 @@ export function toFeedPost(row: FeedPostRow): FeedPost {
     reactionTotal: Object.values(counts).reduce((sum, n) => sum + (n ?? 0), 0),
     myReaction: (row.my_reaction as ReactionType | null) ?? null,
     commentCount: row.comment_count,
+    tagged: ((row.tagged ?? []) as TaggedRow[]).map(toAuthor),
   };
 }

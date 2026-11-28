@@ -345,6 +345,10 @@
       "friends": "Amics que l’han begut",
       "times_one": "{{count}} vegada",
       "times_other": "{{count}} vegades"
+    },
+    "tags": {
+      "with": "amb",
+      "and": "i"
     }
   }
 }
