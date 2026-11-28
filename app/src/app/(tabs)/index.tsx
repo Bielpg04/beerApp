@@ -1,7 +1,5 @@
-import { useTranslation } from '@/shared/i18n';
-import { EmptyState } from '@/shared/ui';
+import { FeedScreen } from '@/features/feed';
 
-export default function FeedScreen() {
-  const { t } = useTranslation();
-  return <EmptyState emoji="🍻" title={t('tabs.feed')} message={t('common.comingSoon')} />;
+export default function Feed() {
+  return <FeedScreen />;
 }
