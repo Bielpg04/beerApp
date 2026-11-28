@@ -395,5 +395,18 @@
       "removeConfirm": "¿Quieres quitarte de este registro?",
       "removeYes": "Sí, quítame"
     }
+  },
+  "search": {
+    "label": "Buscar",
+    "placeholder": "Personas o cervezas",
+    "tabs": {
+      "all": "Todo",
+      "people": "Personas",
+      "beers": "Cervezas"
+    },
+    "recent": "Recientes",
+    "clearRecent": "Borrar",
+    "hint": "Busca amigos por nombre o @usuario, y cervezas por nombre o marca.",
+    "empty": "No hemos encontrado nada."
   }
 }
