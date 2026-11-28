@@ -328,6 +328,14 @@
       "deleteConfirm": "Delete this comment?",
       "deleteYes": "Yes, delete it",
       "error": "Couldn’t send your comment."
+    },
+    "history": {
+      "mine_one": "You’ve had it {{count}} time",
+      "mine_other": "You’ve had it {{count}} times",
+      "never": "You haven’t had it yet.",
+      "friends": "Friends who’ve had it",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times"
     }
   }
 }
