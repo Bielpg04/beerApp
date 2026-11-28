@@ -901,6 +901,17 @@ export type Database = {
       remove_my_tag: { Args: { post_id: string }; Returns: undefined };
       resolve_beer: { Args: { beer: string }; Returns: string };
       review_beer: { Args: { action: string; beer: string; merge_into?: string }; Returns: undefined };
+      search: {
+        Args: { max?: number; q: string; scope?: string };
+        Returns: {
+          id: string;
+          image: string;
+          kind: string;
+          relationship: string;
+          subtitle: string;
+          title: string;
+        }[];
+      };
       search_beers: {
         Args: { max_results?: number; q: string };
         Returns: {
