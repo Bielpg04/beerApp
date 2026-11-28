@@ -1,0 +1,54 @@
+import { useQuery } from '@tanstack/react-query';
+
+import { supabase } from '@/shared/lib/supabase';
+
+import type { VenueKind } from './venues';
+
+export type VenueDetails = {
+  id: string;
+  name: string;
+  kind: VenueKind;
+  address: string | null;
+  city: string | null;
+  lng: number;
+  lat: number;
+  beers: { id: string; name: string; brand: string; count: number }[];
+  friendPosts: { id: string; beerName: string; authorName: string; createdAt: string }[];
+};
+
+type FriendPostRow = {
+  id: string;
+  beer_name: string;
+  author_username: string;
+  author_display_name: string | null;
+  created_at: string;
+};
+
+export function useVenueDetails(id: string | null) {
+  return useQuery({
+    queryKey: ['venues', 'details', id, 'posts'],
+    enabled: id !== null,
+    queryFn: async (): Promise<VenueDetails | null> => {
+      const { data, error } = await supabase.rpc('venue_details', { venue_id: id! });
+      if (error) throw error;
+      const row = data?.[0];
+      if (!row) return null;
+      return {
+        id: row.id,
+        name: row.name,
+        kind: row.kind as VenueKind,
+        address: row.address,
+        city: row.city,
+        lng: row.lng,
+        lat: row.lat,
+        beers: (row.beers ?? []) as VenueDetails['beers'],
+        friendPosts: ((row.friend_posts ?? []) as FriendPostRow[]).map((p) => ({
+          id: p.id,
+          beerName: p.beer_name,
+          authorName: p.author_display_name ?? p.author_username,
+          createdAt: p.created_at,
+        })),
+      };
+    },
+  });
+}
