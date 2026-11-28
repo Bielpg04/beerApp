@@ -177,6 +177,20 @@
         "too_many_pending": "Tens massa cerveses pendents de revisió.",
         "generic": "No s’ha pogut afegir. Torna-ho a provar."
       }
+    },
+    "review": {
+      "title": "Cerveses per revisar",
+      "empty": "No hi ha cap cervesa pendent.",
+      "forbidden": "Només per a administradors.",
+      "by": "Afegida per @{{username}}",
+      "posts_one": "{{count}} registre",
+      "posts_other": "{{count}} registres",
+      "approve": "Aprova",
+      "reject": "Rebutja",
+      "merge": "Fusiona",
+      "mergeTitle": "Fusiona «{{name}}» amb…",
+      "mergeSearch": "Busca la cervesa bona",
+      "error": "No s’ha pogut desar la revisió."
     }
   },
   "posts": {

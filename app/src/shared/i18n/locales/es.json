@@ -177,6 +177,20 @@
         "too_many_pending": "Tienes demasiadas cervezas pendientes de revisión.",
         "generic": "No se ha podido añadir. Inténtalo de nuevo."
       }
+    },
+    "review": {
+      "title": "Cervezas por revisar",
+      "empty": "No hay ninguna cerveza pendiente.",
+      "forbidden": "Solo para administradores.",
+      "by": "Añadida por @{{username}}",
+      "posts_one": "{{count}} registro",
+      "posts_other": "{{count}} registros",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "merge": "Fusionar",
+      "mergeTitle": "Fusionar «{{name}}» con…",
+      "mergeSearch": "Busca la cerveza correcta",
+      "error": "No se ha podido guardar la revisión."
     }
   },
   "posts": {
