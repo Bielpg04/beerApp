@@ -65,6 +65,7 @@ function BeerDetails({ beer, children }: { beer: Beer; children?: ReactNode }) {
           {beer.name}
         </Text>
         <Text muted>{beer.brand}</Text>
+        {beer.pending ? <Text variant="caption">{t('beers.new.pending')}</Text> : null}
       </View>
 
       <Card>

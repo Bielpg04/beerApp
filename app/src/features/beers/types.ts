@@ -7,6 +7,8 @@ export type Beer = {
   imageUrl: string | null;
   styleCode: string | null;
   brewery: { name: string; city: string | null } | null;
+  /** Added by me and not reviewed yet (nobody else can see it). */
+  pending: boolean;
 };
 
 /** Same shape as supabase/functions/_shared/catalog/types.ts (the beer-lookup response). */

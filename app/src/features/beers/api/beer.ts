@@ -14,7 +14,7 @@ async function fetchBeer(id: string): Promise<Beer | null> {
 
   const { data, error } = await supabase
     .from('beers')
-    .select('id, name, brand, abv, country, image_url, style_code, brewery:breweries(name, city)')
+    .select('id, name, brand, abv, country, image_url, style_code, status, brewery:breweries(name, city)')
     .eq('id', finalId)
     .maybeSingle();
   if (error) throw error;
@@ -29,6 +29,7 @@ async function fetchBeer(id: string): Promise<Beer | null> {
     imageUrl: data.image_url,
     styleCode: data.style_code,
     brewery: data.brewery ? { name: data.brewery.name, city: data.brewery.city } : null,
+    pending: data.status === 'pending',
   };
 }
 
