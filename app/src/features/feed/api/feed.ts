@@ -6,7 +6,8 @@ import type { FeedPost } from '../types';
 import { toFeedPost, type FeedPostRow } from './feed-post';
 
 export const FEED_PAGE_SIZE = 20;
-export const feedKey = ['feed'] as const;
+/** Under ['posts'], so publishing, editing, deleting, friendships and blocks refresh the feed. */
+export const feedKey = ['posts', 'feed'] as const;
 
 type Cursor = { createdAt: string; id: string };
 

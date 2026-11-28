@@ -98,7 +98,7 @@ it('sends a comment and clears the field', async () => {
   expect(rpc).toHaveBeenCalledWith('add_comment', { post_id: 'p1', body: 'Bona!' });
   expect(await screen.findByText('Bona!')).toBeOnTheScreen();
   expect(input.props.value).toBe('');
-  expect(invalidate).toHaveBeenCalledWith({ queryKey: ['feed'] });
+  expect(invalidate).toHaveBeenCalledWith({ queryKey: ['posts', 'feed'] });
 });
 
 it('replies to a comment', async () => {
