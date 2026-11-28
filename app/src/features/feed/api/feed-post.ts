@@ -27,6 +27,8 @@ export type FeedPostRow = {
   my_reaction: string | null;
   comment_count: number;
   tagged?: unknown;
+  venue_id?: string | null;
+  venue_name?: string | null;
 };
 
 type TaggedRow = { id: string; username: string; display_name: string | null; avatar_path: string | null };
@@ -72,5 +74,6 @@ export function toFeedPost(row: FeedPostRow): FeedPost {
     myReaction: (row.my_reaction as ReactionType | null) ?? null,
     commentCount: row.comment_count,
     tagged: ((row.tagged ?? []) as TaggedRow[]).map(toAuthor),
+    venue: row.venue_id && row.venue_name ? { id: row.venue_id, name: row.venue_name } : null,
   };
 }

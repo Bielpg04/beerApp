@@ -61,6 +61,11 @@ function PostDetails({ post, header, actions }: { post: Post; header: ReactNode;
         </Text>
         <Text muted>{post.beer.brand}</Text>
       </Pressable>
+      {post.venue ? (
+        <Text accessibilityRole="link" onPress={() => router.push(`/venue/${post.venue!.id}`)}>
+          {t('feed.venue', { name: post.venue.name })}
+        </Text>
+      ) : null}
 
       <Card>
         <Text>{formatServing(post.serving, post.volumeMl, t)}</Text>

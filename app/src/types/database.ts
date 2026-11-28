@@ -499,6 +499,7 @@ export type Database = {
           publish_to_feed: boolean;
           serving: string;
           updated_at: string;
+          venue_id: string | null;
           verification_level: string;
           volume_ml: number | null;
         };
@@ -514,6 +515,7 @@ export type Database = {
           publish_to_feed?: boolean;
           serving: string;
           updated_at?: string;
+          venue_id?: string | null;
           verification_level?: string;
           volume_ml?: number | null;
         };
@@ -528,6 +530,7 @@ export type Database = {
           publish_to_feed?: boolean;
           serving?: string;
           updated_at?: string;
+          venue_id?: string | null;
           verification_level?: string;
           volume_ml?: number | null;
         };
@@ -551,6 +554,13 @@ export type Database = {
             columns: ['beer_id'];
             isOneToOne: false;
             referencedRelation: 'beers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'posts_venue_id_fkey';
+            columns: ['venue_id'];
+            isOneToOne: false;
+            referencedRelation: 'venues';
             referencedColumns: ['id'];
           },
         ];
@@ -804,6 +814,7 @@ export type Database = {
           publish_to_feed?: boolean;
           serving: string;
           tagged_user_ids?: string[];
+          venue_id?: string;
           volume_ml?: number;
         };
         Returns: string;
@@ -847,6 +858,8 @@ export type Database = {
           reaction_counts: Json;
           serving: string;
           tagged: Json;
+          venue_id: string;
+          venue_name: string;
           verification_level: string;
           volume_ml: number;
         }[];
@@ -926,6 +939,8 @@ export type Database = {
           reaction_counts: Json;
           serving: string;
           tagged: Json;
+          venue_id: string;
+          venue_name: string;
           verification_level: string;
           volume_ml: number;
         }[];

@@ -66,6 +66,15 @@ it('sends the ids of the tagged friends', async () => {
   );
 });
 
+it('sends the venue', async () => {
+  rpc.mockResolvedValue({ data: 'post-5', error: null });
+  await publishPost({ ...draft, venue: { id: 'v1', name: 'Bar Marsella' } }, 'u1', {
+    upload: jest.fn(),
+    remove: jest.fn(),
+  });
+  expect(rpc).toHaveBeenCalledWith('create_post', expect.objectContaining({ venue_id: 'v1' }));
+});
+
 it('uploads the photo first and attaches it', async () => {
   rpc.mockResolvedValue({ data: 'post-2', error: null });
   const upload = jest.fn().mockResolvedValue(uploaded);

@@ -92,6 +92,12 @@ it('shows the beer image when there is no photo', async () => {
   expect(screen.getByTestId('beer-image')).toBeOnTheScreen();
 });
 
+it('shows where it was drunk and opens the venue', async () => {
+  await renderCard({ venue_id: 'v1', venue_name: 'Bar Marsella' });
+  await fireEvent.press(screen.getByText(t('feed.venue', { name: 'Bar Marsella' })));
+  expect(router.push).toHaveBeenCalledWith('/venue/v1');
+});
+
 it('counts the reactions', () => {
   expect(toFeedPost(row).reactionTotal).toBe(3);
 });

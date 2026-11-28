@@ -394,7 +394,8 @@
       "remove": "Quitarme la etiqueta",
       "removeConfirm": "¿Quieres quitarte de este registro?",
       "removeYes": "Sí, quítame"
-    }
+    },
+    "venue": "📍 {{name}}"
   },
   "search": {
     "label": "Buscar",
@@ -408,5 +409,42 @@
     "clearRecent": "Borrar",
     "hint": "Busca amigos por nombre o @usuario, y cervezas por nombre o marca.",
     "empty": "No hemos encontrado nada."
+  },
+  "venues": {
+    "picker": {
+      "title": "¿Dónde?",
+      "open": "Elige el bar",
+      "at": "📍 En {{name}}",
+      "remove": "Quitar",
+      "search": "Busca un bar por el nombre",
+      "noLocation": "Sin ubicación: busca el bar por el nombre.",
+      "noneNear": "No hay ningún bar cerca.",
+      "createHere": "Crear «{{name}}» aquí",
+      "createError": "No se ha podido crear el bar."
+    },
+    "map": {
+      "zoomIn": "Acércate para ver los bares.",
+      "center": "Céntrame",
+      "noLocation": "Sin permiso de ubicación no te podemos centrar.",
+      "webOnly": "El mapa solo está en la app. Aquí tienes los bares cerca de ti."
+    },
+    "details": {
+      "notFound": "Este bar no existe.",
+      "beers": "Cervezas que se han registrado aquí",
+      "noBeers": "Todavía no se ha registrado ninguna cerveza.",
+      "times_one": "{{count}} vez",
+      "times_other": "{{count}} veces",
+      "friends": "Tus amigos han bebido aquí"
+    },
+    "beer": {
+      "title": "Dónde la sirven"
+    },
+    "kind": {
+      "bar": "Bar",
+      "pub": "Pub",
+      "biergarten": "Biergarten",
+      "brewery": "Cervecera",
+      "other": "Local"
+    }
   }
 }

@@ -21,12 +21,15 @@ export function DetailsStep({
   publishing,
   error,
   tagPicker,
+  venuePicker,
 }: {
   onPublish: () => void;
   publishing: boolean;
   error: string | null;
   /** "With whom?", composed by the route (friends belong to another feature). */
   tagPicker?: ReactNode;
+  /** "Where?", composed by the route (venues belong to another feature). */
+  venuePicker?: ReactNode;
 }) {
   const { t, i18n } = useTranslation();
   const { spacing } = useTheme();
@@ -69,6 +72,7 @@ export function DetailsStep({
         style={{ minHeight: 88, textAlignVertical: 'top', paddingTop: spacing.sm }}
       />
 
+      {venuePicker}
       {tagPicker}
 
       {error ? <Text accessibilityRole="alert">{error}</Text> : null}

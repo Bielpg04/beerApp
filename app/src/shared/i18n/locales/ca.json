@@ -394,7 +394,8 @@
       "remove": "Treure’m l’etiqueta",
       "removeConfirm": "Vols treure’t d’aquest registre?",
       "removeYes": "Sí, treu-me’n"
-    }
+    },
+    "venue": "📍 {{name}}"
   },
   "search": {
     "label": "Cerca",
@@ -408,5 +409,42 @@
     "clearRecent": "Esborra",
     "hint": "Busca amics pel nom o el @usuari, i cerveses pel nom o la marca.",
     "empty": "No hem trobat res."
+  },
+  "venues": {
+    "picker": {
+      "title": "On?",
+      "open": "Tria el bar",
+      "at": "📍 A {{name}}",
+      "remove": "Treu",
+      "search": "Busca un bar pel nom",
+      "noLocation": "Sense ubicació: busca el bar pel nom.",
+      "noneNear": "No hi ha cap bar a prop.",
+      "createHere": "Crea «{{name}}» aquí",
+      "createError": "No s’ha pogut crear el bar."
+    },
+    "map": {
+      "zoomIn": "Apropa’t per veure els bars.",
+      "center": "Centra’m",
+      "noLocation": "Sense permís d’ubicació no et podem centrar.",
+      "webOnly": "El mapa només és a l’app. Aquí tens els bars a prop teu."
+    },
+    "details": {
+      "notFound": "Aquest bar no existeix.",
+      "beers": "Cerveses que s’hi han registrat",
+      "noBeers": "Encara no s’hi ha registrat cap cervesa.",
+      "times_one": "{{count}} cop",
+      "times_other": "{{count}} cops",
+      "friends": "Els teus amics hi han begut"
+    },
+    "beer": {
+      "title": "On la serveixen"
+    },
+    "kind": {
+      "bar": "Bar",
+      "pub": "Pub",
+      "biergarten": "Biergarten",
+      "brewery": "Cerveseria",
+      "other": "Local"
+    }
   }
 }
