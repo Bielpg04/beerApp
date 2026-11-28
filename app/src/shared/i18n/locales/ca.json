@@ -316,6 +316,18 @@
       "error": "No s’ha pogut desar la reacció.",
       "title": "Reaccions",
       "empty": "Encara no hi ha reaccions."
+    },
+    "comments": {
+      "title": "Comentaris",
+      "empty": "Encara no hi ha comentaris.",
+      "placeholder": "Escriu un comentari…",
+      "send": "Envia",
+      "reply": "Respon",
+      "replyingTo": "Responent a {{name}}",
+      "delete": "Esborra",
+      "deleteConfirm": "Vols esborrar aquest comentari?",
+      "deleteYes": "Sí, esborra’l",
+      "error": "No s’ha pogut enviar el comentari."
     }
   }
 }

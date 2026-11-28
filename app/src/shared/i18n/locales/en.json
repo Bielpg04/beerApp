@@ -316,6 +316,18 @@
       "error": "Couldn’t save your reaction.",
       "title": "Reactions",
       "empty": "No reactions yet."
+    },
+    "comments": {
+      "title": "Comments",
+      "empty": "No comments yet.",
+      "placeholder": "Write a comment…",
+      "send": "Send",
+      "reply": "Reply",
+      "replyingTo": "Replying to {{name}}",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this comment?",
+      "deleteYes": "Yes, delete it",
+      "error": "Couldn’t send your comment."
     }
   }
 }
