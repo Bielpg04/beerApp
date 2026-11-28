@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import type { Language } from '@/shared/i18n';
@@ -11,7 +11,8 @@ import { useBeer } from '../api/beer';
 import { countryLabel, formatAbv } from '../lib/format';
 import type { Beer } from '../types';
 
-export function BeerScreen({ id }: { id: string }) {
+/** `children` is composed by the route (e.g. my history with the beer), so beers doesn't depend on posts. */
+export function BeerScreen({ id, children }: { id: string; children?: ReactNode }) {
   const { t } = useTranslation();
   const query = useBeer(id);
 
@@ -24,10 +25,10 @@ export function BeerScreen({ id }: { id: string }) {
   }
   if (query.isPending) return <EmptyState emoji="🍺" title={t('common.loading')} />;
   if (!query.data) return <EmptyState emoji="🤷" title={t('beers.notFound')} />;
-  return <BeerDetails beer={query.data} />;
+  return <BeerDetails beer={query.data}>{children}</BeerDetails>;
 }
 
-function BeerDetails({ beer }: { beer: Beer }) {
+function BeerDetails({ beer, children }: { beer: Beer; children?: ReactNode }) {
   const { t, i18n } = useTranslation();
   const { colors, radius } = useTheme();
   const language = i18n.language as Language;
@@ -82,6 +83,7 @@ function BeerDetails({ beer }: { beer: Beer }) {
       <Text muted variant="caption">
         {t('beers.source')}
       </Text>
+      {children}
     </Screen>
   );
 }
