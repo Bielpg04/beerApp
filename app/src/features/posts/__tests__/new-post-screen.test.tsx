@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { Text } from 'react-native';
 
 import { i18n } from '@/shared/i18n';
 import { supabase } from '@/shared/lib/supabase';
@@ -51,11 +52,11 @@ function mockRecent() {
   (supabase.from as jest.Mock).mockReturnValue(chain);
 }
 
-async function renderScreen() {
+async function renderScreen(props: Partial<React.ComponentProps<typeof NewPostScreen>> = {}) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   await render(
     <QueryClientProvider client={client}>
-      <NewPostScreen userId="u1" />
+      <NewPostScreen userId="u1" {...props} />
     </QueryClientProvider>,
   );
   return client;
@@ -139,6 +140,29 @@ it('accepts another volume', async () => {
   await fireEvent.press(await screen.findByRole('radio', { name: t('posts.new.otherVolume') }));
   await fireEvent.changeText(screen.getByLabelText(t('posts.new.volumeMl')), '440');
   expect(usePostDraft.getState().volumeMl).toBe(440);
+});
+
+it('shows the tag picker the route gives it, fed with the draft', async () => {
+  const bea = { id: 'user-b', username: 'bea', displayName: 'Bea', avatarPath: null };
+  const renderTagPicker = jest.fn((value: unknown[], onChange: (next: (typeof bea)[]) => void) => (
+    <Text onPress={() => onChange([bea])}>{`tags: ${value.length}`}</Text>
+  ));
+  await renderScreen({ renderTagPicker });
+  await pickDamm();
+  await fireEvent.press(await screen.findByRole('button', { name: t('posts.new.noPhoto') }));
+  await fireEvent.press(await screen.findByText('tags: 0'));
+  expect(usePostDraft.getState().tagged).toEqual([bea]);
+  expect(await screen.findByText('tags: 1')).toBeOnTheScreen();
+});
+
+it('says so when a tagged person is no longer a friend', async () => {
+  await renderScreen();
+  await pickDamm();
+  await fireEvent.press(await screen.findByRole('button', { name: t('posts.new.noPhoto') }));
+  await fireEvent.press(await screen.findByRole('radio', { name: t('posts.serving.can') }));
+  rpc.mockResolvedValueOnce({ data: null, error: { message: 'invalid_tag' } });
+  await fireEvent.press(screen.getByRole('button', { name: t('posts.new.publish') }));
+  expect(await screen.findByText(t('posts.new.tagError'))).toBeOnTheScreen();
 });
 
 it('keeps the draft and says so when publishing fails', async () => {

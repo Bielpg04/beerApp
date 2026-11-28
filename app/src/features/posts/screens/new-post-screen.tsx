@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
@@ -19,7 +19,13 @@ import { BeerRow } from '../components/beer-row';
 import { BeerStep } from '../components/beer-step';
 import { DetailsStep } from '../components/details-step';
 import { PhotoStep } from '../components/photo-step';
-import { hasDraftContent, useDraftHydrated, usePostDraft, type DraftStep } from '../lib/draft';
+import {
+  hasDraftContent,
+  useDraftHydrated,
+  usePostDraft,
+  type DraftStep,
+  type TaggedPerson,
+} from '../lib/draft';
 
 const PREVIOUS: Record<DraftStep, DraftStep | null> = { beer: null, photo: 'beer', details: 'photo' };
 const TITLE = {
@@ -33,9 +39,11 @@ const photoStorage: PhotoStorage = { upload: uploadPhoto, remove: removePhotos }
 export interface NewPostScreenProps {
   userId: string;
   storage?: PhotoStorage;
+  /** "With whom?": the route passes the friend picker (social), fed with the draft's tags. */
+  renderTagPicker?: (value: TaggedPerson[], onChange: (next: TaggedPerson[]) => void) => ReactNode;
 }
 
-export function NewPostScreen({ userId, storage = photoStorage }: NewPostScreenProps) {
+export function NewPostScreen({ userId, storage = photoStorage, renderTagPicker }: NewPostScreenProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const draft = usePostDraft();
@@ -127,7 +135,12 @@ export function NewPostScreen({ userId, storage = photoStorage }: NewPostScreenP
         <DetailsStep
           onPublish={() => publish.mutate()}
           publishing={publish.isPending}
-          error={publish.isError ? t('posts.new.publishError') : null}
+          error={
+            publish.isError
+              ? t(publish.error?.message === 'invalid_tag' ? 'posts.new.tagError' : 'posts.new.publishError')
+              : null
+          }
+          tagPicker={renderTagPicker?.(draft.tagged ?? [], draft.setTagged)}
         />
       ) : null}
 

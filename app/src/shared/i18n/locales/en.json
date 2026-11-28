@@ -204,7 +204,8 @@
       "photoGone": "The photo you picked is no longer there. Choose another or carry on without one.",
       "discard": "Discard",
       "discardConfirm": "Discard this post?",
-      "discardConfirmYes": "Yes, discard it"
+      "discardConfirmYes": "Yes, discard it",
+      "tagError": "Someone you tagged is no longer your friend. Check the tags."
     },
     "when": {
       "label": "When?",
@@ -289,6 +290,14 @@
       "unblockConfirm": "Unblock @{{username}}?",
       "unblockHint": "You’ll see each other again as your privacy settings allow. The friendship doesn’t come back: you’ll need a new request.",
       "unblockYes": "Yes, unblock"
+    },
+    "tags": {
+      "title": "Who with?",
+      "add": "Tag friends",
+      "filter": "Search your friends",
+      "done": "Done",
+      "with": "With {{names}}",
+      "noFriends": "You have no friends to tag yet."
     }
   },
   "feed": {

@@ -204,7 +204,8 @@
       "photoGone": "La foto que havies triat ja no hi és. Tria’n una altra o continua sense.",
       "discard": "Descarta",
       "discardConfirm": "Vols descartar aquest registre?",
-      "discardConfirmYes": "Sí, descarta’l"
+      "discardConfirmYes": "Sí, descarta’l",
+      "tagError": "Alguna de les persones etiquetades ja no és amiga teva. Revisa les etiquetes."
     },
     "when": {
       "label": "Quan?",
@@ -289,6 +290,14 @@
       "unblockConfirm": "Vols desbloquejar @{{username}}?",
       "unblockHint": "Tornareu a veure-us segons la privacitat de cadascú. L’amistat no es recupera: caldrà una sol·licitud nova.",
       "unblockYes": "Sí, desbloqueja"
+    },
+    "tags": {
+      "title": "Amb qui?",
+      "add": "Etiqueta amics",
+      "filter": "Busca entre els teus amics",
+      "done": "Fet",
+      "with": "Amb {{names}}",
+      "noFriends": "Encara no tens amics per etiquetar."
     }
   },
   "feed": {
