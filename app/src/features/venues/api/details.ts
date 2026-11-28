@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { supabase } from '@/shared/lib/supabase';
 
+import type { Position } from '../lib/location';
 import type { VenueKind } from './venues';
 
 export type VenueDetails = {
@@ -49,6 +50,34 @@ export function useVenueDetails(id: string | null) {
           createdAt: p.created_at,
         })),
       };
+    },
+  });
+}
+
+export type BeerVenue = {
+  id: string;
+  name: string;
+  city: string | null;
+  postCount: number;
+  distanceM: number | null;
+};
+
+/** Venues where a beer was logged (only posts I can see), nearest first when `position` is known. */
+export function useBeerVenues(beerId: string, position: Position | null, ready: boolean) {
+  return useQuery({
+    queryKey: ['posts', 'beer-venues', beerId, position],
+    enabled: ready,
+    queryFn: async (): Promise<BeerVenue[]> => {
+      const args = position ? { beer_id: beerId, lng: position.lng, lat: position.lat } : { beer_id: beerId };
+      const { data, error } = await supabase.rpc('beer_venues', args);
+      if (error) throw error;
+      return (data ?? []).map((r) => ({
+        id: r.id,
+        name: r.name,
+        city: r.city,
+        postCount: r.post_count,
+        distanceM: r.distance_m,
+      }));
     },
   });
 }

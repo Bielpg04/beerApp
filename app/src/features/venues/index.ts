@@ -1,4 +1,9 @@
-export { useVenueDetails, type VenueDetails as VenueDetailsData } from './api/details';
+export {
+  useBeerVenues,
+  useVenueDetails,
+  type BeerVenue,
+  type VenueDetails as VenueDetailsData,
+} from './api/details';
 export {
   useCreateVenue,
   useSearchVenues,
@@ -11,6 +16,7 @@ export {
   type VenuePoint,
   type VenueRow,
 } from './api/venues';
+export { BeerVenues } from './components/beer-venues';
 export { VenueDetails } from './components/venue-details';
 export { VenuePicker, type PickedVenue, type VenuePickerProps } from './components/venue-picker';
 export {

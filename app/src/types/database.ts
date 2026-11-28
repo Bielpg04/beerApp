@@ -798,6 +798,17 @@ export type Database = {
           my_count: number;
         }[];
       };
+      beer_venues: {
+        Args: { beer_id: string; lat?: number; lng?: number; max?: number };
+        Returns: {
+          city: string;
+          distance_m: number;
+          id: string;
+          kind: string;
+          name: string;
+          post_count: number;
+        }[];
+      };
       block_user: { Args: { user_id: string }; Returns: undefined };
       can_see_post: { Args: { author: string; published: boolean }; Returns: boolean };
       catalog_register_lookup: { Args: { uid: string }; Returns: boolean };
