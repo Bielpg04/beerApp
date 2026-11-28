@@ -17,10 +17,7 @@ beforeAll(() => i18n.changeLanguage('ca'));
 describe('when ready', () => {
   beforeEach(() => (mockState = 'ready'));
 
-  it.each([
-    ['/new-post', 'Quina cervesa beus?'],
-    ['/map', 'Mapa'],
-  ])('%s renders the %s tab', async (url, title) => {
+  it.each([['/new-post', 'Quina cervesa beus?']])('%s renders the %s tab', async (url, title) => {
     await renderRouter('./src/app', { initialUrl: url });
     expect(screen).toHavePathname(url);
     expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
@@ -35,6 +32,12 @@ describe('when ready', () => {
     await renderRouter('./src/app', { initialUrl: '/search' });
     expect(screen).toHavePathname('/search');
     expect(screen.getByLabelText(t('search.label'))).toBeOnTheScreen();
+  });
+
+  it('opens the map tab', async () => {
+    await renderRouter('./src/app', { initialUrl: '/map' });
+    expect(screen).toHavePathname('/map');
+    expect(screen.getByRole('button', { name: t('venues.map.center') })).toBeOnTheScreen();
   });
 
   it('opens the profile tab', async () => {
