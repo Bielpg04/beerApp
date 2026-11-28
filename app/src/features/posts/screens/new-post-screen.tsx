@@ -24,6 +24,7 @@ import {
   useDraftHydrated,
   usePostDraft,
   type DraftStep,
+  type DraftVenue,
   type TaggedPerson,
 } from '../lib/draft';
 
@@ -41,9 +42,16 @@ export interface NewPostScreenProps {
   storage?: PhotoStorage;
   /** "With whom?": the route passes the friend picker (social), fed with the draft's tags. */
   renderTagPicker?: (value: TaggedPerson[], onChange: (next: TaggedPerson[]) => void) => ReactNode;
+  /** "Where?": the route passes the venue picker (venues), fed with the draft's venue. */
+  renderVenuePicker?: (value: DraftVenue | null, onChange: (next: DraftVenue | null) => void) => ReactNode;
 }
 
-export function NewPostScreen({ userId, storage = photoStorage, renderTagPicker }: NewPostScreenProps) {
+export function NewPostScreen({
+  userId,
+  storage = photoStorage,
+  renderTagPicker,
+  renderVenuePicker,
+}: NewPostScreenProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const draft = usePostDraft();
@@ -141,6 +149,7 @@ export function NewPostScreen({ userId, storage = photoStorage, renderTagPicker 
               : null
           }
           tagPicker={renderTagPicker?.(draft.tagged ?? [], draft.setTagged)}
+          venuePicker={renderVenuePicker?.(draft.venue ?? null, draft.setVenue)}
         />
       ) : null}
 

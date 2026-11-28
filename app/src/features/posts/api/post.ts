@@ -7,7 +7,7 @@ import type { Post, Serving, VerificationLevel } from '../types';
 export const postKey = (id: string) => ['post', id] as const;
 
 export const POST_COLUMNS =
-  'id, author_id, serving, volume_ml, caption, consumed_at, is_retroactive, publish_to_feed, verification_level, created_at, beer:beers(id, name, brand, image_thumb_url), photo:post_photos(path, thumb_path, width, height)';
+  'id, author_id, serving, volume_ml, caption, consumed_at, is_retroactive, publish_to_feed, verification_level, created_at, beer:beers(id, name, brand, image_thumb_url), photo:post_photos(path, thumb_path, width, height), venue:venues(id, name)';
 
 type PostRow = {
   id: string;
@@ -22,6 +22,7 @@ type PostRow = {
   created_at: string;
   beer: { id: string; name: string; brand: string; image_thumb_url: string | null };
   photo: { path: string; thumb_path: string; width: number; height: number } | null;
+  venue?: { id: string; name: string } | null;
 };
 
 export function toPost(row: PostRow): Post {
@@ -50,6 +51,7 @@ export function toPost(row: PostRow): Post {
           height: row.photo.height,
         }
       : null,
+    venue: row.venue ? { id: row.venue.id, name: row.venue.name } : null,
   };
 }
 

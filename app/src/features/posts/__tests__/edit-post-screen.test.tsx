@@ -27,6 +27,7 @@ const post: Post = {
   verificationLevel: 'unverified',
   createdAt: '2026-11-23T10:00:00.000Z',
   photo: null,
+  venue: null,
 };
 
 let client: QueryClient;
