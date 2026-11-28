@@ -1,4 +1,5 @@
 import { useSession } from '@/features/auth';
+import { AdminLink } from '@/features/beers';
 import { TaggedPostsLink } from '@/features/feed';
 import { ProfilePostsGrid } from '@/features/posts';
 import { MyProfileScreen } from '@/features/profile';
@@ -13,6 +14,7 @@ export default function Profile() {
           <FriendRequestsLink />
           <FriendsLink />
           <TaggedPostsLink />
+          <AdminLink />
           <BlockedUsersLink />
         </>
       }

@@ -23,6 +23,37 @@ export type Database = {
   };
   public: {
     Tables: {
+      app_admins: {
+        Row: {
+          created_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'app_admins_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'app_admins_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       beer_barcodes: {
         Row: {
           barcode: string;
@@ -651,6 +682,7 @@ export type Database = {
     Functions: {
       accept_friend_request: { Args: { user_id: string }; Returns: undefined };
       add_comment: { Args: { body: string; parent_id?: string; post_id: string }; Returns: string };
+      am_i_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
       beer_by_barcode: { Args: { code: string }; Returns: string };
       beer_history: {
@@ -801,6 +833,19 @@ export type Database = {
         }[];
       };
       normalize_gtin: { Args: { code: string }; Returns: string };
+      pending_beers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          abv: number;
+          barcodes: string[];
+          brand: string;
+          created_at: string;
+          created_by_username: string;
+          id: string;
+          name: string;
+          post_count: number;
+        }[];
+      };
       possible_duplicates: {
         Args: { brand?: string; name: string };
         Returns: {
@@ -855,6 +900,7 @@ export type Database = {
       remove_friend: { Args: { user_id: string }; Returns: undefined };
       remove_my_tag: { Args: { post_id: string }; Returns: undefined };
       resolve_beer: { Args: { beer: string }; Returns: string };
+      review_beer: { Args: { action: string; beer: string; merge_into?: string }; Returns: undefined };
       search_beers: {
         Args: { max_results?: number; q: string };
         Returns: {

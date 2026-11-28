@@ -1,9 +1,11 @@
 export { beerKey, useBeer } from './api/beer';
 export { useCreateBeer, usePossibleDuplicates, type Duplicate, type NewBeer } from './api/create-beer';
+export { pendingBeersKey, useAmIAdmin, usePendingBeers, useReviewBeer, type PendingBeer } from './api/review';
 export { findBeerByBarcode } from './api/find-by-barcode';
 export { ScanButton } from './components/scan-button';
 export { expandUpcE } from './lib/upc-e';
 export { BeerScreen } from './screens/beer-screen';
+export { AdminLink, PendingBeersScreen } from './screens/pending-beers-screen';
 export { NewBeerScreen, type NewBeerScreenProps } from './screens/new-beer-screen';
 export { ScanScreen, type ScanScreenProps } from './screens/scan-screen';
 export { fetchBeerSummary, useBeerSearch } from './api/search';

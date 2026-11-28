@@ -177,6 +177,20 @@
         "too_many_pending": "You have too many beers pending review.",
         "generic": "Couldn’t add it. Please try again."
       }
+    },
+    "review": {
+      "title": "Beers to review",
+      "empty": "No beers pending review.",
+      "forbidden": "Admins only.",
+      "by": "Added by @{{username}}",
+      "posts_one": "{{count}} post",
+      "posts_other": "{{count}} posts",
+      "approve": "Approve",
+      "reject": "Reject",
+      "merge": "Merge",
+      "mergeTitle": "Merge “{{name}}” into…",
+      "mergeSearch": "Search for the right beer",
+      "error": "Couldn’t save the review."
     }
   },
   "posts": {
