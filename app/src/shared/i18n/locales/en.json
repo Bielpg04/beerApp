@@ -349,6 +349,10 @@
     "tags": {
       "with": "with",
       "and": "and"
+    },
+    "tagged": {
+      "title": "Where I’ve been tagged",
+      "empty": "Nobody has tagged you yet."
     }
   }
 }

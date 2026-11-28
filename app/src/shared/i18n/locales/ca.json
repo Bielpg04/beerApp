@@ -349,6 +349,10 @@
     "tags": {
       "with": "amb",
       "and": "i"
+    },
+    "tagged": {
+      "title": "On m’han etiquetat",
+      "empty": "Encara no t’han etiquetat enlloc."
     }
   }
 }

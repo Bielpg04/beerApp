@@ -349,6 +349,10 @@
     "tags": {
       "with": "con",
       "and": "y"
+    },
+    "tagged": {
+      "title": "Dónde me han etiquetado",
+      "empty": "Todavía no te han etiquetado en ningún sitio."
     }
   }
 }
