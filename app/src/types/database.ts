@@ -666,6 +666,7 @@ export type Database = {
       catalog_upsert_beer: { Args: { g: Json }; Returns: string };
       comment_visible_to: { Args: { comment_id: string; viewer: string }; Returns: boolean };
       complete_profile: { Args: { display_name: string; username: string }; Returns: undefined };
+      create_beer: { Args: { abv?: number; barcode?: string; brand: string; name: string }; Returns: string };
       create_post: {
         Args: {
           beer_id: string;
@@ -800,6 +801,15 @@ export type Database = {
         }[];
       };
       normalize_gtin: { Args: { code: string }; Returns: string };
+      possible_duplicates: {
+        Args: { brand?: string; name: string };
+        Returns: {
+          brand: string;
+          id: string;
+          image_thumb_url: string;
+          name: string;
+        }[];
+      };
       post_comments: {
         Args: { post_id: string };
         Returns: {

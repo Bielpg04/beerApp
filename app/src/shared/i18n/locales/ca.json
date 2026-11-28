@@ -149,7 +149,6 @@
       "hint": "Apunta al codi de barres de l’ampolla o la llauna.",
       "looking": "Buscant la cervesa…",
       "notFound": "Encara no tenim aquesta cervesa",
-      "addSoon": "Aviat la podràs afegir tu.",
       "notBeer": "Aquest producte no és una cervesa",
       "unavailable": "Ara mateix no podem buscar-la. Comprova la connexió i torna-ho a provar.",
       "rateLimited": "Has fet massa cerques. Torna-ho a provar d’aquí a una estona.",
@@ -159,6 +158,25 @@
       "allowCamera": "Permet la càmera",
       "cameraDenied": "No tenim permís per fer servir la càmera. El pots donar a Ajustos.",
       "openSettings": "Obre Ajustos"
+    },
+    "new": {
+      "title": "Afegeix una cervesa",
+      "hint": "Quedarà pendent de revisió; mentrestant només la veuràs tu.",
+      "name": "Nom",
+      "brand": "Marca o cervesera",
+      "abv": "% d’alcohol (opcional)",
+      "barcode": "Codi de barres (opcional)",
+      "duplicates": "Potser és alguna d’aquestes?",
+      "save": "Afegeix-la",
+      "pending": "Pendent de revisió",
+      "add": "Afegeix-la al catàleg",
+      "errors": {
+        "barcode_taken": "Aquest codi de barres ja és d’una altra cervesa.",
+        "invalid_barcode": "Aquest codi de barres no és vàlid.",
+        "invalid_abv": "El % d’alcohol ha de ser entre 0 i 70.",
+        "too_many_pending": "Tens massa cerveses pendents de revisió.",
+        "generic": "No s’ha pogut afegir. Torna-ho a provar."
+      }
     }
   },
   "posts": {

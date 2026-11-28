@@ -149,7 +149,6 @@
       "hint": "Apunta al código de barras de la botella o la lata.",
       "looking": "Buscando la cerveza…",
       "notFound": "Todavía no tenemos esta cerveza",
-      "addSoon": "Pronto podrás añadirla tú.",
       "notBeer": "Este producto no es una cerveza",
       "unavailable": "Ahora mismo no podemos buscarla. Comprueba la conexión y vuelve a intentarlo.",
       "rateLimited": "Has hecho demasiadas búsquedas. Vuelve a intentarlo dentro de un rato.",
@@ -159,6 +158,25 @@
       "allowCamera": "Permitir la cámara",
       "cameraDenied": "No tenemos permiso para usar la cámara. Puedes darlo en Ajustes.",
       "openSettings": "Abrir Ajustes"
+    },
+    "new": {
+      "title": "Añade una cerveza",
+      "hint": "Quedará pendiente de revisión; mientras tanto solo la verás tú.",
+      "name": "Nombre",
+      "brand": "Marca o cervecera",
+      "abv": "% de alcohol (opcional)",
+      "barcode": "Código de barras (opcional)",
+      "duplicates": "¿Quizá es alguna de estas?",
+      "save": "Añadirla",
+      "pending": "Pendiente de revisión",
+      "add": "Añadirla al catálogo",
+      "errors": {
+        "barcode_taken": "Este código de barras ya es de otra cerveza.",
+        "invalid_barcode": "Este código de barras no es válido.",
+        "invalid_abv": "El % de alcohol tiene que estar entre 0 y 70.",
+        "too_many_pending": "Tienes demasiadas cervezas pendientes de revisión.",
+        "generic": "No se ha podido añadir. Inténtalo de nuevo."
+      }
     }
   },
   "posts": {
