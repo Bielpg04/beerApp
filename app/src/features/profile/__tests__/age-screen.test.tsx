@@ -1,3 +1,4 @@
+import { Text } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -12,12 +13,12 @@ jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'ca',
 const rpc = supabase.rpc as jest.Mock;
 const t = (key: string, opts?: object) => i18n.t(key as never, opts as never) as unknown as string;
 
-async function renderScreen() {
+async function renderScreen(footer?: React.ReactNode) {
   const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
   const invalidate = jest.spyOn(client, 'invalidateQueries');
   await render(
     <QueryClientProvider client={client}>
-      <AgeScreen />
+      <AgeScreen footer={footer} />
     </QueryClientProvider>,
   );
   return { invalidate };
@@ -35,6 +36,11 @@ beforeAll(() => i18n.changeLanguage('ca'));
 beforeEach(() => {
   jest.clearAllMocks();
   rpc.mockResolvedValue({ data: null, error: null });
+});
+
+it('shows what the route puts under the form (responsible drinking, legal links)', async () => {
+  await renderScreen(<Text>notice</Text>);
+  expect(screen.getByText('notice')).toBeOnTheScreen();
 });
 
 it('preselects the device country', async () => {

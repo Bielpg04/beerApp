@@ -113,7 +113,10 @@
     "version": "Versión {{version}}",
     "dataTitle": "Datos",
     "offLicence": "Datos de las cervezas bajo licencia ODbL; imágenes bajo CC BY-SA. © Colaboradores de Open Food Facts.",
-    "obdbLicence": "Datos de las cerveceras bajo licencia MIT."
+    "obdbLicence": "Datos de las cerveceras bajo licencia MIT.",
+    "feedbackTitle": "Comentarios",
+    "feedbackHint": "¿Has encontrado un error o tienes una idea? Cuéntalo en GitHub (necesitas una cuenta).",
+    "feedback": "Enviar comentarios"
   },
   "beers": {
     "brewery": "Cervecera",
@@ -748,6 +751,12 @@
   "legal": {
     "title": "Privacidad y términos",
     "privacy": "Política de privacidad",
-    "terms": "Términos de uso"
+    "terms": "Términos de uso",
+    "agree": "Al continuar, aceptas los términos de uso y la política de privacidad."
+  },
+  "responsible": {
+    "title": "Bebe con responsabilidad",
+    "message": "Bebe con moderación. BeerApp sirve para recordar y compartir las cervezas que pruebas, no para beber más. Si bebes, no conduzcas.",
+    "more": "Más información sobre el alcohol (OMS)"
   }
 }

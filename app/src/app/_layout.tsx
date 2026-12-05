@@ -8,8 +8,10 @@ import { usePushNotifications } from '@/features/notifications';
 import { myProfileKey } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
 import { QueryProvider, queryClient } from '@/shared/lib/query-client';
+import { initSentry } from '@/shared/lib/sentry';
 import { Button, EmptyState } from '@/shared/ui';
 
+initSentry();
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
