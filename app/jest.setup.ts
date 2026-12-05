@@ -25,3 +25,6 @@ jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
   addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
 }));
+
+// expo-sharing is native; tests that share mock what they inspect.
+jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(async () => undefined) }));
