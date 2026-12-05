@@ -430,10 +430,7 @@
     },
     "details": {
       "notFound": "Aquest bar no existeix.",
-      "beers": "Cerveses que s’hi han registrat",
-      "noBeers": "Encara no s’hi ha registrat cap cervesa.",
-      "times_one": "{{count}} cop",
-      "times_other": "{{count}} cops",
+      "beers": "La carta",
       "friends": "Els teus amics hi han begut"
     },
     "beer": {
@@ -445,6 +442,28 @@
       "biergarten": "Biergarten",
       "brewery": "Cerveseria",
       "other": "Local"
+    },
+    "menu": {
+      "title": "Ajuda a omplir la carta",
+      "empty": "Encara ningú no ha dit què tenen.",
+      "confirmed_one": "confirmada per {{count}} persona",
+      "confirmed_other": "confirmada per {{count}} persones",
+      "stillThere": "Encara la tenen?",
+      "yesShort": "Sí",
+      "noShort": "No",
+      "yes": "Sí, encara tenen {{name}}",
+      "no": "Ja no tenen {{name}}",
+      "add": "Tenen alguna altra cervesa?",
+      "addSearch": "Busca la cervesa",
+      "addYes": "La tenen",
+      "price": "Quant t’ha costat {{name}}?",
+      "savePrice": "Desa el preu",
+      "thanks": "Gràcies! Ajudes tothom a saber què hi ha i quant costa.",
+      "error": "No s’ha pogut desar.",
+      "help": "Ajuda a omplir la carta",
+      "helpHint": "Saps què més tenen a {{name}} i quant costa?",
+      "notNow": "Ara no",
+      "update": "Actualitza la carta"
     }
   }
 }
