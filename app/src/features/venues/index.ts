@@ -20,6 +20,7 @@ export {
   useVenuesNear,
   venuesKey,
   type Bounds,
+  type MapFilters,
   type VenueKind,
   type VenuePoint,
   type VenueRow,
