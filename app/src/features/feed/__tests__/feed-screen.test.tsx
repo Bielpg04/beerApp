@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { Text } from 'react-native';
 
 import { i18n } from '@/shared/i18n';
 import { supabase } from '@/shared/lib/supabase';
@@ -52,11 +53,11 @@ function row(n: number): FeedPostRow {
   };
 }
 
-async function renderFeed() {
+async function renderFeed(headerRight?: React.ReactNode) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   await render(
     <QueryClientProvider client={client}>
-      <FeedScreen />
+      <FeedScreen headerRight={headerRight} />
     </QueryClientProvider>,
   );
   return client;
@@ -119,6 +120,20 @@ it('refreshes when posts change (publish, edit, delete, friendships, blocks)', a
   await screen.findByText('Beer 2');
   await client.invalidateQueries({ queryKey: ['posts'] });
   expect(await screen.findByText('Beer 1')).toBeOnTheScreen();
+});
+
+it('shows what goes above the feed (the bell)', async () => {
+  rpc.mockResolvedValueOnce({ data: [row(1)], error: null });
+  await renderFeed(<Text>bell</Text>);
+  expect(await screen.findByText('Beer 1')).toBeOnTheScreen();
+  expect(screen.getByText('bell')).toBeOnTheScreen();
+});
+
+it('keeps it above an empty feed too', async () => {
+  rpc.mockResolvedValueOnce({ data: [], error: null });
+  await renderFeed(<Text>bell</Text>);
+  expect(await screen.findByText(t('feed.empty.title'))).toBeOnTheScreen();
+  expect(screen.getByText('bell')).toBeOnTheScreen();
 });
 
 describe('states', () => {

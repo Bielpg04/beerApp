@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTheme } from '@/shared/theme';
 
 /** A thin progress bar from 0 to 1. */
-export function Bar({ value }: { value: number }) {
+export function ProgressBar({ value }: { value: number }) {
   const { colors, radius } = useTheme();
   return (
     <View

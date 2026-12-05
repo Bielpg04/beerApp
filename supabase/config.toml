@@ -438,3 +438,6 @@ verify_jwt = true
 # US-701 · On-demand venue sync from OpenStreetMap. Only signed-in users.
 [functions.venues-sync]
 verify_jwt = true
+
+[functions.push-dispatch]
+verify_jwt = false
