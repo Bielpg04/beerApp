@@ -4,10 +4,9 @@ import { Platform, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, Text } from '@/shared/ui';
+import { ChoiceChips, Button, Text } from '@/shared/ui';
 
 import { isRetroactive } from '../lib/timing';
-import { ChoiceChips } from './choice-chips';
 
 type Open = 'date' | 'time' | null;
 

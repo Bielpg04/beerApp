@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
@@ -12,7 +12,14 @@ import { AuthorLine } from './author-line';
 const MAX_LENGTH = 500;
 
 /** The comments of a post: list with one level of replies, a field to write, and delete. */
-export function PostComments({ postId }: { postId: string }) {
+export function PostComments({
+  postId,
+  renderCommentActions,
+}: {
+  postId: string;
+  /** Extra actions under each comment (e.g. report), composed by the route. */
+  renderCommentActions?: (comment: Comment) => ReactNode;
+}) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const comments = useComments(postId);
@@ -55,10 +62,20 @@ export function PostComments({ postId }: { postId: string }) {
 
       {roots.map((root) => (
         <View key={root.id} style={{ gap: spacing.sm }}>
-          <CommentView comment={root} onReply={() => setReplyTo(root)} onDelete={() => setDeleting(root)} />
+          <CommentView
+            comment={root}
+            onReply={() => setReplyTo(root)}
+            onDelete={() => setDeleting(root)}
+            actions={renderCommentActions?.(root)}
+          />
           <View testID={`replies-${root.id}`} style={{ marginLeft: spacing.xl, gap: spacing.sm }}>
             {(replies.get(root.id) ?? []).map((reply) => (
-              <CommentView key={reply.id} comment={reply} onDelete={() => setDeleting(reply)} />
+              <CommentView
+                key={reply.id}
+                comment={reply}
+                onDelete={() => setDeleting(reply)}
+                actions={renderCommentActions?.(reply)}
+              />
             ))}
           </View>
         </View>
@@ -109,10 +126,12 @@ function CommentView({
   comment,
   onReply,
   onDelete,
+  actions,
 }: {
   comment: Comment;
   onReply?: () => void;
   onDelete: () => void;
+  actions?: ReactNode;
 }) {
   const { t, i18n } = useTranslation();
   const { spacing } = useTheme();
@@ -153,6 +172,7 @@ function CommentView({
             </Text>
           </Pressable>
         ) : null}
+        {actions}
       </View>
     </View>
   );

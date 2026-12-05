@@ -693,5 +693,43 @@
       "tag": "Etiquetes",
       "achievement": "Logros"
     }
+  },
+  "moderation": {
+    "report": {
+      "open": "Reporta",
+      "send": "Envia el report",
+      "details": "Explica-ho (opcional)",
+      "close": "Tanca",
+      "thanks": "Gràcies! Ho revisarem al més aviat possible.",
+      "blockHint": "Si no vols veure res més d'aquesta persona, també la pots bloquejar des del seu perfil.",
+      "title": {
+        "post": "Reportar el post",
+        "comment": "Reportar el comentari",
+        "user": "Reportar l'usuari"
+      }
+    },
+    "reasons": {
+      "spam": "Correu brossa",
+      "offensive": "Ofensiu",
+      "inappropriate": "Inadequat",
+      "other": "Altres"
+    },
+    "admin": {
+      "title": "Reports",
+      "empty": "No hi ha res pendent de revisar",
+      "count_one": "{{count}} report",
+      "count_other": "{{count}} reports",
+      "type": {
+        "post": "Post",
+        "comment": "Comentari",
+        "user": "Usuari"
+      },
+      "dismiss": "Descarta",
+      "delete": "Esborra",
+      "deleteConfirm": "Vols esborrar aquest contingut? No es pot desfer.",
+      "deleteConfirmYes": "Sí, esborra-ho",
+      "openPost": "Obre el post",
+      "openProfile": "Obre el perfil"
+    }
   }
 }

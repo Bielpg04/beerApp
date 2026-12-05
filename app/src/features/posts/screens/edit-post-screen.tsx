@@ -4,11 +4,10 @@ import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, EmptyState, Input, Screen, Text } from '@/shared/ui';
+import { ChoiceChips, Button, EmptyState, Input, Screen, Text } from '@/shared/ui';
 
 import { usePost } from '../api/post';
 import { useUpdatePost } from '../api/update-post';
-import { ChoiceChips } from '../components/choice-chips';
 import { SERVINGS } from '../components/details-step';
 import { FeedToggle } from '../components/feed-toggle';
 import { isValidVolume, VolumeField } from '../components/volume-field';
