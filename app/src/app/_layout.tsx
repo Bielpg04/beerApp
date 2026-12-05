@@ -34,6 +34,24 @@ function RootNavigator() {
       <Stack.Protected guard={state === 'ready'}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="profile-edit" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="about" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="beer/[id]" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="beer/new" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="scan" options={{ presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="capture" options={{ presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="post/[id]/index" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="post/[id]/edit" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="user/[id]" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="friend-requests" options={{ headerShown: true }} />
+        <Stack.Screen name="friends" options={{ headerShown: true }} />
+        <Stack.Screen name="blocked" options={{ headerShown: true }} />
+        <Stack.Screen name="tagged" options={{ headerShown: true }} />
+        <Stack.Screen name="history" options={{ headerShown: true }} />
+        <Stack.Screen name="stats/index" options={{ headerShown: true }} />
+        <Stack.Screen name="stats/group" options={{ headerShown: true }} />
+        <Stack.Screen name="admin/beers" options={{ headerShown: true }} />
+        <Stack.Screen name="venue/[id]/index" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="venue/[id]/update" options={{ presentation: 'modal' }} />
       </Stack.Protected>
     </Stack>
   );
