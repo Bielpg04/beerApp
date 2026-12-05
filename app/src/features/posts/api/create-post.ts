@@ -30,6 +30,14 @@ export async function publishPost(draft: PostDraft, userId: string, storage: Pho
     publish_to_feed: draft.publishToFeed ?? undefined,
     tagged_user_ids: draft.tagged?.length ? draft.tagged.map((p) => p.id) : undefined,
     venue_id: draft.venue?.id ?? undefined,
+    ...(draft.capture && draft.photo?.source === 'camera'
+      ? {
+          capture_token: draft.capture.token,
+          scanned_barcode: draft.capture.barcode ?? undefined,
+          lat: draft.capture.lat ?? undefined,
+          lng: draft.capture.lng ?? undefined,
+        }
+      : {}),
   });
   if (error || !data) {
     if (uploaded) await storage.remove([uploaded.path, uploaded.thumbPath]).catch(() => undefined);
