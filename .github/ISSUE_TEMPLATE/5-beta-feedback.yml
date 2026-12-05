@@ -1,0 +1,28 @@
+name: Comentaris de la beta
+description: Un error, una idea o qualsevol cosa que hagis notat provant BeerApp.
+labels: [beta-feedback]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Què és?
+      options: [Un error, Una idea, Una altra cosa]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Explica-ho
+      description: Què feies, què ha passat i què esperaves. Si pots, afegeix una captura.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Mòbil
+      options: [iPhone, Android]
+  - type: input
+    id: version
+    attributes:
+      label: Versió de l'app
+      description: És a Perfil → Sobre l'app.

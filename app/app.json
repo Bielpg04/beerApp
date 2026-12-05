@@ -11,7 +11,10 @@
       "bundleIdentifier": "com.bielpg04.beerapp",
       "supportsTablet": false,
       "icon": "./assets/expo.icon",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "package": "com.bielpg04.beerapp",
@@ -41,12 +44,35 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "BeerApp uses your photos so you can choose a profile picture.",
-          "cameraPermission": "BeerApp uses the camera so you can take a profile picture.",
+          "photosPermission": "BeerApp uses your photos so you can choose a profile picture or add a photo of your beer.",
+          "cameraPermission": "BeerApp uses the camera to take your profile picture, photograph your beers and scan barcodes.",
           "microphonePermission": false
         }
       ],
-      "expo-apple-authentication"
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "BeerApp uses the camera to take your profile picture, photograph your beers and scan barcodes.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-apple-authentication",
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "BeerApp uses your location to show bars near you and suggest where you are when you log a beer.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isIosBackgroundLocationEnabled": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#208AEF"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -63,6 +89,11 @@
     "owner": "bili04",
     "updates": {
       "url": "https://u.expo.dev/01d29aad-c11f-42d8-8034-8cfa4b75bc02"
+    },
+    "locales": {
+      "ca": "./locales/permissions/ca.json",
+      "es": "./locales/permissions/es.json",
+      "en": "./locales/permissions/en.json"
     }
   }
 }

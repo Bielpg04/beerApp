@@ -7,3 +7,27 @@ jest.mock('@react-native-async-storage/async-storage', () => mockAsyncStorage);
 // The Supabase client is created on import; tests never reach the network.
 process.env.EXPO_PUBLIC_SUPABASE_URL = 'http://127.0.0.1:54321';
 process.env.EXPO_PUBLIC_SUPABASE_KEY = 'sb_publishable_test';
+
+// MapLibre is a native ESM module Jest can't load; tests that need the map mock it with props they inspect.
+jest.mock('@maplibre/maplibre-react-native', () => ({
+  Map: () => null,
+  Camera: () => null,
+  GeoJSONSource: () => null,
+  Layer: () => null,
+  UserLocation: () => null,
+}));
+
+// expo-notifications needs native modules; screens that use push mock what they inspect.
+jest.mock('expo-notifications', () => ({
+  getPermissionsAsync: jest.fn(async () => ({ status: 'undetermined' })),
+  requestPermissionsAsync: jest.fn(async () => ({ status: 'denied' })),
+  getExpoPushTokenAsync: jest.fn(),
+  setNotificationHandler: jest.fn(),
+  addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
+}));
+
+// expo-sharing is native; tests that share mock what they inspect.
+jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(async () => undefined) }));
+
+// Sentry is native; the root layout starts it only with a DSN.
+jest.mock('@sentry/react-native', () => ({ init: jest.fn(), wrap: (c: unknown) => c }));

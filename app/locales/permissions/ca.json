@@ -1,0 +1,5 @@
+{
+  "NSCameraUsageDescription": "BeerApp fa servir la càmera per fer la teva foto de perfil, fotografiar les cerveses i escanejar codis de barres.",
+  "NSPhotoLibraryUsageDescription": "BeerApp fa servir les teves fotos perquè puguis triar una foto de perfil o afegir la foto d'una cervesa.",
+  "NSLocationWhenInUseUsageDescription": "BeerApp fa servir la teva ubicació per mostrar-te bars a prop i suggerir on ets quan registres una cervesa."
+}
