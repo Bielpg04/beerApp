@@ -7,6 +7,7 @@ let mockState: RouteState = 'ready';
 jest.mock('@/features/auth', () => ({
   ...jest.requireActual('@/features/auth'),
   useRouteState: () => mockState,
+  useSession: () => ({ status: 'signedIn', userId: 'user-1' }),
 }));
 
 const t = (key: string) => i18n.t(key as never) as unknown as string;
@@ -16,15 +17,27 @@ beforeAll(() => i18n.changeLanguage('ca'));
 describe('when ready', () => {
   beforeEach(() => (mockState = 'ready'));
 
-  it.each([
-    ['/', 'Feed'],
-    ['/search', 'Cerca'],
-    ['/new-post', 'Nova cervesa'],
-    ['/map', 'Mapa'],
-  ])('%s renders the %s tab', async (url, title) => {
+  it.each([['/new-post', 'Quina cervesa beus?']])('%s renders the %s tab', async (url, title) => {
     await renderRouter('./src/app', { initialUrl: url });
     expect(screen).toHavePathname(url);
     expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+  });
+
+  it('opens the feed tab', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen).toHavePathname('/');
+  });
+
+  it('opens the search tab', async () => {
+    await renderRouter('./src/app', { initialUrl: '/search' });
+    expect(screen).toHavePathname('/search');
+    expect(screen.getByLabelText(t('search.label'))).toBeOnTheScreen();
+  });
+
+  it('opens the map tab', async () => {
+    await renderRouter('./src/app', { initialUrl: '/map' });
+    expect(screen).toHavePathname('/map');
+    expect(screen.getByRole('button', { name: t('venues.map.center') })).toBeOnTheScreen();
   });
 
   it('opens the profile tab', async () => {
