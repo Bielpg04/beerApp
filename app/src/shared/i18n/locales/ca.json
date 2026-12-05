@@ -278,6 +278,18 @@
       "replaceTitle": "Tens un registre a mitges",
       "replaceHint": "Si continues, es substituirà pel nou.",
       "replaceYes": "Substitueix-lo"
+    },
+    "history": {
+      "title": "El meu historial",
+      "all": "Sempre",
+      "thisMonth": "Aquest mes",
+      "thisYear": "Aquest any",
+      "beer": "Cervesa",
+      "venue": "Bar",
+      "friend": "Amic",
+      "clear": "Treu el filtre {{name}}",
+      "empty": "No hi ha cap registre amb aquests filtres.",
+      "noOptions": "Encara no n’hi ha cap al teu historial."
     }
   },
   "social": {
