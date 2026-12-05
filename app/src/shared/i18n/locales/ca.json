@@ -95,6 +95,603 @@
     "signOutConfirmYes": "Sí, tanca la sessió",
     "errors": {
       "bioTooLong": "Màxim 160 caràcters."
+    },
+    "stats": {
+      "posts_one": "{{count}} registre",
+      "posts_other": "{{count}} registres",
+      "beers_one": "{{count}} cervesa",
+      "beers_other": "{{count}} cerveses",
+      "friends_one": "{{count}} amic",
+      "friends_other": "{{count}} amics"
+    },
+    "notFound": "Aquest usuari no existeix",
+    "privateNotice": "Aquest perfil és privat. Fes-te amic de @{{username}} per veure les seves cerveses.",
+    "blockedNotice": "Has bloquejat @{{username}}. No veu res teu i tu tampoc res seu."
+  },
+  "about": {
+    "title": "Sobre l’app",
+    "version": "Versió {{version}}",
+    "dataTitle": "Dades",
+    "offLicence": "Dades de les cerveses sota llicència ODbL; imatges sota CC BY-SA. © Col·laboradors d’Open Food Facts.",
+    "obdbLicence": "Dades de les cerveseres sota llicència MIT."
+  },
+  "beers": {
+    "brewery": "Cervesera",
+    "style": "Estil",
+    "abv": "Alcohol",
+    "country": "País",
+    "source": "Dades: Open Food Facts",
+    "notFound": "No hem trobat aquesta cervesa",
+    "imageLabel": "Foto de {{name}}",
+    "styles": {
+      "non_alcoholic": "Sense alcohol",
+      "trappist": "Trapenca",
+      "abbey": "D’abadia",
+      "sour": "Àcida",
+      "fruit": "Afruitada",
+      "witbier": "Blanca (witbier)",
+      "wheat": "De blat",
+      "ipa": "IPA",
+      "pale_ale": "Pale ale",
+      "saison": "Saison",
+      "bock": "Bock",
+      "stout": "Stout",
+      "porter": "Porter",
+      "pilsner": "Pilsner",
+      "amber": "Ambrada",
+      "blonde": "Rossa",
+      "dark": "Negra",
+      "lager": "Lager"
+    },
+    "scan": {
+      "open": "Escaneja una cervesa",
+      "title": "Escaneja una cervesa",
+      "hint": "Apunta al codi de barres de l’ampolla o la llauna.",
+      "looking": "Buscant la cervesa…",
+      "notFound": "Encara no tenim aquesta cervesa",
+      "notBeer": "Aquest producte no és una cervesa",
+      "unavailable": "Ara mateix no podem buscar-la. Comprova la connexió i torna-ho a provar.",
+      "rateLimited": "Has fet massa cerques. Torna-ho a provar d’aquí a una estona.",
+      "invalid": "Aquest codi no és vàlid. Torna’l a escanejar.",
+      "again": "Escaneja’n una altra",
+      "cameraWhy": "Necessitem la càmera per llegir el codi de barres.",
+      "allowCamera": "Permet la càmera",
+      "cameraDenied": "No tenim permís per fer servir la càmera. El pots donar a Ajustos.",
+      "openSettings": "Obre Ajustos"
+    },
+    "new": {
+      "title": "Afegeix una cervesa",
+      "hint": "Quedarà pendent de revisió; mentrestant només la veuràs tu.",
+      "name": "Nom",
+      "brand": "Marca o cervesera",
+      "abv": "% d’alcohol (opcional)",
+      "barcode": "Codi de barres (opcional)",
+      "duplicates": "Potser és alguna d’aquestes?",
+      "save": "Afegeix-la",
+      "pending": "Pendent de revisió",
+      "add": "Afegeix-la al catàleg",
+      "errors": {
+        "barcode_taken": "Aquest codi de barres ja és d’una altra cervesa.",
+        "invalid_barcode": "Aquest codi de barres no és vàlid.",
+        "invalid_abv": "El % d’alcohol ha de ser entre 0 i 70.",
+        "too_many_pending": "Tens massa cerveses pendents de revisió.",
+        "generic": "No s’ha pogut afegir. Torna-ho a provar."
+      }
+    },
+    "review": {
+      "title": "Cerveses per revisar",
+      "empty": "No hi ha cap cervesa pendent.",
+      "forbidden": "Només per a administradors.",
+      "by": "Afegida per @{{username}}",
+      "posts_one": "{{count}} registre",
+      "posts_other": "{{count}} registres",
+      "approve": "Aprova",
+      "reject": "Rebutja",
+      "merge": "Fusiona",
+      "mergeTitle": "Fusiona «{{name}}» amb…",
+      "mergeSearch": "Busca la cervesa bona",
+      "error": "No s’ha pogut desar la revisió."
+    }
+  },
+  "posts": {
+    "serving": {
+      "tap": "Tirador",
+      "bottle": "Ampolla",
+      "can": "Llauna"
+    },
+    "notFound": "No hem trobat aquest registre",
+    "retroactive": "Retroactiu",
+    "notOnFeed": "Només al teu registre",
+    "photoLabel": "Foto de {{name}}",
+    "new": {
+      "beerTitle": "Quina cervesa beus?",
+      "photoTitle": "Una foto?",
+      "detailsTitle": "Detalls",
+      "back": "Enrere",
+      "searchLabel": "Cerca la cervesa",
+      "searchPlaceholder": "Nom o marca",
+      "scan": "Escaneja el codi de barres",
+      "recent": "Les teves últimes",
+      "noResults": "No la trobem",
+      "noResultsHint": "Prova amb una altra paraula o escaneja el codi de barres. Aviat podràs afegir-la tu.",
+      "photoHint": "Pots afegir-hi una foto o continuar sense.",
+      "noPhoto": "Continua sense foto",
+      "serving": "Com la beus?",
+      "volume": "Quantitat (opcional)",
+      "otherVolume": "Una altra",
+      "volumeMl": "Mil·lilitres",
+      "volumeRange": "Entre 50 i 5000 ml.",
+      "caption": "Text (opcional)",
+      "captionPlaceholder": "Amb qui? Què tal?",
+      "publish": "Publica",
+      "publishError": "No s’ha pogut publicar. Comprova la connexió i torna-ho a provar.",
+      "takePhoto": "Fes una foto",
+      "choosePhoto": "Tria de la galeria",
+      "takeAnother": "Fes-ne una altra",
+      "chooseAnother": "Tria’n una altra de la galeria",
+      "removePhoto": "Treu la foto",
+      "continue": "Continua",
+      "photoPreview": "Foto que publicaràs",
+      "photoPermission": "Cal permís per fer servir la càmera o les fotos. El pots donar a Ajustos.",
+      "photoGone": "La foto que havies triat ja no hi és. Tria’n una altra o continua sense.",
+      "discard": "Descarta",
+      "discardConfirm": "Vols descartar aquest registre?",
+      "discardConfirmYes": "Sí, descarta’l",
+      "tagError": "Alguna de les persones etiquetades ja no és amiga teva. Revisa les etiquetes."
+    },
+    "when": {
+      "label": "Quan?",
+      "now": "Ara",
+      "earlier": "Abans",
+      "day": "Dia",
+      "time": "Hora",
+      "retroNotice": "Es marcarà com a registre retroactiu.",
+      "feed": "Publica al feed",
+      "feedOnHint": "El veuran els altres.",
+      "feedOffHint": "Només es guardarà al teu registre.",
+      "usePhotoDate": "Fes servir la data de la foto ({{date}})"
+    },
+    "mine": {
+      "logFirst": "Registra la primera"
+    },
+    "edit": {
+      "title": "Edita el registre",
+      "open": "Edita",
+      "beerFixed": "La cervesa i la foto no es poden canviar. Si t’has equivocat, esborra el registre i fes-ne un altre.",
+      "dateLocked": "Aquest registre està verificat: la data no es pot canviar.",
+      "saveError": "No s’ha pogut desar. Comprova la connexió i torna-ho a provar."
+    },
+    "delete": {
+      "open": "Esborra",
+      "confirm": "Vols esborrar aquest registre?",
+      "cannotUndo": "S’esborraran el registre i la seva foto. No es pot desfer.",
+      "confirmYes": "Sí, esborra’l",
+      "error": "No s’ha pogut esborrar. Comprova la connexió i torna-ho a provar."
+    },
+    "grid": {
+      "more": "Mostra’n més",
+      "empty": "Encara no hi ha cap registre.",
+      "emptyMine": "Encara no has registrat cap cervesa."
+    },
+    "meToo": {
+      "open": "Jo també hi era → registra la meva",
+      "replaceTitle": "Tens un registre a mitges",
+      "replaceHint": "Si continues, es substituirà pel nou.",
+      "replaceYes": "Substitueix-lo"
+    },
+    "history": {
+      "title": "El meu historial",
+      "all": "Sempre",
+      "thisMonth": "Aquest mes",
+      "thisYear": "Aquest any",
+      "beer": "Cervesa",
+      "venue": "Bar",
+      "friend": "Amic",
+      "clear": "Treu el filtre {{name}}",
+      "empty": "No hi ha cap registre amb aquests filtres.",
+      "noOptions": "Encara no n’hi ha cap al teu historial."
+    },
+    "capture": {
+      "howTitle": "Com la beus?",
+      "tapGuide": "Enquadra el tirador i el got.",
+      "scanGuide": "Escaneja el codi de barres de l’ampolla o la llauna.",
+      "photoGuide": "Ara fes la foto de la cervesa.",
+      "skipScan": "No puc escanejar-lo",
+      "shoot": "Fes la foto",
+      "allowCamera": "Permet la càmera",
+      "error": "No s’ha pogut fer la foto. Torna-ho a provar."
+    },
+    "verification": {
+      "verified": "Verificada",
+      "partial": "Parcial",
+      "unverified": "No verificada",
+      "explain": {
+        "verified": "Foto feta amb l’app, al moment, al bar i amb la prova del format.",
+        "partial": "Foto feta amb l’app, però hi falta alguna prova.",
+        "unverified": "Foto de la galeria, sense foto o registre del passat."
+      },
+      "checks": {
+        "in_app_yes": "✓ Foto feta amb la càmera de l’app",
+        "in_app_no": "✗ No és una foto feta amb l’app",
+        "fresh_yes": "✓ Publicada al moment",
+        "fresh_no": "✗ No s’ha publicat al moment",
+        "near_venue_yes": "✓ Al bar",
+        "near_venue_no": "✗ A {{distance}} m del bar",
+        "format_evidence_yes": "✓ Prova del format (codi de barres o tirador)",
+        "format_evidence_no": "✗ Sense prova del format"
+      }
+    }
+  },
+  "social": {
+    "friendship": {
+      "add": "Afegeix com a amic",
+      "sent": "Sol·licitud enviada",
+      "cancel": "Cancel·la la sol·licitud",
+      "received": "@{{username}} vol ser el teu amic",
+      "accept": "Accepta",
+      "decline": "Rebutja",
+      "friends": "✓ Sou amics",
+      "remove": "Elimina l’amistat",
+      "removeConfirm": "Vols deixar de ser amic de @{{username}}?",
+      "removeHint": "Deixareu de veure els posts privats de l’altre. Podràs tornar a enviar-li una sol·licitud.",
+      "removeYes": "Sí, elimina l’amistat",
+      "error": "No s’ha pogut fer. Torna-ho a provar."
+    },
+    "requests": {
+      "title": "Sol·licituds d’amistat",
+      "empty": "No tens sol·licituds pendents.",
+      "gone": "Aquesta sol·licitud ja no existeix.",
+      "link_one": "Sol·licituds d’amistat · {{count}}",
+      "link_other": "Sol·licituds d’amistat · {{count}}"
+    },
+    "friends": {
+      "title": "Amics",
+      "empty": "Encara no tens amics.",
+      "emptyHint": "Busca algú pel seu @usuari i envia-li una sol·licitud.",
+      "link_one": "Amics · {{count}}",
+      "link_other": "Amics · {{count}}"
+    },
+    "find": {
+      "label": "Busca per @usuari",
+      "placeholder": "@usuari",
+      "none": "Ningú amb aquest nom d’usuari.",
+      "incoming": "T’ha enviat una sol·licitud"
+    },
+    "block": {
+      "open": "Bloqueja @{{username}}",
+      "confirm": "Vols bloquejar @{{username}}?",
+      "explain": "Deixareu de ser amics, no veureu res l’un de l’altre i no et podrà trobar ni enviar-te sol·licituds. No l’avisarem.",
+      "confirmYes": "Sí, bloqueja",
+      "unblock": "Desbloqueja"
+    },
+    "blocked": {
+      "title": "Usuaris bloquejats",
+      "empty": "No has bloquejat ningú.",
+      "unblockConfirm": "Vols desbloquejar @{{username}}?",
+      "unblockHint": "Tornareu a veure-us segons la privacitat de cadascú. L’amistat no es recupera: caldrà una sol·licitud nova.",
+      "unblockYes": "Sí, desbloqueja"
+    },
+    "tags": {
+      "title": "Amb qui?",
+      "add": "Etiqueta amics",
+      "filter": "Busca entre els teus amics",
+      "done": "Fet",
+      "with": "Amb {{names}}",
+      "noFriends": "Encara no tens amics per etiquetar."
+    }
+  },
+  "feed": {
+    "time": {
+      "now": "ara",
+      "minutes_one": "fa {{count}} min",
+      "minutes_other": "fa {{count}} min",
+      "hours_one": "fa {{count}} h",
+      "hours_other": "fa {{count}} h",
+      "days_one": "fa {{count}} dia",
+      "days_other": "fa {{count}} dies"
+    },
+    "empty": {
+      "title": "Encara no hi ha res per aquí",
+      "message": "Aquí veuràs les cerveses dels teus amics. Afegeix-ne alguns o registra la teva primera.",
+      "findFriends": "Busca amics"
+    },
+    "reactions": {
+      "cheers": "Salut",
+      "fire": "Brutal",
+      "laugh": "Quina gràcia",
+      "drool": "Quina enveja",
+      "who_one": "{{count}} reacció",
+      "who_other": "{{count}} reaccions",
+      "error": "No s’ha pogut desar la reacció.",
+      "title": "Reaccions",
+      "empty": "Encara no hi ha reaccions."
+    },
+    "comments": {
+      "title": "Comentaris",
+      "empty": "Encara no hi ha comentaris.",
+      "placeholder": "Escriu un comentari…",
+      "send": "Envia",
+      "reply": "Respon",
+      "replyingTo": "Responent a {{name}}",
+      "delete": "Esborra",
+      "deleteConfirm": "Vols esborrar aquest comentari?",
+      "deleteYes": "Sí, esborra’l",
+      "error": "No s’ha pogut enviar el comentari."
+    },
+    "history": {
+      "mine_one": "L’has begut {{count}} vegada",
+      "mine_other": "L’has begut {{count}} vegades",
+      "never": "Encara no l’has begut.",
+      "friends": "Amics que l’han begut",
+      "times_one": "{{count}} vegada",
+      "times_other": "{{count}} vegades"
+    },
+    "tags": {
+      "with": "amb",
+      "and": "i"
+    },
+    "tagged": {
+      "title": "On m’han etiquetat",
+      "empty": "Encara no t’han etiquetat enlloc.",
+      "remove": "Treure’m l’etiqueta",
+      "removeConfirm": "Vols treure’t d’aquest registre?",
+      "removeYes": "Sí, treu-me’n"
+    },
+    "venue": "📍 {{name}}"
+  },
+  "search": {
+    "label": "Cerca",
+    "placeholder": "Persones o cerveses",
+    "tabs": {
+      "all": "Tot",
+      "people": "Persones",
+      "beers": "Cerveses"
+    },
+    "recent": "Recents",
+    "clearRecent": "Esborra",
+    "hint": "Busca amics pel nom o el @usuari, i cerveses pel nom o la marca.",
+    "empty": "No hem trobat res."
+  },
+  "venues": {
+    "picker": {
+      "title": "On?",
+      "open": "Tria el bar",
+      "at": "📍 A {{name}}",
+      "remove": "Treu",
+      "search": "Busca un bar pel nom",
+      "noLocation": "Sense ubicació: busca el bar pel nom.",
+      "noneNear": "No hi ha cap bar a prop.",
+      "createHere": "Crea «{{name}}» aquí",
+      "createError": "No s’ha pogut crear el bar."
+    },
+    "map": {
+      "zoomIn": "Apropa’t per veure els bars.",
+      "center": "Centra’m",
+      "noLocation": "Sense permís d’ubicació no et podem centrar.",
+      "webOnly": "El mapa només és a l’app. Aquí tens els bars a prop teu."
+    },
+    "details": {
+      "notFound": "Aquest bar no existeix.",
+      "beers": "La carta",
+      "friends": "Els teus amics hi han begut"
+    },
+    "beer": {
+      "title": "On la serveixen"
+    },
+    "kind": {
+      "bar": "Bar",
+      "pub": "Pub",
+      "biergarten": "Biergarten",
+      "brewery": "Cerveseria",
+      "other": "Local"
+    },
+    "menu": {
+      "title": "Ajuda a omplir la carta",
+      "empty": "Encara ningú no ha dit què tenen.",
+      "confirmed_one": "confirmada per {{count}} persona",
+      "confirmed_other": "confirmada per {{count}} persones",
+      "stillThere": "Encara la tenen?",
+      "yesShort": "Sí",
+      "noShort": "No",
+      "yes": "Sí, encara tenen {{name}}",
+      "no": "Ja no tenen {{name}}",
+      "add": "Tenen alguna altra cervesa?",
+      "addSearch": "Busca la cervesa",
+      "addYes": "La tenen",
+      "price": "Quant t’ha costat {{name}}?",
+      "savePrice": "Desa el preu",
+      "thanks": "Gràcies! Ajudes tothom a saber què hi ha i quant costa.",
+      "error": "No s’ha pogut desar.",
+      "help": "Ajuda a omplir la carta",
+      "helpHint": "Saps què més tenen a {{name}} i quant costa?",
+      "notNow": "Ara no",
+      "update": "Actualitza la carta"
+    },
+    "filters": {
+      "beer": "Té la cervesa…",
+      "beerSearch": "Busca la cervesa",
+      "clearBeer": "Treu el filtre {{name}}",
+      "tap": "Tirador",
+      "friends": "Hi han begut amics"
+    }
+  },
+  "stats": {
+    "title": "Estadístiques",
+    "private": "Les estadístiques d’aquest perfil són privades.",
+    "basics": {
+      "title": "En xifres",
+      "posts_one": "{{count}} registre",
+      "posts_other": "{{count}} registres",
+      "uniqueBeers_one": "{{count}} cervesa diferent",
+      "uniqueBeers_other": "{{count}} cerveses diferents",
+      "liters": "{{value}} litres",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} països",
+      "styles_one": "{{count}} estil",
+      "styles_other": "{{count}} estils",
+      "breweries_one": "{{count}} cervesera",
+      "breweries_other": "{{count}} cerveseres",
+      "venues_one": "{{count}} bar",
+      "venues_other": "{{count}} bars"
+    },
+    "catalog": {
+      "title": "Del catàleg",
+      "total": "Has provat {{drunk}} de {{total}} cerveses",
+      "country": "Per país",
+      "brewery": "Per cervesera",
+      "style": "Per estil",
+      "showAll": "Mostra-ho tot"
+    },
+    "calendar": {
+      "title": "Calendari",
+      "day_one": "{{date}}: {{count}} registre",
+      "day_other": "{{date}}: {{count}} registres"
+    },
+    "streaks": {
+      "longest_one": "Ratxa més llarga: {{count}} dia",
+      "longest_other": "Ratxa més llarga: {{count}} dies",
+      "current_one": "Ratxa actual: {{count}} dia",
+      "current_other": "Ratxa actual: {{count}} dies"
+    },
+    "habits": {
+      "title": "Hàbits",
+      "weekday": "El dia que més beus: {{day}}",
+      "hour": "L’hora que més beus: les {{hour}} h"
+    },
+    "weekdays": {
+      "0": "diumenge",
+      "1": "dilluns",
+      "2": "dimarts",
+      "3": "dimecres",
+      "4": "dijous",
+      "5": "divendres",
+      "6": "dissabte"
+    },
+    "tops": {
+      "beers": "Les teves cerveses",
+      "venues": "Els teus bars"
+    },
+    "times_one": "{{count}} cop",
+    "times_other": "{{count}} cops",
+    "companion_one": "Company habitual: {{name}} ({{count}} cop)",
+    "companion_other": "Company habitual: {{name}} ({{count}} cops)",
+    "map": "Bars on has begut",
+    "group": {
+      "progress": "{{drunk}} de {{total}}",
+      "drunk": "{{name}}: ja l’has begut",
+      "notYet": "{{name}}: encara no"
+    },
+    "open": "Estadístiques"
+  },
+  "achievements": {
+    "title": "Logros",
+    "open": "Logros",
+    "unlocked": "{{count}} de {{total}} desbloquejats",
+    "progress": "{{value}} / {{threshold}}",
+    "verifiedOnly": "Només compten les cerveses verificades 🟢",
+    "unlockedOn": "Desbloquejat el {{date}}",
+    "private": "No pots veure els logros d'aquest perfil.",
+    "new_one": "Logro nou!",
+    "new_other": "{{count}} logros nous!",
+    "newClose": "Genial!",
+    "items": {
+      "first_beer": "Primera cervesa",
+      "posts_25": "Constant",
+      "posts_100": "Centenari",
+      "posts_500": "Llegenda",
+      "unique_10": "Tastador",
+      "unique_50": "Explorador",
+      "unique_100": "Col·leccionista",
+      "unique_500": "Enciclopèdia",
+      "unique_1000": "Mestre cerveser",
+      "countries_5": "Viatger",
+      "countries_10": "Rodamón",
+      "countries_25": "Ciutadà del món",
+      "styles_5": "Paladar curiós",
+      "styles_10": "Arc de Sant Martí",
+      "venues_10": "De bar en bar",
+      "venues_50": "Ruta de bars",
+      "venues_100": "Coneixedor de la ciutat",
+      "loyal_10": "Fidel",
+      "social_10": "Social",
+      "waze_25": "Waze cerveser",
+      "verified_10": "Verificat",
+      "verified_50": "Sense trampa",
+      "weekends_4": "Cap de setmana",
+      "weekends_12": "Ratxa de caps de setmana",
+      "completist": "Completista",
+      "unique_10_v": "Bronze verificat",
+      "unique_50_v": "Plata verificada",
+      "countries_5_v": "Or verificat",
+      "venues_10_v": "Medalla de bars",
+      "styles_3_v": "Estils verificats",
+      "styles_10_v": "Diamant"
+    },
+    "metric": {
+      "posts_one": "Registra {{count}} cervesa",
+      "posts_other": "Registra {{count}} cerveses",
+      "unique_beers_one": "Beu {{count}} cervesa diferent",
+      "unique_beers_other": "Beu {{count}} cerveses diferents",
+      "countries_one": "Beu cerveses de {{count}} país",
+      "countries_other": "Beu cerveses de {{count}} països",
+      "styles_one": "Prova {{count}} estil",
+      "styles_other": "Prova {{count}} estils",
+      "venues_one": "Beu a {{count}} bar",
+      "venues_other": "Beu a {{count}} bars diferents",
+      "loyal_venue_one": "Beu {{count}} cop al mateix bar",
+      "loyal_venue_other": "Beu {{count}} cops al mateix bar",
+      "social_posts_one": "Registra {{count}} cervesa amb amics",
+      "social_posts_other": "Registra {{count}} cerveses amb amics etiquetats",
+      "contributions_one": "Ajuda {{count}} cop amb cartes i preus",
+      "contributions_other": "Ajuda {{count}} cops amb cartes i preus",
+      "verified_posts_one": "Registra {{count}} cervesa verificada 🟢",
+      "verified_posts_other": "Registra {{count}} cerveses verificades 🟢",
+      "weekend_streak_one": "Beu {{count}} cap de setmana",
+      "weekend_streak_other": "Beu {{count}} caps de setmana seguits",
+      "complete_brewery_one": "Beu totes les cerveses d'una cervesera (5 o més)",
+      "complete_brewery_other": "Beu totes les cerveses d'una cervesera (5 o més)"
+    }
+  },
+  "notifications": {
+    "title": "Notificacions",
+    "bell": "Notificacions",
+    "bellUnread_one": "Notificacions, {{count}} sense llegir",
+    "bellUnread_other": "Notificacions, {{count}} sense llegir",
+    "empty": "Encara no tens notificacions",
+    "emptyHint": "Aquí veuràs les sol·licituds, reaccions, comentaris i logros.",
+    "markAllRead": "Marca-les totes com a llegides",
+    "someone": "Algú",
+    "beer": "cervesa",
+    "unread": "Sense llegir",
+    "text": {
+      "friend_request": "{{actor}} vol ser el teu amic",
+      "friend_accepted": "{{actor}} ha acceptat la teva sol·licitud",
+      "reaction": "{{actor}} ha reaccionat a la teva {{beer}}",
+      "comment": "{{actor}} ha comentat la teva {{beer}}",
+      "reply": "{{actor}} ha respost el teu comentari",
+      "tag": "{{actor}} t'ha etiquetat en una {{beer}}",
+      "achievement": "Has desbloquejat «{{name}}»"
+    },
+    "push": {
+      "title": "Notificacions push",
+      "enable": "Activa les notificacions push",
+      "enabled": "Les notificacions push estan activades en aquest dispositiu.",
+      "denied": "Les notificacions estan desactivades. Activa-les als ajustos del mòbil.",
+      "unavailable": "Aquest dispositiu no pot rebre notificacions push."
+    },
+    "settings": {
+      "title": "Ajustos de notificacions",
+      "open": "Ajustos",
+      "hint": "Tria què et notifiquem amb una push. Dins l'app les veuràs totes."
+    },
+    "types": {
+      "friend_request": "Sol·licituds d'amistat",
+      "friend_accepted": "Sol·licituds acceptades",
+      "reaction": "Reaccions",
+      "comment": "Comentaris",
+      "reply": "Respostes",
+      "tag": "Etiquetes",
+      "achievement": "Logros"
     }
   }
 }
