@@ -95,6 +95,659 @@
     "signOutConfirmYes": "Yes, sign out",
     "errors": {
       "bioTooLong": "Up to 160 characters."
+    },
+    "stats": {
+      "posts_one": "{{count}} post",
+      "posts_other": "{{count}} posts",
+      "beers_one": "{{count}} beer",
+      "beers_other": "{{count}} beers",
+      "friends_one": "{{count}} friend",
+      "friends_other": "{{count}} friends"
+    },
+    "notFound": "This user doesn’t exist",
+    "privateNotice": "This profile is private. Become friends with @{{username}} to see their beers.",
+    "blockedNotice": "You blocked @{{username}}. Neither of you can see the other."
+  },
+  "about": {
+    "title": "About the app",
+    "version": "Version {{version}}",
+    "dataTitle": "Data",
+    "offLicence": "Beer data under the ODbL licence; images under CC BY-SA. © Open Food Facts contributors.",
+    "obdbLicence": "Brewery data under the MIT licence."
+  },
+  "beers": {
+    "brewery": "Brewery",
+    "style": "Style",
+    "abv": "Alcohol",
+    "country": "Country",
+    "source": "Data: Open Food Facts",
+    "notFound": "We couldn’t find this beer",
+    "imageLabel": "Photo of {{name}}",
+    "styles": {
+      "non_alcoholic": "Non-alcoholic",
+      "trappist": "Trappist",
+      "abbey": "Abbey",
+      "sour": "Sour",
+      "fruit": "Fruit beer",
+      "witbier": "Witbier",
+      "wheat": "Wheat beer",
+      "ipa": "IPA",
+      "pale_ale": "Pale ale",
+      "saison": "Saison",
+      "bock": "Bock",
+      "stout": "Stout",
+      "porter": "Porter",
+      "pilsner": "Pilsner",
+      "amber": "Amber",
+      "blonde": "Blonde",
+      "dark": "Dark",
+      "lager": "Lager"
+    },
+    "scan": {
+      "open": "Scan a beer",
+      "title": "Scan a beer",
+      "hint": "Point at the barcode on the bottle or can.",
+      "looking": "Looking for the beer…",
+      "notFound": "We don’t have this beer yet",
+      "notBeer": "This product isn’t a beer",
+      "unavailable": "We can’t look it up right now. Check your connection and try again.",
+      "rateLimited": "You’ve done too many lookups. Try again in a while.",
+      "invalid": "This code isn’t valid. Scan it again.",
+      "again": "Scan another",
+      "cameraWhy": "We need the camera to read the barcode.",
+      "allowCamera": "Allow camera",
+      "cameraDenied": "We don’t have permission to use the camera. You can allow it in Settings.",
+      "openSettings": "Open Settings"
+    },
+    "new": {
+      "title": "Add a beer",
+      "hint": "It will be reviewed; until then only you can see it.",
+      "name": "Name",
+      "brand": "Brand or brewery",
+      "abv": "ABV % (optional)",
+      "barcode": "Barcode (optional)",
+      "duplicates": "Is it one of these?",
+      "save": "Add it",
+      "pending": "Pending review",
+      "add": "Add it to the catalog",
+      "errors": {
+        "barcode_taken": "That barcode already belongs to another beer.",
+        "invalid_barcode": "That barcode is not valid.",
+        "invalid_abv": "ABV must be between 0 and 70.",
+        "too_many_pending": "You have too many beers pending review.",
+        "generic": "Couldn’t add it. Please try again."
+      }
+    },
+    "review": {
+      "title": "Beers to review",
+      "empty": "No beers pending review.",
+      "forbidden": "Admins only.",
+      "by": "Added by @{{username}}",
+      "posts_one": "{{count}} post",
+      "posts_other": "{{count}} posts",
+      "approve": "Approve",
+      "reject": "Reject",
+      "merge": "Merge",
+      "mergeTitle": "Merge “{{name}}” into…",
+      "mergeSearch": "Search for the right beer",
+      "error": "Couldn’t save the review."
     }
+  },
+  "posts": {
+    "serving": {
+      "tap": "Draught",
+      "bottle": "Bottle",
+      "can": "Can"
+    },
+    "notFound": "We couldn’t find this post",
+    "retroactive": "Retroactive",
+    "notOnFeed": "Only in your log",
+    "photoLabel": "Photo of {{name}}",
+    "new": {
+      "beerTitle": "What are you drinking?",
+      "photoTitle": "Add a photo?",
+      "detailsTitle": "Details",
+      "back": "Back",
+      "searchLabel": "Find the beer",
+      "searchPlaceholder": "Name or brand",
+      "scan": "Scan the barcode",
+      "recent": "Your latest",
+      "noResults": "We can’t find it",
+      "noResultsHint": "Try another word or scan the barcode. Soon you’ll be able to add it yourself.",
+      "photoHint": "You can add a photo or carry on without one.",
+      "noPhoto": "Continue without a photo",
+      "serving": "How are you drinking it?",
+      "volume": "Amount (optional)",
+      "otherVolume": "Other",
+      "volumeMl": "Millilitres",
+      "volumeRange": "Between 50 and 5000 ml.",
+      "caption": "Text (optional)",
+      "captionPlaceholder": "Who with? How is it?",
+      "publish": "Post",
+      "publishError": "Couldn’t post. Check your connection and try again.",
+      "takePhoto": "Take a photo",
+      "choosePhoto": "Choose from library",
+      "takeAnother": "Take another",
+      "chooseAnother": "Choose another from library",
+      "removePhoto": "Remove photo",
+      "continue": "Continue",
+      "photoPreview": "Photo you will post",
+      "photoPermission": "Camera or photo access is needed. You can allow it in Settings.",
+      "photoGone": "The photo you picked is no longer there. Choose another or carry on without one.",
+      "discard": "Discard",
+      "discardConfirm": "Discard this post?",
+      "discardConfirmYes": "Yes, discard it",
+      "tagError": "Someone you tagged is no longer your friend. Check the tags."
+    },
+    "when": {
+      "label": "When?",
+      "now": "Now",
+      "earlier": "Earlier",
+      "day": "Day",
+      "time": "Time",
+      "retroNotice": "It will be marked as a retroactive post.",
+      "feed": "Post to the feed",
+      "feedOnHint": "Others will see it.",
+      "feedOffHint": "It will only be saved to your log.",
+      "usePhotoDate": "Use the photo’s date ({{date}})"
+    },
+    "mine": {
+      "logFirst": "Log your first one"
+    },
+    "edit": {
+      "title": "Edit post",
+      "open": "Edit",
+      "beerFixed": "The beer and the photo can’t be changed. If you got it wrong, delete the post and make a new one.",
+      "dateLocked": "This post is verified: its date can’t be changed.",
+      "saveError": "Couldn’t save. Check your connection and try again."
+    },
+    "delete": {
+      "open": "Delete",
+      "confirm": "Delete this post?",
+      "cannotUndo": "The post and its photo will be deleted. This can’t be undone.",
+      "confirmYes": "Yes, delete it",
+      "error": "Couldn’t delete. Check your connection and try again."
+    },
+    "grid": {
+      "more": "Show more",
+      "empty": "No posts yet.",
+      "emptyMine": "You haven’t logged a beer yet."
+    },
+    "meToo": {
+      "open": "I was there too → log mine",
+      "replaceTitle": "You have a post in progress",
+      "replaceHint": "If you continue, it will be replaced by the new one.",
+      "replaceYes": "Replace it"
+    },
+    "history": {
+      "title": "My history",
+      "all": "All time",
+      "thisMonth": "This month",
+      "thisYear": "This year",
+      "beer": "Beer",
+      "venue": "Bar",
+      "friend": "Friend",
+      "clear": "Remove the {{name}} filter",
+      "empty": "No posts match these filters.",
+      "noOptions": "None in your history yet."
+    },
+    "capture": {
+      "howTitle": "How are you drinking it?",
+      "tapGuide": "Frame the tap and the glass.",
+      "scanGuide": "Scan the barcode on the bottle or can.",
+      "photoGuide": "Now take the photo of the beer.",
+      "skipScan": "I can’t scan it",
+      "shoot": "Take the photo",
+      "allowCamera": "Allow the camera",
+      "error": "Couldn’t take the photo. Please try again."
+    },
+    "verification": {
+      "verified": "Verified",
+      "partial": "Partial",
+      "unverified": "Not verified",
+      "explain": {
+        "verified": "Photo taken with the app, right then, at the bar and with proof of the format.",
+        "partial": "Photo taken with the app, but some proof is missing.",
+        "unverified": "Gallery photo, no photo, or logged afterwards."
+      },
+      "checks": {
+        "in_app_yes": "✓ Photo taken with the app’s camera",
+        "in_app_no": "✗ Not a photo taken with the app",
+        "fresh_yes": "✓ Posted right then",
+        "fresh_no": "✗ Not posted right then",
+        "near_venue_yes": "✓ At the bar",
+        "near_venue_no": "✗ {{distance}} m from the bar",
+        "format_evidence_yes": "✓ Proof of the format (barcode or tap)",
+        "format_evidence_no": "✗ No proof of the format"
+      }
+    }
+  },
+  "social": {
+    "friendship": {
+      "add": "Add friend",
+      "sent": "Request sent",
+      "cancel": "Cancel request",
+      "received": "@{{username}} wants to be your friend",
+      "accept": "Accept",
+      "decline": "Decline",
+      "friends": "✓ Friends",
+      "remove": "Remove friend",
+      "removeConfirm": "Stop being friends with @{{username}}?",
+      "removeHint": "You’ll stop seeing each other’s private posts. You can send a new request later.",
+      "removeYes": "Yes, remove friend",
+      "error": "That didn’t work. Please try again."
+    },
+    "requests": {
+      "title": "Friend requests",
+      "empty": "You have no pending requests.",
+      "gone": "This request no longer exists.",
+      "link_one": "Friend requests · {{count}}",
+      "link_other": "Friend requests · {{count}}"
+    },
+    "friends": {
+      "title": "Friends",
+      "empty": "No friends yet.",
+      "emptyHint": "Find someone by their @username and send them a request.",
+      "link_one": "Friends · {{count}}",
+      "link_other": "Friends · {{count}}"
+    },
+    "find": {
+      "label": "Search by @username",
+      "placeholder": "@username",
+      "none": "Nobody with that username.",
+      "incoming": "Sent you a request"
+    },
+    "block": {
+      "open": "Block @{{username}}",
+      "confirm": "Block @{{username}}?",
+      "explain": "You’ll stop being friends, neither of you will see the other, and they won’t be able to find you or send you requests. We won’t tell them.",
+      "confirmYes": "Yes, block",
+      "unblock": "Unblock"
+    },
+    "blocked": {
+      "title": "Blocked users",
+      "empty": "You haven’t blocked anyone.",
+      "unblockConfirm": "Unblock @{{username}}?",
+      "unblockHint": "You’ll see each other again as your privacy settings allow. The friendship doesn’t come back: you’ll need a new request.",
+      "unblockYes": "Yes, unblock"
+    },
+    "tags": {
+      "title": "Who with?",
+      "add": "Tag friends",
+      "filter": "Search your friends",
+      "done": "Done",
+      "with": "With {{names}}",
+      "noFriends": "You have no friends to tag yet."
+    }
+  },
+  "feed": {
+    "time": {
+      "now": "now",
+      "minutes_one": "{{count}} min ago",
+      "minutes_other": "{{count}} min ago",
+      "hours_one": "{{count}} h ago",
+      "hours_other": "{{count}} h ago",
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago"
+    },
+    "empty": {
+      "title": "Nothing here yet",
+      "message": "Your friends’ beers will show up here. Add some friends or log your first beer.",
+      "findFriends": "Find friends"
+    },
+    "reactions": {
+      "cheers": "Cheers",
+      "fire": "Fire",
+      "laugh": "Funny",
+      "drool": "Jealous",
+      "who_one": "{{count}} reaction",
+      "who_other": "{{count}} reactions",
+      "error": "Couldn’t save your reaction.",
+      "title": "Reactions",
+      "empty": "No reactions yet."
+    },
+    "comments": {
+      "title": "Comments",
+      "empty": "No comments yet.",
+      "placeholder": "Write a comment…",
+      "send": "Send",
+      "reply": "Reply",
+      "replyingTo": "Replying to {{name}}",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this comment?",
+      "deleteYes": "Yes, delete it",
+      "error": "Couldn’t send your comment."
+    },
+    "history": {
+      "mine_one": "You’ve had it {{count}} time",
+      "mine_other": "You’ve had it {{count}} times",
+      "never": "You haven’t had it yet.",
+      "friends": "Friends who’ve had it",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times"
+    },
+    "tags": {
+      "with": "with",
+      "and": "and"
+    },
+    "tagged": {
+      "title": "Where I’ve been tagged",
+      "empty": "Nobody has tagged you yet.",
+      "remove": "Remove my tag",
+      "removeConfirm": "Remove yourself from this post?",
+      "removeYes": "Yes, remove me"
+    },
+    "venue": "📍 {{name}}"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "People or beers",
+    "tabs": {
+      "all": "All",
+      "people": "People",
+      "beers": "Beers"
+    },
+    "recent": "Recent",
+    "clearRecent": "Clear",
+    "hint": "Find friends by name or @username, and beers by name or brand.",
+    "empty": "Nothing found."
+  },
+  "venues": {
+    "picker": {
+      "title": "Where?",
+      "open": "Pick the bar",
+      "at": "📍 At {{name}}",
+      "remove": "Remove",
+      "search": "Search a bar by name",
+      "noLocation": "No location: search the bar by name.",
+      "noneNear": "No bars nearby.",
+      "createHere": "Create “{{name}}” here",
+      "createError": "Couldn’t create the bar."
+    },
+    "map": {
+      "zoomIn": "Zoom in to see the bars.",
+      "center": "Centre on me",
+      "noLocation": "We can’t centre the map without location access.",
+      "webOnly": "The map is only in the app. Here are the bars near you."
+    },
+    "details": {
+      "notFound": "This bar doesn’t exist.",
+      "beers": "The menu",
+      "friends": "Your friends drank here"
+    },
+    "beer": {
+      "title": "Where they serve it"
+    },
+    "kind": {
+      "bar": "Bar",
+      "pub": "Pub",
+      "biergarten": "Beer garden",
+      "brewery": "Brewery",
+      "other": "Venue"
+    },
+    "menu": {
+      "title": "Help fill the menu",
+      "empty": "Nobody has said what they have yet.",
+      "confirmed_one": "confirmed by {{count}} person",
+      "confirmed_other": "confirmed by {{count}} people",
+      "stillThere": "Do they still have it?",
+      "yesShort": "Yes",
+      "noShort": "No",
+      "yes": "Yes, they still have {{name}}",
+      "no": "They no longer have {{name}}",
+      "add": "Do they have another beer?",
+      "addSearch": "Search the beer",
+      "addYes": "They have it",
+      "price": "How much was {{name}}?",
+      "savePrice": "Save the price",
+      "thanks": "Thanks! You help everyone know what’s there and how much it costs.",
+      "error": "Couldn’t save it.",
+      "help": "Help fill the menu",
+      "helpHint": "Do you know what else {{name}} has and how much it costs?",
+      "notNow": "Not now",
+      "update": "Update the menu"
+    },
+    "filters": {
+      "beer": "Has the beer…",
+      "beerSearch": "Search the beer",
+      "clearBeer": "Remove the {{name}} filter",
+      "tap": "On tap",
+      "friends": "Friends drank here"
+    }
+  },
+  "stats": {
+    "title": "Stats",
+    "private": "This profile’s stats are private.",
+    "basics": {
+      "title": "In numbers",
+      "posts_one": "{{count}} post",
+      "posts_other": "{{count}} posts",
+      "uniqueBeers_one": "{{count}} different beer",
+      "uniqueBeers_other": "{{count}} different beers",
+      "liters": "{{value}} litres",
+      "countries_one": "{{count}} country",
+      "countries_other": "{{count}} countries",
+      "styles_one": "{{count}} style",
+      "styles_other": "{{count}} styles",
+      "breweries_one": "{{count}} brewery",
+      "breweries_other": "{{count}} breweries",
+      "venues_one": "{{count}} bar",
+      "venues_other": "{{count}} bars"
+    },
+    "catalog": {
+      "title": "Of the catalog",
+      "total": "You’ve tried {{drunk}} of {{total}} beers",
+      "country": "By country",
+      "brewery": "By brewery",
+      "style": "By style",
+      "showAll": "Show all"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "day_one": "{{date}}: {{count}} post",
+      "day_other": "{{date}}: {{count}} posts"
+    },
+    "streaks": {
+      "longest_one": "Longest streak: {{count}} day",
+      "longest_other": "Longest streak: {{count}} days",
+      "current_one": "Current streak: {{count}} day",
+      "current_other": "Current streak: {{count}} days"
+    },
+    "habits": {
+      "title": "Habits",
+      "weekday": "Your busiest day: {{day}}",
+      "hour": "Your busiest hour: {{hour}}:00"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "tops": {
+      "beers": "Your beers",
+      "venues": "Your bars"
+    },
+    "times_one": "{{count}} time",
+    "times_other": "{{count}} times",
+    "companion_one": "Usual company: {{name}} ({{count}} time)",
+    "companion_other": "Usual company: {{name}} ({{count}} times)",
+    "map": "Bars where you drank",
+    "group": {
+      "progress": "{{drunk}} of {{total}}",
+      "drunk": "{{name}}: already had it",
+      "notYet": "{{name}}: not yet"
+    },
+    "open": "Stats"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "open": "Achievements",
+    "unlocked": "{{count}} of {{total}} unlocked",
+    "progress": "{{value}} / {{threshold}}",
+    "verifiedOnly": "Only verified beers count 🟢",
+    "unlockedOn": "Unlocked on {{date}}",
+    "private": "You can't see this profile's achievements.",
+    "new_one": "New achievement!",
+    "new_other": "{{count}} new achievements!",
+    "newClose": "Great!",
+    "items": {
+      "first_beer": "First beer",
+      "posts_25": "Regular",
+      "posts_100": "Centurion",
+      "posts_500": "Legend",
+      "unique_10": "Taster",
+      "unique_50": "Explorer",
+      "unique_100": "Collector",
+      "unique_500": "Encyclopedia",
+      "unique_1000": "Beer master",
+      "countries_5": "Traveller",
+      "countries_10": "Globetrotter",
+      "countries_25": "World citizen",
+      "styles_5": "Curious palate",
+      "styles_10": "Rainbow",
+      "venues_10": "Bar hopper",
+      "venues_50": "Bar crawler",
+      "venues_100": "City insider",
+      "loyal_10": "Loyal",
+      "social_10": "Social",
+      "waze_25": "Beer Waze",
+      "verified_10": "Verified",
+      "verified_50": "No tricks",
+      "weekends_4": "Weekender",
+      "weekends_12": "Weekend streak",
+      "completist": "Completist",
+      "unique_10_v": "Verified bronze",
+      "unique_50_v": "Verified silver",
+      "countries_5_v": "Verified gold",
+      "venues_10_v": "Bar medal",
+      "styles_3_v": "Verified styles",
+      "styles_10_v": "Diamond"
+    },
+    "metric": {
+      "posts_one": "Log {{count}} beer",
+      "posts_other": "Log {{count}} beers",
+      "unique_beers_one": "Drink {{count}} different beer",
+      "unique_beers_other": "Drink {{count}} different beers",
+      "countries_one": "Drink beers from {{count}} country",
+      "countries_other": "Drink beers from {{count}} countries",
+      "styles_one": "Try {{count}} style",
+      "styles_other": "Try {{count}} styles",
+      "venues_one": "Drink at {{count}} bar",
+      "venues_other": "Drink at {{count}} different bars",
+      "loyal_venue_one": "Drink {{count}} time at the same bar",
+      "loyal_venue_other": "Drink {{count}} times at the same bar",
+      "social_posts_one": "Log {{count}} beer with friends",
+      "social_posts_other": "Log {{count}} beers with friends tagged",
+      "contributions_one": "Help {{count}} time with menus and prices",
+      "contributions_other": "Help {{count}} times with menus and prices",
+      "verified_posts_one": "Log {{count}} verified beer 🟢",
+      "verified_posts_other": "Log {{count}} verified beers 🟢",
+      "weekend_streak_one": "Drink on {{count}} weekend",
+      "weekend_streak_other": "Drink on {{count}} weekends in a row",
+      "complete_brewery_one": "Drink every beer from a brewery (5 or more)",
+      "complete_brewery_other": "Drink every beer from a brewery (5 or more)"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellUnread_one": "Notifications, {{count}} unread",
+    "bellUnread_other": "Notifications, {{count}} unread",
+    "empty": "No notifications yet",
+    "emptyHint": "You'll see friend requests, reactions, comments and achievements here.",
+    "markAllRead": "Mark all as read",
+    "someone": "Someone",
+    "beer": "beer",
+    "unread": "Unread",
+    "text": {
+      "friend_request": "{{actor}} wants to be your friend",
+      "friend_accepted": "{{actor}} accepted your friend request",
+      "reaction": "{{actor}} reacted to your {{beer}}",
+      "comment": "{{actor}} commented on your {{beer}}",
+      "reply": "{{actor}} replied to your comment",
+      "tag": "{{actor}} tagged you in a {{beer}}",
+      "achievement": "You unlocked “{{name}}”"
+    },
+    "push": {
+      "title": "Push notifications",
+      "enable": "Turn on push notifications",
+      "enabled": "Push notifications are on for this device.",
+      "denied": "Notifications are turned off. Turn them on in your phone settings.",
+      "unavailable": "This device can't receive push notifications."
+    },
+    "settings": {
+      "title": "Notification settings",
+      "open": "Settings",
+      "hint": "Choose what we send you as a push. In the app you'll see them all."
+    },
+    "types": {
+      "friend_request": "Friend requests",
+      "friend_accepted": "Accepted requests",
+      "reaction": "Reactions",
+      "comment": "Comments",
+      "reply": "Replies",
+      "tag": "Tags",
+      "achievement": "Achievements"
+    }
+  },
+  "moderation": {
+    "report": {
+      "open": "Report",
+      "send": "Send report",
+      "details": "Tell us more (optional)",
+      "close": "Close",
+      "thanks": "Thanks! We'll review it as soon as we can.",
+      "blockHint": "If you don't want to see anything else from this person, you can also block them from their profile.",
+      "title": {
+        "post": "Report post",
+        "comment": "Report comment",
+        "user": "Report user"
+      }
+    },
+    "reasons": {
+      "spam": "Spam",
+      "offensive": "Offensive",
+      "inappropriate": "Inappropriate",
+      "other": "Other"
+    },
+    "admin": {
+      "title": "Reports",
+      "empty": "Nothing to review",
+      "count_one": "{{count}} report",
+      "count_other": "{{count}} reports",
+      "type": {
+        "post": "Post",
+        "comment": "Comment",
+        "user": "User"
+      },
+      "dismiss": "Dismiss",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this content? This can't be undone.",
+      "deleteConfirmYes": "Yes, delete it",
+      "openPost": "Open post",
+      "openProfile": "Open profile"
+    }
+  },
+  "account": {
+    "delete": {
+      "open": "Delete account",
+      "confirm": "Delete your account?",
+      "cannotUndo": "Your profile, beers, photos, comments, reactions, friends and achievements will be deleted. This can't be undone.",
+      "confirmYes": "Yes, delete my account",
+      "error": "Couldn't delete your account. Please try again."
+    },
+    "export": {
+      "open": "Download my data",
+      "error": "Couldn't download your data. Please try again."
+    }
+  },
+  "legal": {
+    "title": "Privacy and terms",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
   }
 }

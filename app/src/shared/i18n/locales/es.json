@@ -95,6 +95,659 @@
     "signOutConfirmYes": "Sí, cerrar sesión",
     "errors": {
       "bioTooLong": "Máximo 160 caracteres."
+    },
+    "stats": {
+      "posts_one": "{{count}} registro",
+      "posts_other": "{{count}} registros",
+      "beers_one": "{{count}} cerveza",
+      "beers_other": "{{count}} cervezas",
+      "friends_one": "{{count}} amigo",
+      "friends_other": "{{count}} amigos"
+    },
+    "notFound": "Este usuario no existe",
+    "privateNotice": "Este perfil es privado. Hazte amigo de @{{username}} para ver sus cervezas.",
+    "blockedNotice": "Has bloqueado a @{{username}}. No ve nada tuyo y tú tampoco nada suyo."
+  },
+  "about": {
+    "title": "Acerca de la app",
+    "version": "Versión {{version}}",
+    "dataTitle": "Datos",
+    "offLicence": "Datos de las cervezas bajo licencia ODbL; imágenes bajo CC BY-SA. © Colaboradores de Open Food Facts.",
+    "obdbLicence": "Datos de las cerveceras bajo licencia MIT."
+  },
+  "beers": {
+    "brewery": "Cervecera",
+    "style": "Estilo",
+    "abv": "Alcohol",
+    "country": "País",
+    "source": "Datos: Open Food Facts",
+    "notFound": "No hemos encontrado esta cerveza",
+    "imageLabel": "Foto de {{name}}",
+    "styles": {
+      "non_alcoholic": "Sin alcohol",
+      "trappist": "Trapense",
+      "abbey": "De abadía",
+      "sour": "Ácida",
+      "fruit": "Afrutada",
+      "witbier": "Blanca (witbier)",
+      "wheat": "De trigo",
+      "ipa": "IPA",
+      "pale_ale": "Pale ale",
+      "saison": "Saison",
+      "bock": "Bock",
+      "stout": "Stout",
+      "porter": "Porter",
+      "pilsner": "Pilsner",
+      "amber": "Ámbar",
+      "blonde": "Rubia",
+      "dark": "Negra",
+      "lager": "Lager"
+    },
+    "scan": {
+      "open": "Escanea una cerveza",
+      "title": "Escanea una cerveza",
+      "hint": "Apunta al código de barras de la botella o la lata.",
+      "looking": "Buscando la cerveza…",
+      "notFound": "Todavía no tenemos esta cerveza",
+      "notBeer": "Este producto no es una cerveza",
+      "unavailable": "Ahora mismo no podemos buscarla. Comprueba la conexión y vuelve a intentarlo.",
+      "rateLimited": "Has hecho demasiadas búsquedas. Vuelve a intentarlo dentro de un rato.",
+      "invalid": "Este código no es válido. Vuelve a escanearlo.",
+      "again": "Escanea otra",
+      "cameraWhy": "Necesitamos la cámara para leer el código de barras.",
+      "allowCamera": "Permitir la cámara",
+      "cameraDenied": "No tenemos permiso para usar la cámara. Puedes darlo en Ajustes.",
+      "openSettings": "Abrir Ajustes"
+    },
+    "new": {
+      "title": "Añade una cerveza",
+      "hint": "Quedará pendiente de revisión; mientras tanto solo la verás tú.",
+      "name": "Nombre",
+      "brand": "Marca o cervecera",
+      "abv": "% de alcohol (opcional)",
+      "barcode": "Código de barras (opcional)",
+      "duplicates": "¿Quizá es alguna de estas?",
+      "save": "Añadirla",
+      "pending": "Pendiente de revisión",
+      "add": "Añadirla al catálogo",
+      "errors": {
+        "barcode_taken": "Este código de barras ya es de otra cerveza.",
+        "invalid_barcode": "Este código de barras no es válido.",
+        "invalid_abv": "El % de alcohol tiene que estar entre 0 y 70.",
+        "too_many_pending": "Tienes demasiadas cervezas pendientes de revisión.",
+        "generic": "No se ha podido añadir. Inténtalo de nuevo."
+      }
+    },
+    "review": {
+      "title": "Cervezas por revisar",
+      "empty": "No hay ninguna cerveza pendiente.",
+      "forbidden": "Solo para administradores.",
+      "by": "Añadida por @{{username}}",
+      "posts_one": "{{count}} registro",
+      "posts_other": "{{count}} registros",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "merge": "Fusionar",
+      "mergeTitle": "Fusionar «{{name}}» con…",
+      "mergeSearch": "Busca la cerveza correcta",
+      "error": "No se ha podido guardar la revisión."
     }
+  },
+  "posts": {
+    "serving": {
+      "tap": "Grifo",
+      "bottle": "Botella",
+      "can": "Lata"
+    },
+    "notFound": "No hemos encontrado este registro",
+    "retroactive": "Retroactivo",
+    "notOnFeed": "Solo en tu registro",
+    "photoLabel": "Foto de {{name}}",
+    "new": {
+      "beerTitle": "¿Qué cerveza bebes?",
+      "photoTitle": "¿Una foto?",
+      "detailsTitle": "Detalles",
+      "back": "Atrás",
+      "searchLabel": "Busca la cerveza",
+      "searchPlaceholder": "Nombre o marca",
+      "scan": "Escanea el código de barras",
+      "recent": "Tus últimas",
+      "noResults": "No la encontramos",
+      "noResultsHint": "Prueba con otra palabra o escanea el código de barras. Pronto podrás añadirla tú.",
+      "photoHint": "Puedes añadir una foto o seguir sin ella.",
+      "noPhoto": "Sigue sin foto",
+      "serving": "¿Cómo la bebes?",
+      "volume": "Cantidad (opcional)",
+      "otherVolume": "Otra",
+      "volumeMl": "Mililitros",
+      "volumeRange": "Entre 50 y 5000 ml.",
+      "caption": "Texto (opcional)",
+      "captionPlaceholder": "¿Con quién? ¿Qué tal?",
+      "publish": "Publica",
+      "publishError": "No se ha podido publicar. Comprueba la conexión y vuelve a intentarlo.",
+      "takePhoto": "Haz una foto",
+      "choosePhoto": "Elige de la galería",
+      "takeAnother": "Haz otra",
+      "chooseAnother": "Elige otra de la galería",
+      "removePhoto": "Quita la foto",
+      "continue": "Sigue",
+      "photoPreview": "Foto que publicarás",
+      "photoPermission": "Hace falta permiso para usar la cámara o las fotos. Puedes darlo en Ajustes.",
+      "photoGone": "La foto que habías elegido ya no está. Elige otra o sigue sin ella.",
+      "discard": "Descarta",
+      "discardConfirm": "¿Quieres descartar este registro?",
+      "discardConfirmYes": "Sí, descártalo",
+      "tagError": "Alguna de las personas etiquetadas ya no es amiga tuya. Revisa las etiquetas."
+    },
+    "when": {
+      "label": "¿Cuándo?",
+      "now": "Ahora",
+      "earlier": "Antes",
+      "day": "Día",
+      "time": "Hora",
+      "retroNotice": "Se marcará como registro retroactivo.",
+      "feed": "Publica en el feed",
+      "feedOnHint": "Lo verán los demás.",
+      "feedOffHint": "Solo se guardará en tu registro.",
+      "usePhotoDate": "Usa la fecha de la foto ({{date}})"
+    },
+    "mine": {
+      "logFirst": "Registra la primera"
+    },
+    "edit": {
+      "title": "Edita el registro",
+      "open": "Edita",
+      "beerFixed": "La cerveza y la foto no se pueden cambiar. Si te has equivocado, borra el registro y haz otro.",
+      "dateLocked": "Este registro está verificado: la fecha no se puede cambiar.",
+      "saveError": "No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo."
+    },
+    "delete": {
+      "open": "Borra",
+      "confirm": "¿Quieres borrar este registro?",
+      "cannotUndo": "Se borrarán el registro y su foto. No se puede deshacer.",
+      "confirmYes": "Sí, bórralo",
+      "error": "No se ha podido borrar. Comprueba la conexión y vuelve a intentarlo."
+    },
+    "grid": {
+      "more": "Mostrar más",
+      "empty": "Todavía no hay ningún registro.",
+      "emptyMine": "Todavía no has registrado ninguna cerveza."
+    },
+    "meToo": {
+      "open": "Yo también estaba → registra la mía",
+      "replaceTitle": "Tienes un registro a medias",
+      "replaceHint": "Si continúas, se sustituirá por el nuevo.",
+      "replaceYes": "Sustituirlo"
+    },
+    "history": {
+      "title": "Mi historial",
+      "all": "Siempre",
+      "thisMonth": "Este mes",
+      "thisYear": "Este año",
+      "beer": "Cerveza",
+      "venue": "Bar",
+      "friend": "Amigo",
+      "clear": "Quitar el filtro {{name}}",
+      "empty": "No hay ningún registro con estos filtros.",
+      "noOptions": "Todavía no hay ninguno en tu historial."
+    },
+    "capture": {
+      "howTitle": "¿Cómo la bebes?",
+      "tapGuide": "Encuadra el grifo y el vaso.",
+      "scanGuide": "Escanea el código de barras de la botella o la lata.",
+      "photoGuide": "Ahora haz la foto de la cerveza.",
+      "skipScan": "No puedo escanearlo",
+      "shoot": "Hacer la foto",
+      "allowCamera": "Permitir la cámara",
+      "error": "No se ha podido hacer la foto. Inténtalo de nuevo."
+    },
+    "verification": {
+      "verified": "Verificada",
+      "partial": "Parcial",
+      "unverified": "No verificada",
+      "explain": {
+        "verified": "Foto hecha con la app, al momento, en el bar y con la prueba del formato.",
+        "partial": "Foto hecha con la app, pero falta alguna prueba.",
+        "unverified": "Foto de la galería, sin foto o registro del pasado."
+      },
+      "checks": {
+        "in_app_yes": "✓ Foto hecha con la cámara de la app",
+        "in_app_no": "✗ No es una foto hecha con la app",
+        "fresh_yes": "✓ Publicada al momento",
+        "fresh_no": "✗ No se ha publicado al momento",
+        "near_venue_yes": "✓ En el bar",
+        "near_venue_no": "✗ A {{distance}} m del bar",
+        "format_evidence_yes": "✓ Prueba del formato (código de barras o grifo)",
+        "format_evidence_no": "✗ Sin prueba del formato"
+      }
+    }
+  },
+  "social": {
+    "friendship": {
+      "add": "Añadir como amigo",
+      "sent": "Solicitud enviada",
+      "cancel": "Cancelar la solicitud",
+      "received": "@{{username}} quiere ser tu amigo",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "friends": "✓ Sois amigos",
+      "remove": "Eliminar la amistad",
+      "removeConfirm": "¿Quieres dejar de ser amigo de @{{username}}?",
+      "removeHint": "Dejaréis de ver los posts privados del otro. Podrás volver a enviarle una solicitud.",
+      "removeYes": "Sí, eliminar la amistad",
+      "error": "No se ha podido hacer. Inténtalo de nuevo."
+    },
+    "requests": {
+      "title": "Solicitudes de amistad",
+      "empty": "No tienes solicitudes pendientes.",
+      "gone": "Esta solicitud ya no existe.",
+      "link_one": "Solicitudes de amistad · {{count}}",
+      "link_other": "Solicitudes de amistad · {{count}}"
+    },
+    "friends": {
+      "title": "Amigos",
+      "empty": "Todavía no tienes amigos.",
+      "emptyHint": "Busca a alguien por su @usuario y envíale una solicitud.",
+      "link_one": "Amigos · {{count}}",
+      "link_other": "Amigos · {{count}}"
+    },
+    "find": {
+      "label": "Buscar por @usuario",
+      "placeholder": "@usuario",
+      "none": "Nadie con este nombre de usuario.",
+      "incoming": "Te ha enviado una solicitud"
+    },
+    "block": {
+      "open": "Bloquear a @{{username}}",
+      "confirm": "¿Quieres bloquear a @{{username}}?",
+      "explain": "Dejaréis de ser amigos, no veréis nada el uno del otro y no podrá encontrarte ni enviarte solicitudes. No le avisaremos.",
+      "confirmYes": "Sí, bloquear",
+      "unblock": "Desbloquear"
+    },
+    "blocked": {
+      "title": "Usuarios bloqueados",
+      "empty": "No has bloqueado a nadie.",
+      "unblockConfirm": "¿Quieres desbloquear a @{{username}}?",
+      "unblockHint": "Volveréis a veros según la privacidad de cada uno. La amistad no se recupera: hará falta una solicitud nueva.",
+      "unblockYes": "Sí, desbloquear"
+    },
+    "tags": {
+      "title": "¿Con quién?",
+      "add": "Etiquetar amigos",
+      "filter": "Busca entre tus amigos",
+      "done": "Hecho",
+      "with": "Con {{names}}",
+      "noFriends": "Todavía no tienes amigos para etiquetar."
+    }
+  },
+  "feed": {
+    "time": {
+      "now": "ahora",
+      "minutes_one": "hace {{count}} min",
+      "minutes_other": "hace {{count}} min",
+      "hours_one": "hace {{count}} h",
+      "hours_other": "hace {{count}} h",
+      "days_one": "hace {{count}} día",
+      "days_other": "hace {{count}} días"
+    },
+    "empty": {
+      "title": "Todavía no hay nada por aquí",
+      "message": "Aquí verás las cervezas de tus amigos. Añade algunos o registra la primera.",
+      "findFriends": "Buscar amigos"
+    },
+    "reactions": {
+      "cheers": "Salud",
+      "fire": "Brutal",
+      "laugh": "Qué gracia",
+      "drool": "Qué envidia",
+      "who_one": "{{count}} reacción",
+      "who_other": "{{count}} reacciones",
+      "error": "No se ha podido guardar la reacción.",
+      "title": "Reacciones",
+      "empty": "Todavía no hay reacciones."
+    },
+    "comments": {
+      "title": "Comentarios",
+      "empty": "Todavía no hay comentarios.",
+      "placeholder": "Escribe un comentario…",
+      "send": "Enviar",
+      "reply": "Responder",
+      "replyingTo": "Respondiendo a {{name}}",
+      "delete": "Borrar",
+      "deleteConfirm": "¿Quieres borrar este comentario?",
+      "deleteYes": "Sí, bórralo",
+      "error": "No se ha podido enviar el comentario."
+    },
+    "history": {
+      "mine_one": "La has bebido {{count}} vez",
+      "mine_other": "La has bebido {{count}} veces",
+      "never": "Todavía no la has bebido.",
+      "friends": "Amigos que la han bebido",
+      "times_one": "{{count}} vez",
+      "times_other": "{{count}} veces"
+    },
+    "tags": {
+      "with": "con",
+      "and": "y"
+    },
+    "tagged": {
+      "title": "Dónde me han etiquetado",
+      "empty": "Todavía no te han etiquetado en ningún sitio.",
+      "remove": "Quitarme la etiqueta",
+      "removeConfirm": "¿Quieres quitarte de este registro?",
+      "removeYes": "Sí, quítame"
+    },
+    "venue": "📍 {{name}}"
+  },
+  "search": {
+    "label": "Buscar",
+    "placeholder": "Personas o cervezas",
+    "tabs": {
+      "all": "Todo",
+      "people": "Personas",
+      "beers": "Cervezas"
+    },
+    "recent": "Recientes",
+    "clearRecent": "Borrar",
+    "hint": "Busca amigos por nombre o @usuario, y cervezas por nombre o marca.",
+    "empty": "No hemos encontrado nada."
+  },
+  "venues": {
+    "picker": {
+      "title": "¿Dónde?",
+      "open": "Elige el bar",
+      "at": "📍 En {{name}}",
+      "remove": "Quitar",
+      "search": "Busca un bar por el nombre",
+      "noLocation": "Sin ubicación: busca el bar por el nombre.",
+      "noneNear": "No hay ningún bar cerca.",
+      "createHere": "Crear «{{name}}» aquí",
+      "createError": "No se ha podido crear el bar."
+    },
+    "map": {
+      "zoomIn": "Acércate para ver los bares.",
+      "center": "Céntrame",
+      "noLocation": "Sin permiso de ubicación no te podemos centrar.",
+      "webOnly": "El mapa solo está en la app. Aquí tienes los bares cerca de ti."
+    },
+    "details": {
+      "notFound": "Este bar no existe.",
+      "beers": "La carta",
+      "friends": "Tus amigos han bebido aquí"
+    },
+    "beer": {
+      "title": "Dónde la sirven"
+    },
+    "kind": {
+      "bar": "Bar",
+      "pub": "Pub",
+      "biergarten": "Biergarten",
+      "brewery": "Cervecera",
+      "other": "Local"
+    },
+    "menu": {
+      "title": "Ayuda a completar la carta",
+      "empty": "Todavía nadie ha dicho qué tienen.",
+      "confirmed_one": "confirmada por {{count}} persona",
+      "confirmed_other": "confirmada por {{count}} personas",
+      "stillThere": "¿Todavía la tienen?",
+      "yesShort": "Sí",
+      "noShort": "No",
+      "yes": "Sí, todavía tienen {{name}}",
+      "no": "Ya no tienen {{name}}",
+      "add": "¿Tienen alguna otra cerveza?",
+      "addSearch": "Busca la cerveza",
+      "addYes": "La tienen",
+      "price": "¿Cuánto te ha costado {{name}}?",
+      "savePrice": "Guardar el precio",
+      "thanks": "¡Gracias! Ayudas a todos a saber qué hay y cuánto cuesta.",
+      "error": "No se ha podido guardar.",
+      "help": "Ayuda a completar la carta",
+      "helpHint": "¿Sabes qué más tienen en {{name}} y cuánto cuesta?",
+      "notNow": "Ahora no",
+      "update": "Actualizar la carta"
+    },
+    "filters": {
+      "beer": "Tiene la cerveza…",
+      "beerSearch": "Busca la cerveza",
+      "clearBeer": "Quitar el filtro {{name}}",
+      "tap": "Grifo",
+      "friends": "Han bebido amigos"
+    }
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "private": "Las estadísticas de este perfil son privadas.",
+    "basics": {
+      "title": "En cifras",
+      "posts_one": "{{count}} registro",
+      "posts_other": "{{count}} registros",
+      "uniqueBeers_one": "{{count}} cerveza distinta",
+      "uniqueBeers_other": "{{count}} cervezas distintas",
+      "liters": "{{value}} litros",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} países",
+      "styles_one": "{{count}} estilo",
+      "styles_other": "{{count}} estilos",
+      "breweries_one": "{{count}} cervecera",
+      "breweries_other": "{{count}} cerveceras",
+      "venues_one": "{{count}} bar",
+      "venues_other": "{{count}} bares"
+    },
+    "catalog": {
+      "title": "Del catálogo",
+      "total": "Has probado {{drunk}} de {{total}} cervezas",
+      "country": "Por país",
+      "brewery": "Por cervecera",
+      "style": "Por estilo",
+      "showAll": "Mostrarlo todo"
+    },
+    "calendar": {
+      "title": "Calendario",
+      "day_one": "{{date}}: {{count}} registro",
+      "day_other": "{{date}}: {{count}} registros"
+    },
+    "streaks": {
+      "longest_one": "Racha más larga: {{count}} día",
+      "longest_other": "Racha más larga: {{count}} días",
+      "current_one": "Racha actual: {{count}} día",
+      "current_other": "Racha actual: {{count}} días"
+    },
+    "habits": {
+      "title": "Hábitos",
+      "weekday": "El día que más bebes: {{day}}",
+      "hour": "La hora a la que más bebes: las {{hour}} h"
+    },
+    "weekdays": {
+      "0": "domingo",
+      "1": "lunes",
+      "2": "martes",
+      "3": "miércoles",
+      "4": "jueves",
+      "5": "viernes",
+      "6": "sábado"
+    },
+    "tops": {
+      "beers": "Tus cervezas",
+      "venues": "Tus bares"
+    },
+    "times_one": "{{count}} vez",
+    "times_other": "{{count}} veces",
+    "companion_one": "Compañía habitual: {{name}} ({{count}} vez)",
+    "companion_other": "Compañía habitual: {{name}} ({{count}} veces)",
+    "map": "Bares donde has bebido",
+    "group": {
+      "progress": "{{drunk}} de {{total}}",
+      "drunk": "{{name}}: ya la has bebido",
+      "notYet": "{{name}}: todavía no"
+    },
+    "open": "Estadísticas"
+  },
+  "achievements": {
+    "title": "Logros",
+    "open": "Logros",
+    "unlocked": "{{count}} de {{total}} desbloqueados",
+    "progress": "{{value}} / {{threshold}}",
+    "verifiedOnly": "Solo cuentan las cervezas verificadas 🟢",
+    "unlockedOn": "Desbloqueado el {{date}}",
+    "private": "No puedes ver los logros de este perfil.",
+    "new_one": "¡Logro nuevo!",
+    "new_other": "¡{{count}} logros nuevos!",
+    "newClose": "¡Genial!",
+    "items": {
+      "first_beer": "Primera cerveza",
+      "posts_25": "Constante",
+      "posts_100": "Centenario",
+      "posts_500": "Leyenda",
+      "unique_10": "Catador",
+      "unique_50": "Explorador",
+      "unique_100": "Coleccionista",
+      "unique_500": "Enciclopedia",
+      "unique_1000": "Maestro cervecero",
+      "countries_5": "Viajero",
+      "countries_10": "Trotamundos",
+      "countries_25": "Ciudadano del mundo",
+      "styles_5": "Paladar curioso",
+      "styles_10": "Arcoíris",
+      "venues_10": "De bar en bar",
+      "venues_50": "Ruta de bares",
+      "venues_100": "Conocedor de la ciudad",
+      "loyal_10": "Fiel",
+      "social_10": "Social",
+      "waze_25": "Waze cervecero",
+      "verified_10": "Verificado",
+      "verified_50": "Sin trampa",
+      "weekends_4": "Finde",
+      "weekends_12": "Racha de findes",
+      "completist": "Completista",
+      "unique_10_v": "Bronce verificado",
+      "unique_50_v": "Plata verificada",
+      "countries_5_v": "Oro verificado",
+      "venues_10_v": "Medalla de bares",
+      "styles_3_v": "Estilos verificados",
+      "styles_10_v": "Diamante"
+    },
+    "metric": {
+      "posts_one": "Registra {{count}} cerveza",
+      "posts_other": "Registra {{count}} cervezas",
+      "unique_beers_one": "Bebe {{count}} cerveza distinta",
+      "unique_beers_other": "Bebe {{count}} cervezas distintas",
+      "countries_one": "Bebe cervezas de {{count}} país",
+      "countries_other": "Bebe cervezas de {{count}} países",
+      "styles_one": "Prueba {{count}} estilo",
+      "styles_other": "Prueba {{count}} estilos",
+      "venues_one": "Bebe en {{count}} bar",
+      "venues_other": "Bebe en {{count}} bares distintos",
+      "loyal_venue_one": "Bebe {{count}} vez en el mismo bar",
+      "loyal_venue_other": "Bebe {{count}} veces en el mismo bar",
+      "social_posts_one": "Registra {{count}} cerveza con amigos",
+      "social_posts_other": "Registra {{count}} cervezas con amigos etiquetados",
+      "contributions_one": "Ayuda {{count}} vez con cartas y precios",
+      "contributions_other": "Ayuda {{count}} veces con cartas y precios",
+      "verified_posts_one": "Registra {{count}} cerveza verificada 🟢",
+      "verified_posts_other": "Registra {{count}} cervezas verificadas 🟢",
+      "weekend_streak_one": "Bebe {{count}} finde",
+      "weekend_streak_other": "Bebe {{count}} findes seguidos",
+      "complete_brewery_one": "Bebe todas las cervezas de una cervecera (5 o más)",
+      "complete_brewery_other": "Bebe todas las cervezas de una cervecera (5 o más)"
+    }
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "bell": "Notificaciones",
+    "bellUnread_one": "Notificaciones, {{count}} sin leer",
+    "bellUnread_other": "Notificaciones, {{count}} sin leer",
+    "empty": "Aún no tienes notificaciones",
+    "emptyHint": "Aquí verás las solicitudes, reacciones, comentarios y logros.",
+    "markAllRead": "Marcarlas todas como leídas",
+    "someone": "Alguien",
+    "beer": "cerveza",
+    "unread": "Sin leer",
+    "text": {
+      "friend_request": "{{actor}} quiere ser tu amigo",
+      "friend_accepted": "{{actor}} ha aceptado tu solicitud",
+      "reaction": "{{actor}} ha reaccionado a tu {{beer}}",
+      "comment": "{{actor}} ha comentado tu {{beer}}",
+      "reply": "{{actor}} ha respondido a tu comentario",
+      "tag": "{{actor}} te ha etiquetado en una {{beer}}",
+      "achievement": "Has desbloqueado «{{name}}»"
+    },
+    "push": {
+      "title": "Notificaciones push",
+      "enable": "Activar las notificaciones push",
+      "enabled": "Las notificaciones push están activadas en este dispositivo.",
+      "denied": "Las notificaciones están desactivadas. Actívalas en los ajustes del móvil.",
+      "unavailable": "Este dispositivo no puede recibir notificaciones push."
+    },
+    "settings": {
+      "title": "Ajustes de notificaciones",
+      "open": "Ajustes",
+      "hint": "Elige qué te notificamos con una push. Dentro de la app las verás todas."
+    },
+    "types": {
+      "friend_request": "Solicitudes de amistad",
+      "friend_accepted": "Solicitudes aceptadas",
+      "reaction": "Reacciones",
+      "comment": "Comentarios",
+      "reply": "Respuestas",
+      "tag": "Etiquetas",
+      "achievement": "Logros"
+    }
+  },
+  "moderation": {
+    "report": {
+      "open": "Reportar",
+      "send": "Enviar el reporte",
+      "details": "Explícalo (opcional)",
+      "close": "Cerrar",
+      "thanks": "¡Gracias! Lo revisaremos lo antes posible.",
+      "blockHint": "Si no quieres ver nada más de esta persona, también puedes bloquearla desde su perfil.",
+      "title": {
+        "post": "Reportar la publicación",
+        "comment": "Reportar el comentario",
+        "user": "Reportar al usuario"
+      }
+    },
+    "reasons": {
+      "spam": "Spam",
+      "offensive": "Ofensivo",
+      "inappropriate": "Inapropiado",
+      "other": "Otros"
+    },
+    "admin": {
+      "title": "Reportes",
+      "empty": "No hay nada pendiente de revisar",
+      "count_one": "{{count}} reporte",
+      "count_other": "{{count}} reportes",
+      "type": {
+        "post": "Publicación",
+        "comment": "Comentario",
+        "user": "Usuario"
+      },
+      "dismiss": "Descartar",
+      "delete": "Borrar",
+      "deleteConfirm": "¿Quieres borrar este contenido? No se puede deshacer.",
+      "deleteConfirmYes": "Sí, bórralo",
+      "openPost": "Abrir la publicación",
+      "openProfile": "Abrir el perfil"
+    }
+  },
+  "account": {
+    "delete": {
+      "open": "Borrar la cuenta",
+      "confirm": "¿Quieres borrar tu cuenta?",
+      "cannotUndo": "Se borrarán tu perfil, tus registros, fotos, comentarios, reacciones, amistades y logros. No se puede deshacer.",
+      "confirmYes": "Sí, borra mi cuenta",
+      "error": "No se ha podido borrar la cuenta. Vuelve a intentarlo."
+    },
+    "export": {
+      "open": "Descargar mis datos",
+      "error": "No se han podido descargar los datos. Vuelve a intentarlo."
+    }
+  },
+  "legal": {
+    "title": "Privacidad y términos",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de uso"
   }
 }
