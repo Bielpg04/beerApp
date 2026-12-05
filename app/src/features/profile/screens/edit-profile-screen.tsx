@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Switch, View } from 'react-native';
 
 import { type Language, useTranslation } from '@/shared/i18n';
@@ -17,15 +17,21 @@ import type { MyProfile } from '../types';
 export interface EditProfileScreenProps {
   /** Injected by the route so this feature doesn't depend on the auth feature. */
   onSignOut: () => void;
+  /** Account actions composed by the route (download my data, delete my account). */
+  accountActions?: ReactNode;
 }
 
-export function EditProfileScreen({ onSignOut }: EditProfileScreenProps) {
+export function EditProfileScreen({ onSignOut, accountActions }: EditProfileScreenProps) {
   const { data: profile } = useOwnProfile();
   if (!profile) return <Screen />;
-  return <EditProfileForm profile={profile} onSignOut={onSignOut} />;
+  return <EditProfileForm profile={profile} onSignOut={onSignOut} accountActions={accountActions} />;
 }
 
-function EditProfileForm({ profile, onSignOut }: { profile: MyProfile } & EditProfileScreenProps) {
+function EditProfileForm({
+  profile,
+  onSignOut,
+  accountActions,
+}: { profile: MyProfile } & EditProfileScreenProps) {
   const { t, i18n } = useTranslation();
   const { colors, spacing } = useTheme();
   const [displayName, setDisplayName] = useState(profile.display_name ?? '');
@@ -120,6 +126,7 @@ function EditProfileForm({ profile, onSignOut }: { profile: MyProfile } & EditPr
       {update.error ? <Text accessibilityRole="alert">{t('auth.errors.generic')}</Text> : null}
       <Button title={t('common.save')} onPress={onSave} loading={update.isPending} />
       <Button title={t('profile.signOut')} variant="ghost" onPress={() => setConfirmSignOut(true)} />
+      {accountActions}
 
       <Sheet
         visible={confirmSignOut}

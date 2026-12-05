@@ -1,3 +1,4 @@
+import { DeleteAccountButton, ExportDataButton } from '@/features/account';
 import { signOut } from '@/features/auth';
 import { forgetThisDevice } from '@/features/notifications';
 import { usePostDraft } from '@/features/posts';
@@ -14,6 +15,18 @@ export default function ProfileEdit() {
           .catch(() => undefined)
           .finally(() => void signOut());
       }}
+      accountActions={
+        <>
+          <ExportDataButton />
+          <DeleteAccountButton
+            onDeleted={() => {
+              // The server already deleted everything (push tokens included): just leave.
+              usePostDraft.getState().reset();
+              void signOut();
+            }}
+          />
+        </>
+      }
     />
   );
 }

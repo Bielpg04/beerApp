@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { openBrowserAsync } from 'expo-web-browser';
 
 import { i18n } from '@/shared/i18n';
+import { LEGAL_URLS } from '@/shared/lib/links';
 
 import { AboutScreen } from '..';
 
@@ -25,8 +26,16 @@ it('credits Open Food Facts and Open Brewery DB with their licences', async () =
 
 it('opens the sources in the browser', async () => {
   await render(<AboutScreen />);
-  fireEvent.press(screen.getByRole('link', { name: 'Open Food Facts' }));
+  await fireEvent.press(screen.getByRole('link', { name: 'Open Food Facts' }));
   expect(openBrowserAsync).toHaveBeenCalledWith('https://world.openfoodfacts.org');
-  fireEvent.press(screen.getByRole('link', { name: 'Open Brewery DB' }));
+  await fireEvent.press(screen.getByRole('link', { name: 'Open Brewery DB' }));
   expect(openBrowserAsync).toHaveBeenCalledWith('https://www.openbrewerydb.org');
+});
+
+it('links the privacy policy and the terms', async () => {
+  await render(<AboutScreen />);
+  await fireEvent.press(screen.getByRole('link', { name: t('legal.privacy') }));
+  expect(openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.privacy);
+  await fireEvent.press(screen.getByRole('link', { name: t('legal.terms') }));
+  expect(openBrowserAsync).toHaveBeenCalledWith(LEGAL_URLS.terms);
 });

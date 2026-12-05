@@ -731,5 +731,23 @@
       "openPost": "Open post",
       "openProfile": "Open profile"
     }
+  },
+  "account": {
+    "delete": {
+      "open": "Delete account",
+      "confirm": "Delete your account?",
+      "cannotUndo": "Your profile, beers, photos, comments, reactions, friends and achievements will be deleted. This can't be undone.",
+      "confirmYes": "Yes, delete my account",
+      "error": "Couldn't delete your account. Please try again."
+    },
+    "export": {
+      "open": "Download my data",
+      "error": "Couldn't download your data. Please try again."
+    }
+  },
+  "legal": {
+    "title": "Privacy and terms",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
   }
 }

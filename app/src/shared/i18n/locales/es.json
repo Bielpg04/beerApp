@@ -731,5 +731,23 @@
       "openPost": "Abrir la publicación",
       "openProfile": "Abrir el perfil"
     }
+  },
+  "account": {
+    "delete": {
+      "open": "Borrar la cuenta",
+      "confirm": "¿Quieres borrar tu cuenta?",
+      "cannotUndo": "Se borrarán tu perfil, tus registros, fotos, comentarios, reacciones, amistades y logros. No se puede deshacer.",
+      "confirmYes": "Sí, borra mi cuenta",
+      "error": "No se ha podido borrar la cuenta. Vuelve a intentarlo."
+    },
+    "export": {
+      "open": "Descargar mis datos",
+      "error": "No se han podido descargar los datos. Vuelve a intentarlo."
+    }
+  },
+  "legal": {
+    "title": "Privacidad y términos",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de uso"
   }
 }
