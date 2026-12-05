@@ -2,6 +2,7 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 
 import { useSession } from '@/features/auth';
 import { ProfilePostsGrid } from '@/features/posts';
+import { ReportButton } from '@/features/moderation';
 import { ProfileScreen } from '@/features/profile';
 import { BlockButton, FriendshipButton } from '@/features/social';
 import { useTranslation } from '@/shared/i18n';
@@ -27,6 +28,7 @@ export default function UserRoute() {
             username={profile.username}
             blocked={profile.relationship === 'blocked'}
           />
+          <ReportButton targetType="user" targetId={profile.id} />
         </>
       )}
       renderContent={(profile) => (

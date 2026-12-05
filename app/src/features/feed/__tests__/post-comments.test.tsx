@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
+import { Text } from 'react-native';
+
 import { i18n } from '@/shared/i18n';
 import { supabase } from '@/shared/lib/supabase';
 
@@ -41,12 +43,12 @@ const c = (id: string, body: string, extra: Partial<Row> = {}): Row => ({
   ...extra,
 });
 
-async function renderComments() {
+async function renderComments(renderCommentActions?: (comment: { id: string }) => React.ReactNode) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   const invalidate = jest.spyOn(client, 'invalidateQueries');
   await render(
     <QueryClientProvider client={client}>
-      <PostComments postId="p1" />
+      <PostComments postId="p1" renderCommentActions={renderCommentActions} />
     </QueryClientProvider>,
   );
   return { invalidate };
@@ -86,6 +88,12 @@ it('lists the comments with replies under their parent', async () => {
   await renderComments();
   expect(await screen.findByText('Salut!')).toBeOnTheScreen();
   expect(within(screen.getByTestId('replies-c1')).getByText('Jo també')).toBeOnTheScreen();
+});
+
+it('shows extra actions on every comment (e.g. report)', async () => {
+  await renderComments((comment) => <Text>{`report ${comment.id}`}</Text>);
+  expect(await screen.findByText('report c1')).toBeOnTheScreen();
+  expect(screen.getByText('report c2')).toBeOnTheScreen();
 });
 
 it('sends a comment and clears the field', async () => {

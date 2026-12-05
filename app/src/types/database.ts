@@ -887,6 +887,109 @@ export type Database = {
           },
         ];
       };
+      reports: {
+        Row: {
+          comment_id: string | null;
+          created_at: string;
+          details: string | null;
+          id: string;
+          post_id: string | null;
+          reason: string;
+          reporter_id: string;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          status: string;
+          target_type: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          comment_id?: string | null;
+          created_at?: string;
+          details?: string | null;
+          id?: string;
+          post_id?: string | null;
+          reason: string;
+          reporter_id: string;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          status?: string;
+          target_type: string;
+          user_id?: string | null;
+        };
+        Update: {
+          comment_id?: string | null;
+          created_at?: string;
+          details?: string | null;
+          id?: string;
+          post_id?: string | null;
+          reason?: string;
+          reporter_id?: string;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          status?: string;
+          target_type?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reports_comment_id_fkey';
+            columns: ['comment_id'];
+            isOneToOne: false;
+            referencedRelation: 'comments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_reporter_id_fkey';
+            columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_reporter_id_fkey';
+            columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_achievements: {
         Row: {
           code: string;
@@ -1484,6 +1587,22 @@ export type Database = {
         };
         Returns: undefined;
       };
+      open_reports: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          author_id: string;
+          author_username: string;
+          beer_name: string;
+          content: string;
+          details: string[];
+          first_reported_at: string;
+          post_id: string;
+          reasons: string[];
+          reports: number;
+          target_id: string;
+          target_type: string;
+        }[];
+      };
       pending_beers: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1561,6 +1680,10 @@ export type Database = {
       };
       remove_friend: { Args: { user_id: string }; Returns: undefined };
       remove_my_tag: { Args: { post_id: string }; Returns: undefined };
+      report_content: {
+        Args: { details?: string; reason: string; target_id: string; target_type: string };
+        Returns: undefined;
+      };
       report_price: {
         Args: {
           beer_id: string;
@@ -1577,6 +1700,10 @@ export type Database = {
         Returns: undefined;
       };
       resolve_beer: { Args: { beer: string }; Returns: string };
+      resolve_report: {
+        Args: { action: string; target_id: string; target_type: string };
+        Returns: undefined;
+      };
       review_beer: { Args: { action: string; beer: string; merge_into?: string }; Returns: undefined };
       search: {
         Args: { max?: number; q: string; scope?: string };

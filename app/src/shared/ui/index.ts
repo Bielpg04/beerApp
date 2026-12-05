@@ -7,3 +7,4 @@ export { Screen, type ScreenProps } from './screen';
 export { Sheet, type SheetProps } from './sheet';
 export { Text, type TextProps } from './text';
 export { ProgressBar } from './progress-bar';
+export { ChoiceChips, type Choice } from './choice-chips';

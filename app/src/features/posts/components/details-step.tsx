@@ -3,13 +3,12 @@ import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, Input, Text } from '@/shared/ui';
+import { ChoiceChips, Button, Input, Text } from '@/shared/ui';
 
 import { usePostDraft } from '../lib/draft';
 import { formatConsumedAt } from '../lib/format';
 import { RETRO_AFTER_MS } from '../lib/timing';
 import type { Serving } from '../types';
-import { ChoiceChips } from './choice-chips';
 import { FeedToggle } from './feed-toggle';
 import { isValidVolume, VolumeField } from './volume-field';
 import { WhenField } from './when-field';
