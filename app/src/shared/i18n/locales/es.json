@@ -430,10 +430,7 @@
     },
     "details": {
       "notFound": "Este bar no existe.",
-      "beers": "Cervezas que se han registrado aquí",
-      "noBeers": "Todavía no se ha registrado ninguna cerveza.",
-      "times_one": "{{count}} vez",
-      "times_other": "{{count}} veces",
+      "beers": "La carta",
       "friends": "Tus amigos han bebido aquí"
     },
     "beer": {
@@ -445,6 +442,28 @@
       "biergarten": "Biergarten",
       "brewery": "Cervecera",
       "other": "Local"
+    },
+    "menu": {
+      "title": "Ayuda a completar la carta",
+      "empty": "Todavía nadie ha dicho qué tienen.",
+      "confirmed_one": "confirmada por {{count}} persona",
+      "confirmed_other": "confirmada por {{count}} personas",
+      "stillThere": "¿Todavía la tienen?",
+      "yesShort": "Sí",
+      "noShort": "No",
+      "yes": "Sí, todavía tienen {{name}}",
+      "no": "Ya no tienen {{name}}",
+      "add": "¿Tienen alguna otra cerveza?",
+      "addSearch": "Busca la cerveza",
+      "addYes": "La tienen",
+      "price": "¿Cuánto te ha costado {{name}}?",
+      "savePrice": "Guardar el precio",
+      "thanks": "¡Gracias! Ayudas a todos a saber qué hay y cuánto cuesta.",
+      "error": "No se ha podido guardar.",
+      "help": "Ayuda a completar la carta",
+      "helpHint": "¿Sabes qué más tienen en {{name}} y cuánto cuesta?",
+      "notNow": "Ahora no",
+      "update": "Actualizar la carta"
     }
   }
 }

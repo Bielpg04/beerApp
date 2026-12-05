@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/shared/lib/supabase';
 
 import type { Position } from '../lib/location';
+import { toMenuItem, type MenuItem, type MenuRow } from './menu';
 import type { VenueKind } from './venues';
 
 export type VenueDetails = {
@@ -13,7 +14,7 @@ export type VenueDetails = {
   city: string | null;
   lng: number;
   lat: number;
-  beers: { id: string; name: string; brand: string; count: number }[];
+  menu: MenuItem[];
   friendPosts: { id: string; beerName: string; authorName: string; createdAt: string }[];
 };
 
@@ -42,7 +43,7 @@ export function useVenueDetails(id: string | null) {
         city: row.city,
         lng: row.lng,
         lat: row.lat,
-        beers: (row.beers ?? []) as VenueDetails['beers'],
+        menu: ((row.menu ?? []) as MenuRow[]).map(toMenuItem),
         friendPosts: ((row.friend_posts ?? []) as FriendPostRow[]).map((p) => ({
           id: p.id,
           beerName: p.beer_name,
