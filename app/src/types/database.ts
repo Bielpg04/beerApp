@@ -1055,6 +1055,34 @@ export type Database = {
           username: string;
         }[];
       };
+      my_history: {
+        Args: {
+          beer?: string;
+          before_consumed_at?: string;
+          before_id?: string;
+          friend?: string;
+          max?: number;
+          since?: string;
+          until?: string;
+          venue?: string;
+        };
+        Returns: {
+          beer_brand: string;
+          beer_id: string;
+          beer_image_thumb_url: string;
+          beer_name: string;
+          consumed_at: string;
+          id: string;
+          is_retroactive: boolean;
+          photo_thumb_path: string;
+          publish_to_feed: boolean;
+          serving: string;
+          tagged: Json;
+          venue_id: string;
+          venue_name: string;
+          volume_ml: number;
+        }[];
+      };
       my_tagged_posts: {
         Args: { before_created_at?: string; before_id?: string; max?: number };
         Returns: {
