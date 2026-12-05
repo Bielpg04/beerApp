@@ -113,7 +113,10 @@
     "version": "Version {{version}}",
     "dataTitle": "Data",
     "offLicence": "Beer data under the ODbL licence; images under CC BY-SA. © Open Food Facts contributors.",
-    "obdbLicence": "Brewery data under the MIT licence."
+    "obdbLicence": "Brewery data under the MIT licence.",
+    "feedbackTitle": "Feedback",
+    "feedbackHint": "Found a bug or have an idea? Tell us on GitHub (you need an account).",
+    "feedback": "Send feedback"
   },
   "beers": {
     "brewery": "Brewery",
@@ -748,6 +751,12 @@
   "legal": {
     "title": "Privacy and terms",
     "privacy": "Privacy policy",
-    "terms": "Terms of use"
+    "terms": "Terms of use",
+    "agree": "By continuing, you accept the terms of use and the privacy policy."
+  },
+  "responsible": {
+    "title": "Drink responsibly",
+    "message": "Drink in moderation. BeerApp is for remembering and sharing the beers you try, not for drinking more. Never drink and drive.",
+    "more": "More about alcohol (WHO)"
   }
 }

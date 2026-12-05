@@ -113,7 +113,10 @@
     "version": "Versió {{version}}",
     "dataTitle": "Dades",
     "offLicence": "Dades de les cerveses sota llicència ODbL; imatges sota CC BY-SA. © Col·laboradors d’Open Food Facts.",
-    "obdbLicence": "Dades de les cerveseres sota llicència MIT."
+    "obdbLicence": "Dades de les cerveseres sota llicència MIT.",
+    "feedbackTitle": "Comentaris",
+    "feedbackHint": "Has trobat un error o tens una idea? Explica-ho a GitHub (cal un compte).",
+    "feedback": "Envia comentaris"
   },
   "beers": {
     "brewery": "Cervesera",
@@ -748,6 +751,12 @@
   "legal": {
     "title": "Privacitat i termes",
     "privacy": "Política de privacitat",
-    "terms": "Termes d'ús"
+    "terms": "Termes d'ús",
+    "agree": "En continuar, acceptes els termes d'ús i la política de privacitat."
+  },
+  "responsible": {
+    "title": "Beu amb responsabilitat",
+    "message": "Beu amb moderació. BeerApp serveix per recordar i compartir les cerveses que proves, no per beure'n més. Si beus, no condueixis.",
+    "more": "Més informació sobre l'alcohol (OMS)"
   }
 }

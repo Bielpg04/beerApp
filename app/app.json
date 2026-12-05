@@ -11,7 +11,10 @@
       "bundleIdentifier": "com.bielpg04.beerapp",
       "supportsTablet": false,
       "icon": "./assets/expo.icon",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "package": "com.bielpg04.beerapp",
@@ -86,6 +89,11 @@
     "owner": "bili04",
     "updates": {
       "url": "https://u.expo.dev/01d29aad-c11f-42d8-8034-8cfa4b75bc02"
+    },
+    "locales": {
+      "ca": "./locales/permissions/ca.json",
+      "es": "./locales/permissions/es.json",
+      "en": "./locales/permissions/en.json"
     }
   }
 }

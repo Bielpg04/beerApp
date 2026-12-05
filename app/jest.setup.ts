@@ -28,3 +28,6 @@ jest.mock('expo-notifications', () => ({
 
 // expo-sharing is native; tests that share mock what they inspect.
 jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(async () => undefined) }));
+
+// Sentry is native; the root layout starts it only with a DSN.
+jest.mock('@sentry/react-native', () => ({ init: jest.fn(), wrap: (c: unknown) => c }));
