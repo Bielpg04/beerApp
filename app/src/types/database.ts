@@ -983,14 +983,58 @@ export type Database = {
       };
       block_user: { Args: { user_id: string }; Returns: undefined };
       can_see_post: { Args: { author: string; published: boolean }; Returns: boolean };
+      can_see_stats: { Args: { target: string; viewer: string }; Returns: boolean };
       cast_venue_beer_vote: {
         Args: { available: boolean; beer: string; serving: string; uid: string; venue: string };
         Returns: undefined;
+      };
+      catalog_group_beers: {
+        Args: { dimension: string; key: string; max?: number; user_id: string };
+        Returns: {
+          brand: string;
+          drunk: boolean;
+          id: string;
+          name: string;
+        }[];
+      };
+      catalog_progress: {
+        Args: { dimension: string; max?: number; user_id: string };
+        Returns: {
+          drunk: number;
+          key: string;
+          label: string;
+          total: number;
+        }[];
       };
       catalog_register_lookup: { Args: { uid: string }; Returns: boolean };
       catalog_upsert_beer: { Args: { g: Json }; Returns: string };
       comment_visible_to: { Args: { comment_id: string; viewer: string }; Returns: boolean };
       complete_profile: { Args: { display_name: string; username: string }; Returns: undefined };
+      countable_posts: {
+        Args: { target: string; viewer: string };
+        Returns: {
+          author_id: string;
+          beer_id: string;
+          caption: string | null;
+          consumed_at: string;
+          created_at: string;
+          id: string;
+          is_retroactive: boolean;
+          publish_to_feed: boolean;
+          serving: string;
+          updated_at: string;
+          venue_id: string | null;
+          verification: NonNullable<Json>;
+          verification_level: string;
+          volume_ml: number | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'posts';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       counts_for_prestige: { Args: { level: string }; Returns: boolean };
       create_beer: { Args: { abv?: number; barcode?: string; brand: string; name: string }; Returns: string };
       create_post: {
@@ -1072,6 +1116,7 @@ export type Database = {
           username: string;
         }[];
       };
+      get_user_stats: { Args: { tz?: string; user_id: string }; Returns: Json };
       in_venue_coverage: { Args: { lat: number; lng: number }; Returns: boolean };
       is_blocked_between: { Args: { a: string; b: string }; Returns: boolean };
       is_valid_username: { Args: { candidate: string }; Returns: boolean };
