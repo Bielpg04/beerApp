@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, type ReactNode } from 'react';
-import { ActivityIndicator, FlatList } from 'react-native';
+import { ActivityIndicator, FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTranslation } from '@/shared/i18n';
@@ -12,12 +12,13 @@ import { PostCard } from '../components/post-card';
 import { ReactionsWithList } from '../components/reactions-sheet';
 import type { FeedPost } from '../types';
 
-/** The friends feed: infinite list with pull-to-refresh. */
-export function FeedScreen() {
+/** The friends feed: infinite list with pull-to-refresh; `headerRight` goes above it (e.g. the bell). */
+export function FeedScreen({ headerRight }: { headerRight?: ReactNode } = {}) {
   const { t } = useTranslation();
   return (
     <PostList
       query={useFeed()}
+      header={headerRight}
       empty={
         <EmptyState emoji="🍻" title={t('feed.empty.title')} message={t('feed.empty.message')}>
           <Button title={t('feed.empty.findFriends')} onPress={() => router.push('/friends')} />
@@ -46,10 +47,12 @@ function PostList({
   query: feed,
   empty,
   safeTop = true,
+  header,
 }: {
   query: PostPages;
   empty: ReactNode;
   safeTop?: boolean;
+  header?: ReactNode;
 }) {
   const { t } = useTranslation();
   const { colors, spacing } = useTheme();
@@ -63,13 +66,29 @@ function PostList({
     );
   }
   if (feed.isPending) return <EmptyState emoji="🍻" title={t('common.loading')} />;
-  if (posts.length === 0) return <>{empty}</>;
+
+  const top = header ? (
+    <View style={{ flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: spacing.lg }}>
+      {header}
+    </View>
+  ) : null;
+
+  if (posts.length === 0)
+    return top ? (
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'left', 'right']}>
+        {top}
+        {empty}
+      </SafeAreaView>
+    ) : (
+      <>{empty}</>
+    );
 
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.background }}
       edges={safeTop ? ['top', 'left', 'right'] : ['left', 'right']}
     >
+      {top}
       <FlatList
         testID="feed-list"
         data={posts}

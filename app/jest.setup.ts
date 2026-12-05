@@ -16,3 +16,12 @@ jest.mock('@maplibre/maplibre-react-native', () => ({
   Layer: () => null,
   UserLocation: () => null,
 }));
+
+// expo-notifications needs native modules; screens that use push mock what they inspect.
+jest.mock('expo-notifications', () => ({
+  getPermissionsAsync: jest.fn(async () => ({ status: 'undetermined' })),
+  requestPermissionsAsync: jest.fn(async () => ({ status: 'denied' })),
+  getExpoPushTokenAsync: jest.fn(),
+  setNotificationHandler: jest.fn(),
+  addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
+}));

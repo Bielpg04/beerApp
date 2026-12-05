@@ -3,10 +3,9 @@ import { Pressable } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { EmptyState, Screen, Text } from '@/shared/ui';
+import { EmptyState, ProgressBar, Screen, Text } from '@/shared/ui';
 
 import { useGroupBeers } from '../api/stats';
-import { Bar } from '../components/bar';
 
 /** The beers of a country, brewery or style, ticking the ones drunk. */
 export function GroupBeersScreen({
@@ -33,7 +32,7 @@ export function GroupBeersScreen({
         {label}
       </Text>
       <Text muted>{t('stats.group.progress', { drunk, total: list.length })}</Text>
-      <Bar value={list.length ? drunk / list.length : 0} />
+      <ProgressBar value={list.length ? drunk / list.length : 0} />
       {list.map((b) => (
         <Pressable
           key={b.id}

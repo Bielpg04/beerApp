@@ -5,10 +5,9 @@ import { Pressable, View } from 'react-native';
 import type { Language } from '@/shared/i18n';
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, Card, EmptyState, Screen, Text } from '@/shared/ui';
+import { Button, Card, EmptyState, ProgressBar, Screen, Text } from '@/shared/ui';
 
 import { useCatalogProgress, useUserStats, type Dimension, type Progress } from '../api/stats';
-import { Bar } from '../components/bar';
 import { Heatmap } from '../components/heatmap';
 
 export interface StatsScreenProps {
@@ -159,7 +158,7 @@ function CatalogTotal({ userId }: { userId: string }) {
   return (
     <View style={{ gap: 4 }}>
       <Text>{t('stats.catalog.total', { drunk: format(total.drunk), total: format(total.total) })}</Text>
-      <Bar value={total.total ? total.drunk / total.total : 0} />
+      <ProgressBar value={total.total ? total.drunk / total.total : 0} />
     </View>
   );
 }
@@ -199,7 +198,7 @@ function CatalogGroups({ userId, dimension }: { userId: string; dimension: Exclu
               {g.drunk}/{g.total}
             </Text>
           </View>
-          <Bar value={g.total ? g.drunk / g.total : 0} />
+          <ProgressBar value={g.total ? g.drunk / g.total : 0} />
         </Pressable>
       ))}
       {groups.data.length > 5 && !all ? (
