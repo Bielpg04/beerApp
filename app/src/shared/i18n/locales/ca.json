@@ -290,6 +290,36 @@
       "clear": "Treu el filtre {{name}}",
       "empty": "No hi ha cap registre amb aquests filtres.",
       "noOptions": "Encara no n’hi ha cap al teu historial."
+    },
+    "capture": {
+      "howTitle": "Com la beus?",
+      "tapGuide": "Enquadra el tirador i el got.",
+      "scanGuide": "Escaneja el codi de barres de l’ampolla o la llauna.",
+      "photoGuide": "Ara fes la foto de la cervesa.",
+      "skipScan": "No puc escanejar-lo",
+      "shoot": "Fes la foto",
+      "allowCamera": "Permet la càmera",
+      "error": "No s’ha pogut fer la foto. Torna-ho a provar."
+    },
+    "verification": {
+      "verified": "Verificada",
+      "partial": "Parcial",
+      "unverified": "No verificada",
+      "explain": {
+        "verified": "Foto feta amb l’app, al moment, al bar i amb la prova del format.",
+        "partial": "Foto feta amb l’app, però hi falta alguna prova.",
+        "unverified": "Foto de la galeria, sense foto o registre del passat."
+      },
+      "checks": {
+        "in_app_yes": "✓ Foto feta amb la càmera de l’app",
+        "in_app_no": "✗ No és una foto feta amb l’app",
+        "fresh_yes": "✓ Publicada al moment",
+        "fresh_no": "✗ No s’ha publicat al moment",
+        "near_venue_yes": "✓ Al bar",
+        "near_venue_no": "✗ A {{distance}} m del bar",
+        "format_evidence_yes": "✓ Prova del format (codi de barres o tirador)",
+        "format_evidence_no": "✗ Sense prova del format"
+      }
     }
   },
   "social": {

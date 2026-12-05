@@ -271,6 +271,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      capture_tokens: {
+        Row: {
+          created_at: string;
+          id: string;
+          mode: string;
+          used_at: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          mode: string;
+          used_at?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          mode?: string;
+          used_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'capture_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'capture_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       comments: {
         Row: {
           author_id: string;
@@ -410,6 +450,7 @@ export type Database = {
           path: string;
           post_id: string;
           source: string;
+          taken_in_app: boolean;
           thumb_path: string;
           width: number;
         };
@@ -422,6 +463,7 @@ export type Database = {
           path: string;
           post_id: string;
           source: string;
+          taken_in_app?: boolean;
           thumb_path: string;
           width: number;
         };
@@ -433,6 +475,7 @@ export type Database = {
           path?: string;
           post_id?: string;
           source?: string;
+          taken_in_app?: boolean;
           thumb_path?: string;
           width?: number;
         };
@@ -500,6 +543,7 @@ export type Database = {
           serving: string;
           updated_at: string;
           venue_id: string | null;
+          verification: NonNullable<Json>;
           verification_level: string;
           volume_ml: number | null;
         };
@@ -516,6 +560,7 @@ export type Database = {
           serving: string;
           updated_at?: string;
           venue_id?: string | null;
+          verification?: NonNullable<Json>;
           verification_level?: string;
           volume_ml?: number | null;
         };
@@ -531,6 +576,7 @@ export type Database = {
           serving?: string;
           updated_at?: string;
           venue_id?: string | null;
+          verification?: NonNullable<Json>;
           verification_level?: string;
           volume_ml?: number | null;
         };
@@ -945,14 +991,19 @@ export type Database = {
       catalog_upsert_beer: { Args: { g: Json }; Returns: string };
       comment_visible_to: { Args: { comment_id: string; viewer: string }; Returns: boolean };
       complete_profile: { Args: { display_name: string; username: string }; Returns: undefined };
+      counts_for_prestige: { Args: { level: string }; Returns: boolean };
       create_beer: { Args: { abv?: number; barcode?: string; brand: string; name: string }; Returns: string };
       create_post: {
         Args: {
           beer_id: string;
           caption?: string;
+          capture_token?: string;
           consumed_at?: string;
+          lat?: number;
+          lng?: number;
           photo?: Json;
           publish_to_feed?: boolean;
+          scanned_barcode?: string;
           serving: string;
           tagged_user_ids?: string[];
           venue_id?: string;
@@ -1233,6 +1284,7 @@ export type Database = {
       };
       send_friend_request: { Args: { user_id: string }; Returns: string };
       set_birthdate: { Args: { birthdate: string; country: string }; Returns: undefined };
+      start_capture: { Args: { mode: string }; Returns: string };
       supported_currency: { Args: { code: string }; Returns: boolean };
       tagged_people: { Args: { post_id: string; viewer: string }; Returns: Json };
       unblock_user: { Args: { user_id: string }; Returns: undefined };

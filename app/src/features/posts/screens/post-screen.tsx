@@ -8,6 +8,7 @@ import { useTheme } from '@/shared/theme';
 import { Button, Card, EmptyState, Screen, Text } from '@/shared/ui';
 
 import { usePhotoUrl } from '../api/photos';
+import { VerificationBadge } from '../components/verification-badge';
 import { usePost } from '../api/post';
 import { formatConsumedAt, formatServing } from '../lib/format';
 import type { Post } from '../types';
@@ -67,6 +68,7 @@ function PostDetails({ post, header, actions }: { post: Post; header: ReactNode;
         </Text>
       ) : null}
 
+      <VerificationBadge level={post.verificationLevel} details={post.verification} />
       <Card>
         <Text>{formatServing(post.serving, post.volumeMl, t)}</Text>
         <Text muted>{formatConsumedAt(post.consumedAt, i18n.language)}</Text>
