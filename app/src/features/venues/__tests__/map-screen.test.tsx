@@ -173,3 +173,73 @@ it('says so when I deny the location', async () => {
   await fireEvent.press(screen.getByRole('button', { name: t('venues.map.center') }));
   expect(await screen.findByText(t('venues.map.noLocation'))).toBeOnTheScreen();
 });
+
+describe('filters', () => {
+  it('shows only venues with something on tap', async () => {
+    await renderMap();
+    await act(() => mockMap.props.onRegionDidChange!(region(14)));
+    await fireEvent.press(screen.getByRole('button', { name: t('venues.filters.tap') }));
+    await waitFor(() =>
+      expect(rpc).toHaveBeenLastCalledWith('venues_in_bbox', {
+        west: 2.16,
+        south: 41.37,
+        east: 2.18,
+        north: 41.39,
+        serving: 'tap',
+      }),
+    );
+  });
+
+  it('shows only where my friends drank', async () => {
+    await renderMap();
+    await act(() => mockMap.props.onRegionDidChange!(region(14)));
+    await fireEvent.press(screen.getByRole('button', { name: t('venues.filters.friends') }));
+    await waitFor(() =>
+      expect(rpc).toHaveBeenLastCalledWith('venues_in_bbox', {
+        west: 2.16,
+        south: 41.37,
+        east: 2.18,
+        north: 41.39,
+        friends_only: true,
+      }),
+    );
+  });
+
+  it('shows only venues that have a beer I pick, and clears it', async () => {
+    rpc.mockImplementation(async (fn: string) => {
+      if (fn === 'search_beers')
+        return {
+          data: [
+            { id: 'b9', name: 'Moritz', brand: 'Moritz', image_thumb_url: null, abv: 5.4, style_code: null },
+          ],
+          error: null,
+        };
+      return { data: [], error: null };
+    });
+    await renderMap();
+    await act(() => mockMap.props.onRegionDidChange!(region(14)));
+    await fireEvent.press(screen.getByRole('button', { name: t('venues.filters.beer') }));
+    await fireEvent.changeText(screen.getByLabelText(t('venues.filters.beerSearch')), 'moritz');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Moritz, Moritz' }));
+    await waitFor(() =>
+      expect(rpc).toHaveBeenLastCalledWith('venues_in_bbox', {
+        west: 2.16,
+        south: 41.37,
+        east: 2.18,
+        north: 41.39,
+        beer_id: 'b9',
+      }),
+    );
+    await fireEvent.press(
+      screen.getByRole('button', { name: t('venues.filters.clearBeer', { name: 'Moritz' }) }),
+    );
+    await waitFor(() =>
+      expect(rpc).toHaveBeenLastCalledWith('venues_in_bbox', {
+        west: 2.16,
+        south: 41.37,
+        east: 2.18,
+        north: 41.39,
+      }),
+    );
+  });
+});

@@ -1234,6 +1234,7 @@ export type Database = {
           name: string;
         }[];
       };
+      venue_has_live_item: { Args: { beer: string; serving: string; venue: string }; Returns: boolean };
       venue_menu: {
         Args: { venue_id: string };
         Returns: {
@@ -1254,7 +1255,16 @@ export type Database = {
       venue_sync_register: { Args: { uid: string }; Returns: boolean };
       venue_tiles_to_sync: { Args: { cells: string[] }; Returns: string[] };
       venues_in_bbox: {
-        Args: { east: number; max?: number; north: number; south: number; west: number };
+        Args: {
+          beer_id?: string;
+          east: number;
+          friends_only?: boolean;
+          max?: number;
+          north: number;
+          serving?: string;
+          south: number;
+          west: number;
+        };
         Returns: {
           id: string;
           kind: string;
