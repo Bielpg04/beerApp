@@ -514,5 +514,73 @@
       "tap": "Tirador",
       "friends": "Hi han begut amics"
     }
+  },
+  "stats": {
+    "title": "Estadístiques",
+    "private": "Les estadístiques d’aquest perfil són privades.",
+    "basics": {
+      "title": "En xifres",
+      "posts_one": "{{count}} registre",
+      "posts_other": "{{count}} registres",
+      "uniqueBeers_one": "{{count}} cervesa diferent",
+      "uniqueBeers_other": "{{count}} cerveses diferents",
+      "liters": "{{value}} litres",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} països",
+      "styles_one": "{{count}} estil",
+      "styles_other": "{{count}} estils",
+      "breweries_one": "{{count}} cervesera",
+      "breweries_other": "{{count}} cerveseres",
+      "venues_one": "{{count}} bar",
+      "venues_other": "{{count}} bars"
+    },
+    "catalog": {
+      "title": "Del catàleg",
+      "total": "Has provat {{drunk}} de {{total}} cerveses",
+      "country": "Per país",
+      "brewery": "Per cervesera",
+      "style": "Per estil",
+      "showAll": "Mostra-ho tot"
+    },
+    "calendar": {
+      "title": "Calendari",
+      "day_one": "{{date}}: {{count}} registre",
+      "day_other": "{{date}}: {{count}} registres"
+    },
+    "streaks": {
+      "longest_one": "Ratxa més llarga: {{count}} dia",
+      "longest_other": "Ratxa més llarga: {{count}} dies",
+      "current_one": "Ratxa actual: {{count}} dia",
+      "current_other": "Ratxa actual: {{count}} dies"
+    },
+    "habits": {
+      "title": "Hàbits",
+      "weekday": "El dia que més beus: {{day}}",
+      "hour": "L’hora que més beus: les {{hour}} h"
+    },
+    "weekdays": {
+      "0": "diumenge",
+      "1": "dilluns",
+      "2": "dimarts",
+      "3": "dimecres",
+      "4": "dijous",
+      "5": "divendres",
+      "6": "dissabte"
+    },
+    "tops": {
+      "beers": "Les teves cerveses",
+      "venues": "Els teus bars"
+    },
+    "times_one": "{{count}} cop",
+    "times_other": "{{count}} cops",
+    "companion_one": "Company habitual: {{name}} ({{count}} cop)",
+    "companion_other": "Company habitual: {{name}} ({{count}} cops)",
+    "map": "Bars on has begut",
+    "group": {
+      "progress": "{{drunk}} de {{total}}",
+      "drunk": "{{name}}: ja l’has begut",
+      "notYet": "{{name}}: encara no"
+    },
+    "open": "Estadístiques"
   }
 }
