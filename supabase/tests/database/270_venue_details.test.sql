@@ -1,4 +1,4 @@
--- US-702-T4 · A venue's sheet: beers logged there and friends' recent posts.
+-- US-702-T4 / US-801 · A venue's sheet: its crowdsourced menu and friends' recent posts.
 begin;
 create extension if not exists pgtap with schema extensions;
 
@@ -33,10 +33,10 @@ select pg_temp.login_as('00000000-0000-0000-0000-00000000000a');
 select results_eq($$ select name, kind, address, round(lng::numeric, 4), round(lat::numeric, 4)
                      from public.venue_details('cafe0000-0000-0000-0000-000000000001') $$,
                   $$ values ('Bar Marsella'::text, 'bar'::text, 'Sant Pau 65'::text, 2.1714, 41.3796) $$, 'the venue');
-select results_eq($$ select b ->> 'name', (b ->> 'count')::int
-                     from public.venue_details('cafe0000-0000-0000-0000-000000000001'), jsonb_array_elements(beers) b $$,
-                  $$ values ('Lager'::text, 2), ('Stout'::text, 1) $$,
-                  'beers logged there in posts I can see (not the private stranger''s), most first');
+select results_eq($$ select m ->> 'beer_name', m ->> 'serving'
+                     from public.venue_details('cafe0000-0000-0000-0000-000000000001'), jsonb_array_elements(menu) m order by 1, 2 $$,
+                  $$ values ('Lager'::text, 'tap'::text), ('Stout'::text, 'can'::text), ('Stout'::text, 'tap'::text) $$,
+                  'the menu: what people logged or confirmed there');
 select is((select jsonb_array_length(friend_posts) from public.venue_details('cafe0000-0000-0000-0000-000000000001')), 3,
           'my friends'' recent posts there');
 select is_empty($$ select * from public.venue_details('cafe0000-0000-0000-0000-0000000000ff') $$, 'unknown venue');

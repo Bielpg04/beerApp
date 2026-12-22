@@ -3,11 +3,12 @@ import { Pressable, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Text } from '@/shared/ui';
+import { Button, Text } from '@/shared/ui';
 
 import { useVenueDetails } from '../api/details';
+import { VenueMenu } from './venue-menu';
 
-/** A venue: what it is, where, the beers logged there and my friends' recent posts there. */
+/** A venue: what it is, where, its crowdsourced menu and my friends' recent posts there. */
 export function VenueDetails({ id }: { id: string }) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
@@ -29,18 +30,12 @@ export function VenueDetails({ id }: { id: string }) {
 
       <View style={{ gap: spacing.xs }}>
         <Text variant="label">{t('venues.details.beers')}</Text>
-        {venue.beers.length === 0 ? <Text muted>{t('venues.details.noBeers')}</Text> : null}
-        {venue.beers.map((beer) => (
-          <Pressable
-            key={beer.id}
-            accessibilityRole="link"
-            onPress={() => router.push(`/beer/${beer.id}`)}
-            style={{ flexDirection: 'row', gap: spacing.sm }}
-          >
-            <Text>{beer.name}</Text>
-            <Text muted>{t('venues.details.times', { count: beer.count })}</Text>
-          </Pressable>
-        ))}
+        <VenueMenu venueId={venue.id} items={venue.menu} />
+        <Button
+          title={t('venues.menu.update')}
+          variant="secondary"
+          onPress={() => router.push(`/venue/${venue.id}/update`)}
+        />
       </View>
 
       {venue.friendPosts.length > 0 ? (

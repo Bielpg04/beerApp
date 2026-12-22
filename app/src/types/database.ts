@@ -652,6 +652,132 @@ export type Database = {
           },
         ];
       };
+      venue_beer_prices: {
+        Row: {
+          beer_id: string;
+          currency: string;
+          id: string;
+          price: number;
+          reported_at: string;
+          reported_by: string;
+          reported_on: string;
+          serving: string;
+          venue_id: string;
+          volume_ml: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          beer_id: string;
+          currency: string;
+          id?: string;
+          price: number;
+          reported_at?: string;
+          reported_by: string;
+          reported_on?: string;
+          serving: string;
+          venue_id: string;
+          volume_ml?: number | null;
+        };
+        Update: {
+          beer_id?: string;
+          currency?: string;
+          id?: string;
+          price?: number;
+          reported_at?: string;
+          reported_by?: string;
+          reported_on?: string;
+          serving?: string;
+          venue_id?: string;
+          volume_ml?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'venue_beer_prices_beer_id_fkey';
+            columns: ['beer_id'];
+            isOneToOne: false;
+            referencedRelation: 'beers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venue_beer_prices_reported_by_fkey';
+            columns: ['reported_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venue_beer_prices_reported_by_fkey';
+            columns: ['reported_by'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venue_beer_prices_venue_id_fkey';
+            columns: ['venue_id'];
+            isOneToOne: false;
+            referencedRelation: 'venues';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      venue_beer_votes: {
+        Row: {
+          available: boolean;
+          beer_id: string;
+          serving: string;
+          user_id: string;
+          venue_id: string;
+          voted_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          available: boolean;
+          beer_id: string;
+          serving: string;
+          user_id: string;
+          venue_id: string;
+          voted_at?: string;
+        };
+        Update: {
+          available?: boolean;
+          beer_id?: string;
+          serving?: string;
+          user_id?: string;
+          venue_id?: string;
+          voted_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'venue_beer_votes_beer_id_fkey';
+            columns: ['beer_id'];
+            isOneToOne: false;
+            referencedRelation: 'beers';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venue_beer_votes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venue_beer_votes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venue_beer_votes_venue_id_fkey';
+            columns: ['venue_id'];
+            isOneToOne: false;
+            referencedRelation: 'venues';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       venue_sync_calls: {
         Row: {
           created_at: string;
@@ -811,6 +937,10 @@ export type Database = {
       };
       block_user: { Args: { user_id: string }; Returns: undefined };
       can_see_post: { Args: { author: string; published: boolean }; Returns: boolean };
+      cast_venue_beer_vote: {
+        Args: { available: boolean; beer: string; serving: string; uid: string; venue: string };
+        Returns: undefined;
+      };
       catalog_register_lookup: { Args: { uid: string }; Returns: boolean };
       catalog_upsert_beer: { Args: { g: Json }; Returns: string };
       comment_visible_to: { Args: { comment_id: string; viewer: string }; Returns: boolean };
@@ -1023,6 +1153,21 @@ export type Database = {
       react: { Args: { post_id: string; type: string }; Returns: undefined };
       remove_friend: { Args: { user_id: string }; Returns: undefined };
       remove_my_tag: { Args: { post_id: string }; Returns: undefined };
+      report_price: {
+        Args: {
+          beer_id: string;
+          currency: string;
+          price: number;
+          serving: string;
+          venue_id: string;
+          volume_ml?: number;
+        };
+        Returns: undefined;
+      };
+      report_venue_beer: {
+        Args: { available: boolean; beer_id: string; serving: string; venue_id: string };
+        Returns: undefined;
+      };
       resolve_beer: { Args: { beer: string }; Returns: string };
       review_beer: { Args: { action: string; beer: string; merge_into?: string }; Returns: undefined };
       search: {
@@ -1060,6 +1205,7 @@ export type Database = {
       };
       send_friend_request: { Args: { user_id: string }; Returns: string };
       set_birthdate: { Args: { birthdate: string; country: string }; Returns: undefined };
+      supported_currency: { Args: { code: string }; Returns: boolean };
       tagged_people: { Args: { post_id: string; viewer: string }; Returns: Json };
       unblock_user: { Args: { user_id: string }; Returns: undefined };
       update_post: {
@@ -1078,14 +1224,31 @@ export type Database = {
         Args: { venue_id: string };
         Returns: {
           address: string;
-          beers: Json;
           city: string;
           friend_posts: Json;
           id: string;
           kind: string;
           lat: number;
           lng: number;
+          menu: Json;
           name: string;
+        }[];
+      };
+      venue_menu: {
+        Args: { venue_id: string };
+        Returns: {
+          beer_brand: string;
+          beer_id: string;
+          beer_name: string;
+          currency: string;
+          last_confirmed_at: string;
+          median_price: number;
+          my_vote: boolean;
+          no_votes: number;
+          price_updated_at: string;
+          serving: string;
+          volume_ml: number;
+          yes_votes: number;
         }[];
       };
       venue_sync_register: { Args: { uid: string }; Returns: boolean };

@@ -430,10 +430,7 @@
     },
     "details": {
       "notFound": "This bar doesn’t exist.",
-      "beers": "Beers logged here",
-      "noBeers": "No beers logged here yet.",
-      "times_one": "{{count}} time",
-      "times_other": "{{count}} times",
+      "beers": "The menu",
       "friends": "Your friends drank here"
     },
     "beer": {
@@ -445,6 +442,28 @@
       "biergarten": "Beer garden",
       "brewery": "Brewery",
       "other": "Venue"
+    },
+    "menu": {
+      "title": "Help fill the menu",
+      "empty": "Nobody has said what they have yet.",
+      "confirmed_one": "confirmed by {{count}} person",
+      "confirmed_other": "confirmed by {{count}} people",
+      "stillThere": "Do they still have it?",
+      "yesShort": "Yes",
+      "noShort": "No",
+      "yes": "Yes, they still have {{name}}",
+      "no": "They no longer have {{name}}",
+      "add": "Do they have another beer?",
+      "addSearch": "Search the beer",
+      "addYes": "They have it",
+      "price": "How much was {{name}}?",
+      "savePrice": "Save the price",
+      "thanks": "Thanks! You help everyone know what’s there and how much it costs.",
+      "error": "Couldn’t save it.",
+      "help": "Help fill the menu",
+      "helpHint": "Do you know what else {{name}} has and how much it costs?",
+      "notNow": "Not now",
+      "update": "Update the menu"
     }
   }
 }
