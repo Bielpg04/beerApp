@@ -28,6 +28,7 @@ const post: Post = {
   createdAt: '2026-11-23T10:00:00.000Z',
   photo: null,
   venue: null,
+  verification: {},
 };
 
 let client: QueryClient;

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { formatServing, usePhotoUrl } from '@/features/posts';
+import { formatServing, usePhotoUrl, VerificationBadge } from '@/features/posts';
 import { useTranslation } from '@/shared/i18n';
 import { avatarUrl } from '@/shared/lib/avatars';
 import { useTheme } from '@/shared/theme';
@@ -61,6 +61,7 @@ export function PostCard({ post, footer, now }: PostCardProps) {
         </View>
         {post.caption ? <Text>{post.caption}</Text> : null}
       </Pressable>
+      <VerificationBadge level={post.verificationLevel} />
       {post.venue ? (
         <Text muted accessibilityRole="link" onPress={() => router.push(`/venue/${post.venue!.id}`)}>
           {t('feed.venue', { name: post.venue.name })}

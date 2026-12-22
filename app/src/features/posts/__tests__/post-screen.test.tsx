@@ -29,6 +29,7 @@ const post: Post = {
   createdAt: '2026-11-20T20:15:00.000Z',
   photo: { path: 'user-a/x.jpg', thumbPath: 'user-a/x_thumb.jpg', width: 1080, height: 1440 },
   venue: null,
+  verification: {},
 };
 
 async function renderWith(
@@ -71,6 +72,16 @@ it('loads the photo through a signed URL', async () => {
   await renderWith(post);
   expect(await screen.findByLabelText(t('posts.photoLabel', { name: 'Estrella Damm' }))).toBeOnTheScreen();
   expect(mockCreateSignedUrl).toHaveBeenCalledWith('user-a/x.jpg', 3600);
+});
+
+it('shows the verification badge with what was checked', async () => {
+  await renderWith({
+    ...post,
+    verificationLevel: 'verified',
+    verification: { in_app: true, fresh: true, near_venue: true, format_evidence: true },
+  });
+  await fireEvent.press(screen.getByRole('button', { name: t('posts.verification.verified') }));
+  expect(screen.getByText(t('posts.verification.checks.in_app_yes'))).toBeOnTheScreen();
 });
 
 it('shows the venue and opens it', async () => {

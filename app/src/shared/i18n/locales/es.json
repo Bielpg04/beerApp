@@ -290,6 +290,36 @@
       "clear": "Quitar el filtro {{name}}",
       "empty": "No hay ningún registro con estos filtros.",
       "noOptions": "Todavía no hay ninguno en tu historial."
+    },
+    "capture": {
+      "howTitle": "¿Cómo la bebes?",
+      "tapGuide": "Encuadra el grifo y el vaso.",
+      "scanGuide": "Escanea el código de barras de la botella o la lata.",
+      "photoGuide": "Ahora haz la foto de la cerveza.",
+      "skipScan": "No puedo escanearlo",
+      "shoot": "Hacer la foto",
+      "allowCamera": "Permitir la cámara",
+      "error": "No se ha podido hacer la foto. Inténtalo de nuevo."
+    },
+    "verification": {
+      "verified": "Verificada",
+      "partial": "Parcial",
+      "unverified": "No verificada",
+      "explain": {
+        "verified": "Foto hecha con la app, al momento, en el bar y con la prueba del formato.",
+        "partial": "Foto hecha con la app, pero falta alguna prueba.",
+        "unverified": "Foto de la galería, sin foto o registro del pasado."
+      },
+      "checks": {
+        "in_app_yes": "✓ Foto hecha con la cámara de la app",
+        "in_app_no": "✗ No es una foto hecha con la app",
+        "fresh_yes": "✓ Publicada al momento",
+        "fresh_no": "✗ No se ha publicado al momento",
+        "near_venue_yes": "✓ En el bar",
+        "near_venue_no": "✗ A {{distance}} m del bar",
+        "format_evidence_yes": "✓ Prueba del formato (código de barras o grifo)",
+        "format_evidence_no": "✗ Sin prueba del formato"
+      }
     }
   },
   "social": {

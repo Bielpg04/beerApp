@@ -98,6 +98,11 @@ it('shows where it was drunk and opens the venue', async () => {
   expect(router.push).toHaveBeenCalledWith('/venue/v1');
 });
 
+it('shows the verification level', async () => {
+  await renderCard({ verification_level: 'partial' });
+  expect(screen.getByText(t('posts.verification.partial'))).toBeOnTheScreen();
+});
+
 it('counts the reactions', () => {
   expect(toFeedPost(row).reactionTotal).toBe(3);
 });

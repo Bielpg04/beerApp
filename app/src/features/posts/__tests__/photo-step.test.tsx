@@ -56,13 +56,16 @@ beforeEach(() => {
   (photoFileExists as jest.Mock).mockResolvedValue(true);
 });
 
-it('takes a photo and shows it', async () => {
-  (pickPhoto as jest.Mock).mockResolvedValue(photo);
+it("takes a photo with the app's own camera (verification)", async () => {
   await renderAt('photo');
   await fireEvent.press(screen.getByRole('button', { name: t('posts.new.takePhoto') }));
-  expect(pickPhoto).toHaveBeenCalledWith('camera');
+  expect(router.push).toHaveBeenCalledWith('/capture');
+  expect(pickPhoto).not.toHaveBeenCalled();
+});
+
+it('shows the photo the camera left in the draft and moves on', async () => {
+  await renderAt('photo', photo);
   expect(await screen.findByLabelText(t('posts.new.photoPreview'))).toBeOnTheScreen();
-  expect(usePostDraft.getState().photo).toEqual(photo);
   await fireEvent.press(screen.getByRole('button', { name: t('posts.new.continue') }));
   expect(usePostDraft.getState().step).toBe('details');
 });
@@ -85,9 +88,9 @@ it('keeps the current photo when picking is cancelled, and can remove it', async
 });
 
 it('explains a missing permission', async () => {
-  (pickPhoto as jest.Mock).mockRejectedValue(new PhotoPermissionError('camera'));
+  (pickPhoto as jest.Mock).mockRejectedValue(new PhotoPermissionError('library'));
   await renderAt('photo');
-  await fireEvent.press(screen.getByRole('button', { name: t('posts.new.takePhoto') }));
+  await fireEvent.press(screen.getByRole('button', { name: t('posts.new.choosePhoto') }));
   expect(await screen.findByText(t('posts.new.photoPermission'))).toBeOnTheScreen();
 });
 

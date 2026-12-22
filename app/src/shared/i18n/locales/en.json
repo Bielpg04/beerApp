@@ -290,6 +290,36 @@
       "clear": "Remove the {{name}} filter",
       "empty": "No posts match these filters.",
       "noOptions": "None in your history yet."
+    },
+    "capture": {
+      "howTitle": "How are you drinking it?",
+      "tapGuide": "Frame the tap and the glass.",
+      "scanGuide": "Scan the barcode on the bottle or can.",
+      "photoGuide": "Now take the photo of the beer.",
+      "skipScan": "I can’t scan it",
+      "shoot": "Take the photo",
+      "allowCamera": "Allow the camera",
+      "error": "Couldn’t take the photo. Please try again."
+    },
+    "verification": {
+      "verified": "Verified",
+      "partial": "Partial",
+      "unverified": "Not verified",
+      "explain": {
+        "verified": "Photo taken with the app, right then, at the bar and with proof of the format.",
+        "partial": "Photo taken with the app, but some proof is missing.",
+        "unverified": "Gallery photo, no photo, or logged afterwards."
+      },
+      "checks": {
+        "in_app_yes": "✓ Photo taken with the app’s camera",
+        "in_app_no": "✗ Not a photo taken with the app",
+        "fresh_yes": "✓ Posted right then",
+        "fresh_no": "✗ Not posted right then",
+        "near_venue_yes": "✓ At the bar",
+        "near_venue_no": "✗ {{distance}} m from the bar",
+        "format_evidence_yes": "✓ Proof of the format (barcode or tap)",
+        "format_evidence_no": "✗ No proof of the format"
+      }
     }
   },
   "social": {

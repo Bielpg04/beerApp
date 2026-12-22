@@ -27,6 +27,9 @@ export type TaggedPerson = {
   avatarPath: string | null;
 };
 
+/** Proof the photo was taken with the app's camera (US-901): token, scanned code, where. */
+export type DraftCapture = { token: string; barcode: string | null; lat: number | null; lng: number | null };
+
 /** The venue where it was drunk. */
 export type DraftVenue = { id: string; name: string };
 
@@ -43,6 +46,7 @@ export type PostDraft = {
   publishToFeed: boolean | null;
   tagged: TaggedPerson[];
   venue: DraftVenue | null;
+  capture: DraftCapture | null;
 };
 
 type DraftActions = {
@@ -55,6 +59,8 @@ type DraftActions = {
   setPublishToFeed: (publishToFeed: boolean | null) => void;
   setTagged: (tagged: TaggedPerson[]) => void;
   setVenue: (venue: DraftVenue | null) => void;
+  /** A photo taken with the app's camera, with its capture proof. */
+  setCapturedPhoto: (photo: DraftPhoto, capture: DraftCapture) => void;
   goTo: (step: DraftStep) => void;
   reset: () => void;
 };
@@ -70,6 +76,7 @@ export const initialDraft: PostDraft = {
   publishToFeed: null,
   tagged: [],
   venue: null,
+  capture: null,
 };
 
 const DRAFT_KEY = 'post-draft';
@@ -82,7 +89,9 @@ export function createPostDraftStore() {
       (set) => ({
         ...initialDraft,
         setBeer: (beer) => set({ beer, step: 'photo' }),
-        setPhoto: (photo) => set({ photo }),
+        // Any other photo (gallery, or removing it) drops the capture proof.
+        setPhoto: (photo) => set({ photo, capture: null }),
+        setCapturedPhoto: (photo, capture) => set({ photo, capture }),
         setServing: (serving) => set({ serving }),
         setVolume: (volumeMl) => set({ volumeMl }),
         setCaption: (caption) => set({ caption }),
@@ -108,6 +117,7 @@ export function createPostDraftStore() {
           publishToFeed,
           tagged,
           venue,
+          capture,
         }): PostDraft => ({
           step,
           beer,
@@ -119,6 +129,7 @@ export function createPostDraftStore() {
           publishToFeed,
           tagged,
           venue,
+          capture,
         }),
         // A draft saved by another version of the app is dropped rather than guessed at.
         migrate: () => initialDraft,

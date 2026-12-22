@@ -79,6 +79,11 @@ export function NewPostScreen({
   }, [photoUri]);
 
   const pick = async (source: PhotoSource) => {
+    // The app's own camera proves where and when the photo was taken (verification).
+    if (source === 'camera') {
+      router.push('/capture');
+      return;
+    }
     setPhotoError(null);
     setPhotoGone(false);
     setPicking(true);
