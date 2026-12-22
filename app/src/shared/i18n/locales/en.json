@@ -239,5 +239,41 @@
       "empty": "No posts yet.",
       "emptyMine": "You haven’t logged a beer yet."
     }
+  },
+  "social": {
+    "friendship": {
+      "add": "Add friend",
+      "sent": "Request sent",
+      "cancel": "Cancel request",
+      "received": "@{{username}} wants to be your friend",
+      "accept": "Accept",
+      "decline": "Decline",
+      "friends": "✓ Friends",
+      "remove": "Remove friend",
+      "removeConfirm": "Stop being friends with @{{username}}?",
+      "removeHint": "You’ll stop seeing each other’s private posts. You can send a new request later.",
+      "removeYes": "Yes, remove friend",
+      "error": "That didn’t work. Please try again."
+    },
+    "requests": {
+      "title": "Friend requests",
+      "empty": "You have no pending requests.",
+      "gone": "This request no longer exists.",
+      "link_one": "Friend requests · {{count}}",
+      "link_other": "Friend requests · {{count}}"
+    },
+    "friends": {
+      "title": "Friends",
+      "empty": "No friends yet.",
+      "emptyHint": "Find someone by their @username and send them a request.",
+      "link_one": "Friends · {{count}}",
+      "link_other": "Friends · {{count}}"
+    },
+    "find": {
+      "label": "Search by @username",
+      "placeholder": "@username",
+      "none": "Nobody with that username.",
+      "incoming": "Sent you a request"
+    }
   }
 }

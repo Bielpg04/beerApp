@@ -239,5 +239,41 @@
       "empty": "Encara no hi ha cap registre.",
       "emptyMine": "Encara no has registrat cap cervesa."
     }
+  },
+  "social": {
+    "friendship": {
+      "add": "Afegeix com a amic",
+      "sent": "Sol·licitud enviada",
+      "cancel": "Cancel·la la sol·licitud",
+      "received": "@{{username}} vol ser el teu amic",
+      "accept": "Accepta",
+      "decline": "Rebutja",
+      "friends": "✓ Sou amics",
+      "remove": "Elimina l’amistat",
+      "removeConfirm": "Vols deixar de ser amic de @{{username}}?",
+      "removeHint": "Deixareu de veure els posts privats de l’altre. Podràs tornar a enviar-li una sol·licitud.",
+      "removeYes": "Sí, elimina l’amistat",
+      "error": "No s’ha pogut fer. Torna-ho a provar."
+    },
+    "requests": {
+      "title": "Sol·licituds d’amistat",
+      "empty": "No tens sol·licituds pendents.",
+      "gone": "Aquesta sol·licitud ja no existeix.",
+      "link_one": "Sol·licituds d’amistat · {{count}}",
+      "link_other": "Sol·licituds d’amistat · {{count}}"
+    },
+    "friends": {
+      "title": "Amics",
+      "empty": "Encara no tens amics.",
+      "emptyHint": "Busca algú pel seu @usuari i envia-li una sol·licitud.",
+      "link_one": "Amics · {{count}}",
+      "link_other": "Amics · {{count}}"
+    },
+    "find": {
+      "label": "Busca per @usuari",
+      "placeholder": "@usuari",
+      "none": "Ningú amb aquest nom d’usuari.",
+      "incoming": "T’ha enviat una sol·licitud"
+    }
   }
 }
