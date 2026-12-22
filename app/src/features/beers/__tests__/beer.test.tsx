@@ -35,6 +35,7 @@ it('follows a merged beer to the final one and maps its row', async () => {
       image_url: 'https://img/x.jpg',
       style_code: 'trappist',
       brewery: { name: 'Brouwerij Westmalle', city: 'Westmalle' },
+      status: 'pending',
     },
     error: null,
   });
@@ -53,6 +54,7 @@ it('follows a merged beer to the final one and maps its row', async () => {
     imageUrl: 'https://img/x.jpg',
     styleCode: 'trappist',
     brewery: { name: 'Brouwerij Westmalle', city: 'Westmalle' },
+    pending: true,
   });
 });
 

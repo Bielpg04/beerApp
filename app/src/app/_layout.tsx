@@ -36,6 +36,7 @@ function RootNavigator() {
         <Stack.Screen name="profile-edit" options={{ presentation: 'modal' }} />
         <Stack.Screen name="about" options={{ presentation: 'modal' }} />
         <Stack.Screen name="beer/[id]" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="beer/new" options={{ presentation: 'modal' }} />
         <Stack.Screen name="scan" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="post/[id]/index" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="post/[id]/edit" options={{ presentation: 'modal' }} />
@@ -44,6 +45,7 @@ function RootNavigator() {
         <Stack.Screen name="friends" options={{ headerShown: true }} />
         <Stack.Screen name="blocked" options={{ headerShown: true }} />
         <Stack.Screen name="tagged" options={{ headerShown: true }} />
+        <Stack.Screen name="admin/beers" options={{ headerShown: true }} />
       </Stack.Protected>
     </Stack>
   );

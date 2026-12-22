@@ -24,9 +24,11 @@ const MESSAGE_KEY = {
 export interface ScanScreenProps {
   /** When set, a found beer is handed to the caller (e.g. the create-post flow) instead of opened. */
   onFound?: (beerId: string) => Promise<void>;
+  /** A code we don't have: the route opens the add-a-beer form with it. */
+  onAddBeer?: (barcode: string) => void;
 }
 
-export function ScanScreen({ onFound }: ScanScreenProps = {}) {
+export function ScanScreen({ onFound, onAddBeer }: ScanScreenProps = {}) {
   const { t } = useTranslation();
   const [permission, requestPermission] = useCameraPermissions();
   const [state, dispatch] = useReducer(scanReducer, initialScanState);
@@ -90,7 +92,7 @@ export function ScanScreen({ onFound }: ScanScreenProps = {}) {
       <SafeAreaView style={{ flex: 1, justifyContent: 'space-between', padding: 16 }}>
         <Button title={t('common.close')} variant="secondary" onPress={() => router.back()} />
         <ScanFrame />
-        <ScanPanel state={state} onRetry={() => dispatch({ type: 'retry' })} />
+        <ScanPanel state={state} onRetry={() => dispatch({ type: 'retry' })} onAddBeer={onAddBeer} />
       </SafeAreaView>
     </View>
   );
@@ -114,7 +116,15 @@ function ScanFrame() {
   );
 }
 
-function ScanPanel({ state, onRetry }: { state: ScanState; onRetry: () => void }) {
+function ScanPanel({
+  state,
+  onRetry,
+  onAddBeer,
+}: {
+  state: ScanState;
+  onRetry: () => void;
+  onAddBeer?: (barcode: string) => void;
+}) {
   const { t } = useTranslation();
   if (state.kind === 'scanning') {
     return (
@@ -144,7 +154,7 @@ function ScanPanel({ state, onRetry }: { state: ScanState; onRetry: () => void }
         {status === 'not_found' ? (
           <>
             <Text muted>{state.code}</Text>
-            <Text muted>{t('beers.scan.addSoon')}</Text>
+            {onAddBeer ? <Button title={t('beers.new.add')} onPress={() => onAddBeer(state.code)} /> : null}
           </>
         ) : null}
         <Button title={t('beers.scan.again')} onPress={onRetry} />

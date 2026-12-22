@@ -46,6 +46,11 @@ export function BeerStep({ userId, onPick }: { userId: string; onPick: (beer: Be
           <View style={{ gap: 4 }}>
             <Text variant="label">{t('posts.new.noResults')}</Text>
             <Text muted>{t('posts.new.noResultsHint')}</Text>
+            <Button
+              title={t('beers.new.add')}
+              variant="secondary"
+              onPress={() => router.push(`/beer/new?for=post&name=${encodeURIComponent(query.trim())}`)}
+            />
           </View>
         ) : (
           <BeerList beers={search.data} onPick={onPick} />

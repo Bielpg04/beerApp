@@ -99,6 +99,8 @@ it('says when nothing matches and offers the scanner', async () => {
   expect(await screen.findByText(t('posts.new.noResults'))).toBeOnTheScreen();
   await fireEvent.press(screen.getByRole('button', { name: t('posts.new.scan') }));
   expect(router.push).toHaveBeenCalledWith('/scan?for=post');
+  await fireEvent.press(screen.getByRole('button', { name: t('beers.new.add') }));
+  expect(router.push).toHaveBeenCalledWith('/beer/new?for=post&name=zzzz');
 });
 
 it('needs a serving before publishing', async () => {

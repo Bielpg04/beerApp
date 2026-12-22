@@ -81,12 +81,14 @@ it.each([
   expect(await screen.findByText(t(key))).toBeOnTheScreen();
 });
 
-it('shows the code of a beer we do not have yet and that it can be added soon', async () => {
+it('shows the code of a beer we do not have yet and offers to add it', async () => {
   find.mockResolvedValue({ status: 'not_found' });
-  await render(<ScanScreen />);
+  const onAddBeer = jest.fn();
+  await render(<ScanScreen onAddBeer={onAddBeer} />);
   await scan();
   expect(await screen.findByText('5410228142249')).toBeOnTheScreen();
-  expect(screen.getByText(t('beers.scan.addSoon'))).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: t('beers.new.add') }));
+  expect(onAddBeer).toHaveBeenCalledWith('5410228142249');
 });
 
 it('scans again after a result', async () => {
