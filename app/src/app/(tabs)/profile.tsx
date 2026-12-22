@@ -1,4 +1,5 @@
 import { useSession } from '@/features/auth';
+import { TaggedPostsLink } from '@/features/feed';
 import { ProfilePostsGrid } from '@/features/posts';
 import { MyProfileScreen } from '@/features/profile';
 import { BlockedUsersLink, FriendRequestsLink, FriendsLink } from '@/features/social';
@@ -11,6 +12,7 @@ export default function Profile() {
         <>
           <FriendRequestsLink />
           <FriendsLink />
+          <TaggedPostsLink />
           <BlockedUsersLink />
         </>
       }

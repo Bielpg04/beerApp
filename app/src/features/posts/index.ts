@@ -30,6 +30,7 @@ export { formatConsumedAt, formatServing } from './lib/format';
 export { defaultPublishToFeed, FEED_DEFAULT_MAX_AGE_MS, isRetroactive, RETRO_AFTER_MS } from './lib/timing';
 export { DeletePostButton } from './components/delete-post-button';
 export { DetailsStep } from './components/details-step';
+export { MeTooButton } from './components/me-too-button';
 export { ProfilePostsGrid, type ProfilePostsGridProps } from './components/profile-posts-grid';
 export { EditPostScreen } from './screens/edit-post-screen';
 export { NewPostScreen, type NewPostScreenProps } from './screens/new-post-screen';

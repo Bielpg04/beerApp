@@ -43,6 +43,7 @@ function RootNavigator() {
         <Stack.Screen name="friend-requests" options={{ headerShown: true }} />
         <Stack.Screen name="friends" options={{ headerShown: true }} />
         <Stack.Screen name="blocked" options={{ headerShown: true }} />
+        <Stack.Screen name="tagged" options={{ headerShown: true }} />
       </Stack.Protected>
     </Stack>
   );

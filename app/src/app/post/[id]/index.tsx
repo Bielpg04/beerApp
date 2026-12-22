@@ -1,8 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { useSession } from '@/features/auth';
-import { PostComments, PostReactions, PostTags } from '@/features/feed';
-import { DeletePostButton, PostScreen } from '@/features/posts';
+import { MyTag, PostComments, PostReactions, PostTags } from '@/features/feed';
+import { DeletePostButton, MeTooButton, PostScreen } from '@/features/posts';
 import { AuthorRow } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui';
@@ -23,6 +23,14 @@ export default function PostRoute() {
       renderActions={(post) => (
         <>
           <PostReactions postId={post.id} />
+          {userId ? (
+            <MyTag
+              postId={post.id}
+              authorId={post.authorId}
+              userId={userId}
+              renderMeToo={(people) => <MeTooButton consumedAt={post.consumedAt} people={people} />}
+            />
+          ) : null}
           {post.authorId === userId ? (
             <>
               <Button

@@ -770,6 +770,35 @@ export type Database = {
           username: string;
         }[];
       };
+      my_tagged_posts: {
+        Args: { before_created_at?: string; before_id?: string; max?: number };
+        Returns: {
+          author_avatar_path: string;
+          author_display_name: string;
+          author_id: string;
+          author_username: string;
+          beer_brand: string;
+          beer_id: string;
+          beer_image_thumb_url: string;
+          beer_name: string;
+          caption: string;
+          comment_count: number;
+          consumed_at: string;
+          created_at: string;
+          id: string;
+          is_retroactive: boolean;
+          my_reaction: string;
+          photo_height: number;
+          photo_path: string;
+          photo_thumb_path: string;
+          photo_width: number;
+          reaction_counts: Json;
+          serving: string;
+          tagged: Json;
+          verification_level: string;
+          volume_ml: number;
+        }[];
+      };
       normalize_gtin: { Args: { code: string }; Returns: string };
       post_comments: {
         Args: { post_id: string };
@@ -814,6 +843,7 @@ export type Database = {
       };
       react: { Args: { post_id: string; type: string }; Returns: undefined };
       remove_friend: { Args: { user_id: string }; Returns: undefined };
+      remove_my_tag: { Args: { post_id: string }; Returns: undefined };
       resolve_beer: { Args: { beer: string }; Returns: string };
       search_beers: {
         Args: { max_results?: number; q: string };
