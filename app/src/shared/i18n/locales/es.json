@@ -514,5 +514,73 @@
       "tap": "Grifo",
       "friends": "Han bebido amigos"
     }
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "private": "Las estadísticas de este perfil son privadas.",
+    "basics": {
+      "title": "En cifras",
+      "posts_one": "{{count}} registro",
+      "posts_other": "{{count}} registros",
+      "uniqueBeers_one": "{{count}} cerveza distinta",
+      "uniqueBeers_other": "{{count}} cervezas distintas",
+      "liters": "{{value}} litros",
+      "countries_one": "{{count}} país",
+      "countries_other": "{{count}} países",
+      "styles_one": "{{count}} estilo",
+      "styles_other": "{{count}} estilos",
+      "breweries_one": "{{count}} cervecera",
+      "breweries_other": "{{count}} cerveceras",
+      "venues_one": "{{count}} bar",
+      "venues_other": "{{count}} bares"
+    },
+    "catalog": {
+      "title": "Del catálogo",
+      "total": "Has probado {{drunk}} de {{total}} cervezas",
+      "country": "Por país",
+      "brewery": "Por cervecera",
+      "style": "Por estilo",
+      "showAll": "Mostrarlo todo"
+    },
+    "calendar": {
+      "title": "Calendario",
+      "day_one": "{{date}}: {{count}} registro",
+      "day_other": "{{date}}: {{count}} registros"
+    },
+    "streaks": {
+      "longest_one": "Racha más larga: {{count}} día",
+      "longest_other": "Racha más larga: {{count}} días",
+      "current_one": "Racha actual: {{count}} día",
+      "current_other": "Racha actual: {{count}} días"
+    },
+    "habits": {
+      "title": "Hábitos",
+      "weekday": "El día que más bebes: {{day}}",
+      "hour": "La hora a la que más bebes: las {{hour}} h"
+    },
+    "weekdays": {
+      "0": "domingo",
+      "1": "lunes",
+      "2": "martes",
+      "3": "miércoles",
+      "4": "jueves",
+      "5": "viernes",
+      "6": "sábado"
+    },
+    "tops": {
+      "beers": "Tus cervezas",
+      "venues": "Tus bares"
+    },
+    "times_one": "{{count}} vez",
+    "times_other": "{{count}} veces",
+    "companion_one": "Compañía habitual: {{name}} ({{count}} vez)",
+    "companion_other": "Compañía habitual: {{name}} ({{count}} veces)",
+    "map": "Bares donde has bebido",
+    "group": {
+      "progress": "{{drunk}} de {{total}}",
+      "drunk": "{{name}}: ya la has bebido",
+      "notYet": "{{name}}: todavía no"
+    },
+    "open": "Estadísticas"
   }
 }

@@ -47,6 +47,8 @@ function RootNavigator() {
         <Stack.Screen name="blocked" options={{ headerShown: true }} />
         <Stack.Screen name="tagged" options={{ headerShown: true }} />
         <Stack.Screen name="history" options={{ headerShown: true }} />
+        <Stack.Screen name="stats/index" options={{ headerShown: true }} />
+        <Stack.Screen name="stats/group" options={{ headerShown: true }} />
         <Stack.Screen name="admin/beers" options={{ headerShown: true }} />
         <Stack.Screen name="venue/[id]/index" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="venue/[id]/update" options={{ presentation: 'modal' }} />

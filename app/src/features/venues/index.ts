@@ -28,6 +28,7 @@ export {
 export { BeerVenues } from './components/beer-venues';
 export { HelpMenuCard, type HelpMenuCardProps } from './components/help-menu-card';
 export { VenueMenu } from './components/venue-menu';
+export { VisitedVenuesMap, type VisitedVenue } from './components/visited-venues-map';
 export { VenueDetails } from './components/venue-details';
 export { VenuePicker, type PickedVenue, type VenuePickerProps } from './components/venue-picker';
 export {

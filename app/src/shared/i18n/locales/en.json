@@ -514,5 +514,73 @@
       "tap": "On tap",
       "friends": "Friends drank here"
     }
+  },
+  "stats": {
+    "title": "Stats",
+    "private": "This profile’s stats are private.",
+    "basics": {
+      "title": "In numbers",
+      "posts_one": "{{count}} post",
+      "posts_other": "{{count}} posts",
+      "uniqueBeers_one": "{{count}} different beer",
+      "uniqueBeers_other": "{{count}} different beers",
+      "liters": "{{value}} litres",
+      "countries_one": "{{count}} country",
+      "countries_other": "{{count}} countries",
+      "styles_one": "{{count}} style",
+      "styles_other": "{{count}} styles",
+      "breweries_one": "{{count}} brewery",
+      "breweries_other": "{{count}} breweries",
+      "venues_one": "{{count}} bar",
+      "venues_other": "{{count}} bars"
+    },
+    "catalog": {
+      "title": "Of the catalog",
+      "total": "You’ve tried {{drunk}} of {{total}} beers",
+      "country": "By country",
+      "brewery": "By brewery",
+      "style": "By style",
+      "showAll": "Show all"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "day_one": "{{date}}: {{count}} post",
+      "day_other": "{{date}}: {{count}} posts"
+    },
+    "streaks": {
+      "longest_one": "Longest streak: {{count}} day",
+      "longest_other": "Longest streak: {{count}} days",
+      "current_one": "Current streak: {{count}} day",
+      "current_other": "Current streak: {{count}} days"
+    },
+    "habits": {
+      "title": "Habits",
+      "weekday": "Your busiest day: {{day}}",
+      "hour": "Your busiest hour: {{hour}}:00"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "tops": {
+      "beers": "Your beers",
+      "venues": "Your bars"
+    },
+    "times_one": "{{count}} time",
+    "times_other": "{{count}} times",
+    "companion_one": "Usual company: {{name}} ({{count}} time)",
+    "companion_other": "Usual company: {{name}} ({{count}} times)",
+    "map": "Bars where you drank",
+    "group": {
+      "progress": "{{drunk}} of {{total}}",
+      "drunk": "{{name}}: already had it",
+      "notYet": "{{name}}: not yet"
+    },
+    "open": "Stats"
   }
 }
