@@ -305,6 +305,17 @@
       "title": "Encara no hi ha res per aquí",
       "message": "Aquí veuràs les cerveses dels teus amics. Afegeix-ne alguns o registra la teva primera.",
       "findFriends": "Busca amics"
+    },
+    "reactions": {
+      "cheers": "Salut",
+      "fire": "Brutal",
+      "laugh": "Quina gràcia",
+      "drool": "Quina enveja",
+      "who_one": "{{count}} reacció",
+      "who_other": "{{count}} reaccions",
+      "error": "No s’ha pogut desar la reacció.",
+      "title": "Reaccions",
+      "empty": "Encara no hi ha reaccions."
     }
   }
 }

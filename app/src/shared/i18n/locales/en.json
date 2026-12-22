@@ -305,6 +305,17 @@
       "title": "Nothing here yet",
       "message": "Your friends’ beers will show up here. Add some friends or log your first beer.",
       "findFriends": "Find friends"
+    },
+    "reactions": {
+      "cheers": "Cheers",
+      "fire": "Fire",
+      "laugh": "Funny",
+      "drool": "Jealous",
+      "who_one": "{{count}} reaction",
+      "who_other": "{{count}} reactions",
+      "error": "Couldn’t save your reaction.",
+      "title": "Reactions",
+      "empty": "No reactions yet."
     }
   }
 }

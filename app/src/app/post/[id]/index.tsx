@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { useSession } from '@/features/auth';
+import { PostReactions } from '@/features/feed';
 import { DeletePostButton, PostScreen } from '@/features/posts';
 import { AuthorRow } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
@@ -14,18 +15,21 @@ export default function PostRoute() {
     <PostScreen
       id={id}
       renderHeader={(post) => <AuthorRow userId={post.authorId} />}
-      renderActions={(post) =>
-        post.authorId === userId ? (
-          <>
-            <Button
-              title={t('posts.edit.open')}
-              variant="secondary"
-              onPress={() => router.push(`/post/${post.id}/edit`)}
-            />
-            <DeletePostButton post={post} />
-          </>
-        ) : null
-      }
+      renderActions={(post) => (
+        <>
+          <PostReactions postId={post.id} />
+          {post.authorId === userId ? (
+            <>
+              <Button
+                title={t('posts.edit.open')}
+                variant="secondary"
+                onPress={() => router.push(`/post/${post.id}/edit`)}
+              />
+              <DeletePostButton post={post} />
+            </>
+          ) : null}
+        </>
+      )}
     />
   );
 }

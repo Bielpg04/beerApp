@@ -469,6 +469,50 @@ export type Database = {
         };
         Relationships: [];
       };
+      reactions: {
+        Row: {
+          created_at: string;
+          post_id: string;
+          type: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          post_id: string;
+          type: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          post_id?: string;
+          type?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reactions_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reactions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reactions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       public_profiles: {
@@ -617,6 +661,25 @@ export type Database = {
         }[];
       };
       normalize_gtin: { Args: { code: string }; Returns: string };
+      post_reaction_summary: {
+        Args: { post_id: string };
+        Returns: {
+          my_reaction: string;
+          reaction_counts: Json;
+        }[];
+      };
+      post_reactions: {
+        Args: { post_id: string };
+        Returns: {
+          avatar_path: string;
+          display_name: string;
+          id: string;
+          reacted_at: string;
+          type: string;
+          username: string;
+        }[];
+      };
+      react: { Args: { post_id: string; type: string }; Returns: undefined };
       remove_friend: { Args: { user_id: string }; Returns: undefined };
       resolve_beer: { Args: { beer: string }; Returns: string };
       search_beers: {

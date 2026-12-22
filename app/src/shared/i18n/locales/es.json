@@ -305,6 +305,17 @@
       "title": "Todavía no hay nada por aquí",
       "message": "Aquí verás las cervezas de tus amigos. Añade algunos o registra la primera.",
       "findFriends": "Buscar amigos"
+    },
+    "reactions": {
+      "cheers": "Salud",
+      "fire": "Brutal",
+      "laugh": "Qué gracia",
+      "drool": "Qué envidia",
+      "who_one": "{{count}} reacción",
+      "who_other": "{{count}} reacciones",
+      "error": "No se ha podido guardar la reacción.",
+      "title": "Reacciones",
+      "empty": "Todavía no hay reacciones."
     }
   }
 }
