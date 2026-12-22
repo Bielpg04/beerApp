@@ -642,6 +642,102 @@ export type Database = {
           },
         ];
       };
+      venue_sync_calls: {
+        Row: {
+          created_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      venue_tiles: {
+        Row: {
+          geohash: string;
+          synced_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          geohash: string;
+          synced_at?: string;
+        };
+        Update: {
+          geohash?: string;
+          synced_at?: string;
+        };
+        Relationships: [];
+      };
+      venues: {
+        Row: {
+          address: string | null;
+          city: string | null;
+          country: string | null;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          kind: string;
+          location: unknown;
+          name: string;
+          osm_id: number | null;
+          osm_type: string | null;
+          source: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          city?: string | null;
+          country?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          location: unknown;
+          name: string;
+          osm_id?: number | null;
+          osm_type?: string | null;
+          source: string;
+          updated_at?: string;
+        };
+        Update: {
+          address?: string | null;
+          city?: string | null;
+          country?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          location?: unknown;
+          name?: string;
+          osm_id?: number | null;
+          osm_type?: string | null;
+          source?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'venues_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'venues_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       public_profiles: {
@@ -712,6 +808,7 @@ export type Database = {
         };
         Returns: string;
       };
+      create_venue: { Args: { kind?: string; lat: number; lng: number; name: string }; Returns: string };
       decline_friend_request: { Args: { user_id: string }; Returns: undefined };
       delete_comment: { Args: { comment_id: string }; Returns: undefined };
       f_unaccent: { Args: { value: string }; Returns: string };
@@ -770,6 +867,7 @@ export type Database = {
           username: string;
         }[];
       };
+      in_venue_coverage: { Args: { lat: number; lng: number }; Returns: boolean };
       is_blocked_between: { Args: { a: string; b: string }; Returns: boolean };
       is_valid_username: { Args: { candidate: string }; Returns: boolean };
       min_drinking_age: { Args: { country: string }; Returns: number };
@@ -923,6 +1021,17 @@ export type Database = {
           style_code: string;
         }[];
       };
+      search_venues: {
+        Args: { lat?: number; lng?: number; max?: number; q: string };
+        Returns: {
+          address: string;
+          city: string;
+          distance_m: number;
+          id: string;
+          kind: string;
+          name: string;
+        }[];
+      };
       send_friend_request: { Args: { user_id: string }; Returns: string };
       set_birthdate: { Args: { birthdate: string; country: string }; Returns: undefined };
       tagged_people: { Args: { post_id: string; viewer: string }; Returns: Json };
@@ -939,6 +1048,29 @@ export type Database = {
         Returns: undefined;
       };
       username_available: { Args: { candidate: string }; Returns: boolean };
+      venue_sync_register: { Args: { uid: string }; Returns: boolean };
+      venue_tiles_to_sync: { Args: { cells: string[] }; Returns: string[] };
+      venues_in_bbox: {
+        Args: { east: number; max?: number; north: number; south: number; west: number };
+        Returns: {
+          id: string;
+          kind: string;
+          lat: number;
+          lng: number;
+          name: string;
+        }[];
+      };
+      venues_near: {
+        Args: { lat: number; lng: number; max?: number; radius_m?: number };
+        Returns: {
+          address: string;
+          distance_m: number;
+          id: string;
+          kind: string;
+          name: string;
+        }[];
+      };
+      venues_upsert: { Args: { cells: string[]; rows: Json }; Returns: undefined };
     };
     Enums: {
       [_ in never]: never;
