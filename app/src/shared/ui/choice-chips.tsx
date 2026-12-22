@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { useTheme } from '@/shared/theme';
-import { Text } from '@/shared/ui';
+import { Text } from './text';
 
 export type Choice<T> = { value: T; label: string };
 

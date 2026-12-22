@@ -693,5 +693,43 @@
       "tag": "Tags",
       "achievement": "Achievements"
     }
+  },
+  "moderation": {
+    "report": {
+      "open": "Report",
+      "send": "Send report",
+      "details": "Tell us more (optional)",
+      "close": "Close",
+      "thanks": "Thanks! We'll review it as soon as we can.",
+      "blockHint": "If you don't want to see anything else from this person, you can also block them from their profile.",
+      "title": {
+        "post": "Report post",
+        "comment": "Report comment",
+        "user": "Report user"
+      }
+    },
+    "reasons": {
+      "spam": "Spam",
+      "offensive": "Offensive",
+      "inappropriate": "Inappropriate",
+      "other": "Other"
+    },
+    "admin": {
+      "title": "Reports",
+      "empty": "Nothing to review",
+      "count_one": "{{count}} report",
+      "count_other": "{{count}} reports",
+      "type": {
+        "post": "Post",
+        "comment": "Comment",
+        "user": "User"
+      },
+      "dismiss": "Dismiss",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this content? This can't be undone.",
+      "deleteConfirmYes": "Yes, delete it",
+      "openPost": "Open post",
+      "openProfile": "Open profile"
+    }
   }
 }

@@ -4,6 +4,7 @@ import { useSession } from '@/features/auth';
 import { AdminLink } from '@/features/beers';
 import { TaggedPostsLink } from '@/features/feed';
 import { ProfilePostsGrid } from '@/features/posts';
+import { ReportsAdminLink } from '@/features/moderation';
 import { MyProfileScreen } from '@/features/profile';
 import { BlockedUsersLink, FriendRequestsLink, FriendsLink } from '@/features/social';
 import { useTranslation } from '@/shared/i18n';
@@ -31,6 +32,7 @@ export default function Profile() {
           />
           <TaggedPostsLink />
           <AdminLink />
+          <ReportsAdminLink />
           <BlockedUsersLink />
         </>
       }

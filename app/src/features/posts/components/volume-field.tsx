@@ -3,9 +3,7 @@ import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Input, Text } from '@/shared/ui';
-
-import { ChoiceChips } from './choice-chips';
+import { ChoiceChips, Input, Text } from '@/shared/ui';
 
 export const VOLUMES = [200, 330, 500, 568] as const;
 const OTHER = 'other';

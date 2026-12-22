@@ -693,5 +693,43 @@
       "tag": "Etiquetas",
       "achievement": "Logros"
     }
+  },
+  "moderation": {
+    "report": {
+      "open": "Reportar",
+      "send": "Enviar el reporte",
+      "details": "Explícalo (opcional)",
+      "close": "Cerrar",
+      "thanks": "¡Gracias! Lo revisaremos lo antes posible.",
+      "blockHint": "Si no quieres ver nada más de esta persona, también puedes bloquearla desde su perfil.",
+      "title": {
+        "post": "Reportar la publicación",
+        "comment": "Reportar el comentario",
+        "user": "Reportar al usuario"
+      }
+    },
+    "reasons": {
+      "spam": "Spam",
+      "offensive": "Ofensivo",
+      "inappropriate": "Inapropiado",
+      "other": "Otros"
+    },
+    "admin": {
+      "title": "Reportes",
+      "empty": "No hay nada pendiente de revisar",
+      "count_one": "{{count}} reporte",
+      "count_other": "{{count}} reportes",
+      "type": {
+        "post": "Publicación",
+        "comment": "Comentario",
+        "user": "Usuario"
+      },
+      "dismiss": "Descartar",
+      "delete": "Borrar",
+      "deleteConfirm": "¿Quieres borrar este contenido? No se puede deshacer.",
+      "deleteConfirmYes": "Sí, bórralo",
+      "openPost": "Abrir la publicación",
+      "openProfile": "Abrir el perfil"
+    }
   }
 }

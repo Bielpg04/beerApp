@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import { useSession } from '@/features/auth';
 import { MyTag, PostComments, PostReactions, PostTags } from '@/features/feed';
+import { ReportButton } from '@/features/moderation';
 import { DeletePostButton, MeTooButton, PostScreen } from '@/features/posts';
 import { AuthorRow } from '@/features/profile';
 import { HelpMenuCard } from '@/features/venues';
@@ -52,8 +53,17 @@ export default function PostRoute() {
               />
               <DeletePostButton post={post} />
             </>
-          ) : null}
-          <PostComments postId={post.id} />
+          ) : (
+            <ReportButton targetType="post" targetId={post.id} />
+          )}
+          <PostComments
+            postId={post.id}
+            renderCommentActions={(comment) =>
+              comment.author.id !== userId ? (
+                <ReportButton targetType="comment" targetId={comment.id} compact />
+              ) : null
+            }
+          />
         </>
       )}
     />
