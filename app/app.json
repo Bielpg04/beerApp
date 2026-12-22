@@ -11,12 +11,15 @@
       "bundleIdentifier": "com.bielpg04.beerapp",
       "supportsTablet": false,
       "icon": "./assets/expo.icon",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "package": "com.bielpg04.beerapp",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1A1410",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -32,9 +35,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#1A1410",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
       "expo-localization",
@@ -86,6 +89,11 @@
     "owner": "bili04",
     "updates": {
       "url": "https://u.expo.dev/01d29aad-c11f-42d8-8034-8cfa4b75bc02"
+    },
+    "locales": {
+      "ca": "./locales/permissions/ca.json",
+      "es": "./locales/permissions/es.json",
+      "en": "./locales/permissions/en.json"
     }
   }
 }

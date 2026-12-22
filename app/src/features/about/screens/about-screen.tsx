@@ -3,9 +3,11 @@ import { openBrowserAsync } from 'expo-web-browser';
 import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
-import { LEGAL_URLS } from '@/shared/lib/links';
+import { FEEDBACK_URL } from '@/shared/lib/links';
 import { useTheme } from '@/shared/theme';
 import { Card, Screen, Text } from '@/shared/ui';
+
+import { LegalLinks, Link, ResponsibleDrinking } from '../components/notices';
 
 const SOURCES = [
   { name: 'Open Food Facts', url: 'https://world.openfoodfacts.org', licenceKey: 'about.offLicence' },
@@ -43,22 +45,22 @@ export function AboutScreen() {
         </Card>
       ))}
 
+      <ResponsibleDrinking />
+
       <Text variant="subtitle" accessibilityRole="header">
         {t('legal.title')}
       </Text>
       <Card>
+        <LegalLinks />
+      </Card>
+
+      <Text variant="subtitle" accessibilityRole="header">
+        {t('about.feedbackTitle')}
+      </Text>
+      <Card>
         <View style={{ gap: 8 }}>
-          {(['privacy', 'terms'] as const).map((page) => (
-            <Text
-              key={page}
-              accessibilityRole="link"
-              accessibilityLabel={t(`legal.${page}`)}
-              onPress={() => void openBrowserAsync(LEGAL_URLS[page])}
-              style={{ color: colors.primary, fontWeight: '600' }}
-            >
-              {t(`legal.${page}`)}
-            </Text>
-          ))}
+          <Text muted>{t('about.feedbackHint')}</Text>
+          <Link label={t('about.feedback')} url={FEEDBACK_URL} />
         </View>
       </Card>
     </Screen>
