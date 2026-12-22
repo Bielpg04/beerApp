@@ -95,7 +95,17 @@
     "signOutConfirmYes": "Sí, tanca la sessió",
     "errors": {
       "bioTooLong": "Màxim 160 caràcters."
-    }
+    },
+    "stats": {
+      "posts_one": "{{count}} registre",
+      "posts_other": "{{count}} registres",
+      "beers_one": "{{count}} cervesa",
+      "beers_other": "{{count}} cerveses",
+      "friends_one": "{{count}} amic",
+      "friends_other": "{{count}} amics"
+    },
+    "notFound": "Aquest usuari no existeix",
+    "privateNotice": "Aquest perfil és privat. Fes-te amic de @{{username}} per veure les seves cerveses."
   },
   "about": {
     "title": "Sobre l’app",
@@ -208,8 +218,6 @@
       "usePhotoDate": "Fes servir la data de la foto ({{date}})"
     },
     "mine": {
-      "title": "Els meus últims registres",
-      "empty": "Encara no has registrat cap cervesa.",
       "logFirst": "Registra la primera"
     },
     "edit": {
@@ -225,6 +233,11 @@
       "cannotUndo": "S’esborraran el registre i la seva foto. No es pot desfer.",
       "confirmYes": "Sí, esborra’l",
       "error": "No s’ha pogut esborrar. Comprova la connexió i torna-ho a provar."
+    },
+    "grid": {
+      "more": "Mostra’n més",
+      "empty": "Encara no hi ha cap registre.",
+      "emptyMine": "Encara no has registrat cap cervesa."
     }
   }
 }
