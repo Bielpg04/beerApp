@@ -1,7 +1,5 @@
-import { useTranslation } from '@/shared/i18n';
-import { EmptyState } from '@/shared/ui';
+import { MapScreen } from '@/features/venues';
 
-export default function MapScreen() {
-  const { t } = useTranslation();
-  return <EmptyState emoji="🗺️" title={t('tabs.map')} message={t('common.comingSoon')} />;
+export default function Map() {
+  return <MapScreen />;
 }

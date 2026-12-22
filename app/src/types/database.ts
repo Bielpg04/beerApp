@@ -1063,6 +1063,20 @@ export type Database = {
         Returns: undefined;
       };
       username_available: { Args: { candidate: string }; Returns: boolean };
+      venue_details: {
+        Args: { venue_id: string };
+        Returns: {
+          address: string;
+          beers: Json;
+          city: string;
+          friend_posts: Json;
+          id: string;
+          kind: string;
+          lat: number;
+          lng: number;
+          name: string;
+        }[];
+      };
       venue_sync_register: { Args: { uid: string }; Returns: boolean };
       venue_tiles_to_sync: { Args: { cells: string[] }; Returns: string[] };
       venues_in_bbox: {

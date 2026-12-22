@@ -46,6 +46,7 @@ function RootNavigator() {
         <Stack.Screen name="blocked" options={{ headerShown: true }} />
         <Stack.Screen name="tagged" options={{ headerShown: true }} />
         <Stack.Screen name="admin/beers" options={{ headerShown: true }} />
+        <Stack.Screen name="venue/[id]" options={{ headerShown: true, title: '' }} />
       </Stack.Protected>
     </Stack>
   );
