@@ -49,7 +49,7 @@ it('suggests possible duplicates while typing and lets me pick one', async () =>
   await renderForm();
   await fireEvent.changeText(field('beers.new.name'), 'Estrela');
   await fireEvent.changeText(field('beers.new.brand'), 'Damm');
-  expect(await screen.findByText(t('beers.new.duplicates'))).toBeOnTheScreen();
+  await waitFor(() => expect(screen.getByText(t('beers.new.duplicates'))).toBeOnTheScreen());
   expect(rpc).toHaveBeenCalledWith('possible_duplicates', { name: 'Estrela', brand: 'Damm' });
   await fireEvent.press(screen.getByRole('button', { name: 'Estrella Damm, Damm' }));
   expect(onPickExisting).toHaveBeenCalledWith('damm');

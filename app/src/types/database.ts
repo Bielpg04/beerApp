@@ -1396,6 +1396,7 @@ export type Database = {
       decline_friend_request: { Args: { user_id: string }; Returns: undefined };
       delete_comment: { Args: { comment_id: string }; Returns: undefined };
       evaluate_achievements: { Args: { user_id: string }; Returns: string[] };
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       f_unaccent: { Args: { value: string }; Returns: string };
       find_people: {
         Args: { max?: number; q: string };

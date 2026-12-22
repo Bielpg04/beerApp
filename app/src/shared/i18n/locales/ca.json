@@ -731,5 +731,23 @@
       "openPost": "Obre el post",
       "openProfile": "Obre el perfil"
     }
+  },
+  "account": {
+    "delete": {
+      "open": "Esborra el compte",
+      "confirm": "Vols esborrar el teu compte?",
+      "cannotUndo": "S'esborraran el teu perfil, els teus registres, fotos, comentaris, reaccions, amistats i logros. No es pot desfer.",
+      "confirmYes": "Sí, esborra el meu compte",
+      "error": "No s'ha pogut esborrar el compte. Torna-ho a provar."
+    },
+    "export": {
+      "open": "Descarrega les meves dades",
+      "error": "No s'han pogut descarregar les dades. Torna-ho a provar."
+    }
+  },
+  "legal": {
+    "title": "Privacitat i termes",
+    "privacy": "Política de privacitat",
+    "terms": "Termes d'ús"
   }
 }

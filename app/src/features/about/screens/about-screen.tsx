@@ -3,6 +3,7 @@ import { openBrowserAsync } from 'expo-web-browser';
 import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
+import { LEGAL_URLS } from '@/shared/lib/links';
 import { useTheme } from '@/shared/theme';
 import { Card, Screen, Text } from '@/shared/ui';
 
@@ -41,6 +42,25 @@ export function AboutScreen() {
           </View>
         </Card>
       ))}
+
+      <Text variant="subtitle" accessibilityRole="header">
+        {t('legal.title')}
+      </Text>
+      <Card>
+        <View style={{ gap: 8 }}>
+          {(['privacy', 'terms'] as const).map((page) => (
+            <Text
+              key={page}
+              accessibilityRole="link"
+              accessibilityLabel={t(`legal.${page}`)}
+              onPress={() => void openBrowserAsync(LEGAL_URLS[page])}
+              style={{ color: colors.primary, fontWeight: '600' }}
+            >
+              {t(`legal.${page}`)}
+            </Text>
+          ))}
+        </View>
+      </Card>
     </Screen>
   );
 }
