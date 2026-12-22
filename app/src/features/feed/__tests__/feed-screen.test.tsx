@@ -59,10 +59,14 @@ async function renderFeed() {
       <FeedScreen />
     </QueryClientProvider>,
   );
+  return client;
 }
 
 beforeAll(() => i18n.changeLanguage('ca'));
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  rpc.mockReset();
+});
 
 it('loads the first page of the feed', async () => {
   rpc.mockResolvedValueOnce({ data: [row(1), row(2)], error: null });
@@ -105,6 +109,16 @@ it('refreshes from the top when pulled', async () => {
   await fireEvent(screen.getByTestId('feed-list'), 'onRefresh');
   expect(await screen.findByText('Beer 1')).toBeOnTheScreen();
   expect(rpc).toHaveBeenLastCalledWith('get_feed', { max: 20 });
+});
+
+it('refreshes when posts change (publish, edit, delete, friendships, blocks)', async () => {
+  rpc
+    .mockResolvedValueOnce({ data: [row(2)], error: null })
+    .mockResolvedValueOnce({ data: [row(1), row(2)], error: null });
+  const client = await renderFeed();
+  await screen.findByText('Beer 2');
+  await client.invalidateQueries({ queryKey: ['posts'] });
+  expect(await screen.findByText('Beer 1')).toBeOnTheScreen();
 });
 
 describe('states', () => {

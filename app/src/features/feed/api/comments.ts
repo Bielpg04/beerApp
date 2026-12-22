@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { supabase } from '@/shared/lib/supabase';
 
+import { feedKey } from './feed';
 import type { Author } from '../types';
 
 export const commentsKey = (postId: string) => ['comments', postId] as const;
@@ -43,7 +44,7 @@ function useRefresh(postId: string) {
   return () =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: commentsKey(postId) }),
-      queryClient.invalidateQueries({ queryKey: ['feed'] }),
+      queryClient.invalidateQueries({ queryKey: feedKey }),
     ]);
 }
 

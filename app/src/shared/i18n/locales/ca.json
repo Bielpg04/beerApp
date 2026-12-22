@@ -328,6 +328,14 @@
       "deleteConfirm": "Vols esborrar aquest comentari?",
       "deleteYes": "Sí, esborra’l",
       "error": "No s’ha pogut enviar el comentari."
+    },
+    "history": {
+      "mine_one": "L’has begut {{count}} vegada",
+      "mine_other": "L’has begut {{count}} vegades",
+      "never": "Encara no l’has begut.",
+      "friends": "Amics que l’han begut",
+      "times_one": "{{count}} vegada",
+      "times_other": "{{count}} vegades"
     }
   }
 }

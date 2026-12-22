@@ -612,6 +612,13 @@ export type Database = {
       add_comment: { Args: { body: string; parent_id?: string; post_id: string }; Returns: string };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
       beer_by_barcode: { Args: { code: string }; Returns: string };
+      beer_history: {
+        Args: { beer_id: string };
+        Returns: {
+          friends: Json;
+          my_count: number;
+        }[];
+      };
       block_user: { Args: { user_id: string }; Returns: undefined };
       can_see_post: { Args: { author: string; published: boolean }; Returns: boolean };
       catalog_register_lookup: { Args: { uid: string }; Returns: boolean };

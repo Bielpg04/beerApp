@@ -4,6 +4,7 @@ export { reactionsKey, usePostReactions, useReact, useReactionSummary, type Reac
 export { toFeedPost, type FeedPostRow } from './api/feed-post';
 export { ReactionBar, type ReactionBarProps } from './components/reaction-bar';
 export { AuthorLine } from './components/author-line';
+export { BeerHistory } from './components/beer-history';
 export { PostComments } from './components/post-comments';
 export { PostReactions, ReactionsSheet, ReactionsWithList } from './components/reactions-sheet';
 export { PostCard, type PostCardProps } from './components/post-card';

@@ -42,7 +42,7 @@ it('cheers with one tap, counting it before the server answers', async () => {
   expect(screen.getByText('3')).toBeOnTheScreen();
   expect(main()).toBeSelected();
   resolve({ data: null, error: null });
-  await waitFor(() => expect(invalidate).toHaveBeenCalledWith({ queryKey: ['feed'] }));
+  await waitFor(() => expect(invalidate).toHaveBeenCalledWith({ queryKey: ['posts', 'feed'] }));
 });
 
 it('takes my reaction back with another tap', async () => {

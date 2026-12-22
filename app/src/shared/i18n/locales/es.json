@@ -328,6 +328,14 @@
       "deleteConfirm": "¿Quieres borrar este comentario?",
       "deleteYes": "Sí, bórralo",
       "error": "No se ha podido enviar el comentario."
+    },
+    "history": {
+      "mine_one": "La has bebido {{count}} vez",
+      "mine_other": "La has bebido {{count}} veces",
+      "never": "Todavía no la has bebido.",
+      "friends": "Amigos que la han bebido",
+      "times_one": "{{count}} vez",
+      "times_other": "{{count}} veces"
     }
   }
 }
