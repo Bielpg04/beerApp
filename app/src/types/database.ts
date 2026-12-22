@@ -415,6 +415,47 @@ export type Database = {
           },
         ];
       };
+      post_tags: {
+        Row: {
+          created_at: string;
+          post_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          post_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          post_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'post_tags_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'post_tags_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'post_tags_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       posts: {
         Row: {
           author_id: string;
@@ -633,6 +674,7 @@ export type Database = {
           photo?: Json;
           publish_to_feed?: boolean;
           serving: string;
+          tagged_user_ids?: string[];
           volume_ml?: number;
         };
         Returns: string;
@@ -674,6 +716,7 @@ export type Database = {
           photo_width: number;
           reaction_counts: Json;
           serving: string;
+          tagged: Json;
           verification_level: string;
           volume_ml: number;
         }[];
@@ -760,6 +803,15 @@ export type Database = {
           username: string;
         }[];
       };
+      post_tags_of: {
+        Args: { post_id: string };
+        Returns: {
+          avatar_path: string;
+          display_name: string;
+          id: string;
+          username: string;
+        }[];
+      };
       react: { Args: { post_id: string; type: string }; Returns: undefined };
       remove_friend: { Args: { user_id: string }; Returns: undefined };
       resolve_beer: { Args: { beer: string }; Returns: string };
@@ -776,6 +828,7 @@ export type Database = {
       };
       send_friend_request: { Args: { user_id: string }; Returns: string };
       set_birthdate: { Args: { birthdate: string; country: string }; Returns: undefined };
+      tagged_people: { Args: { post_id: string; viewer: string }; Returns: Json };
       unblock_user: { Args: { user_id: string }; Returns: undefined };
       update_post: {
         Args: {

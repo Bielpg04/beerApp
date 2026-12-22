@@ -28,6 +28,7 @@ export async function publishPost(draft: PostDraft, userId: string, storage: Pho
         : null,
     consumed_at: draft.consumedAt ?? undefined,
     publish_to_feed: draft.publishToFeed ?? undefined,
+    tagged_user_ids: draft.tagged?.length ? draft.tagged.map((p) => p.id) : undefined,
   });
   if (error || !data) {
     if (uploaded) await storage.remove([uploaded.path, uploaded.thumbPath]).catch(() => undefined);

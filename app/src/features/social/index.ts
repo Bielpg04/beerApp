@@ -5,6 +5,7 @@ export { invalidateSocial } from './api/invalidate';
 export { friendRequestsKey, useFriendRequests } from './api/requests';
 export { BlockButton, type BlockButtonProps } from './components/block-button';
 export { BlockedUsersLink } from './components/blocked-users-link';
+export { FriendPicker, type FriendPickerProps } from './components/friend-picker';
 export { FriendRequestsLink } from './components/friend-requests-link';
 export { FriendsLink } from './components/friends-link';
 export { FriendshipButton, type FriendshipButtonProps } from './components/friendship-button';

@@ -29,4 +29,5 @@ export type FeedPost = {
   reactionTotal: number;
   myReaction: ReactionType | null;
   commentCount: number;
+  tagged: Author[];
 };

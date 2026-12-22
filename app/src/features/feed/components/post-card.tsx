@@ -10,6 +10,7 @@ import { useTheme } from '@/shared/theme';
 import { Avatar, Card, Text } from '@/shared/ui';
 
 import { relativeTime } from '../lib/relative-time';
+import { TaggedLine } from './tagged-line';
 import type { FeedPost } from '../types';
 
 export interface PostCardProps {
@@ -60,6 +61,7 @@ export function PostCard({ post, footer, now }: PostCardProps) {
         </View>
         {post.caption ? <Text>{post.caption}</Text> : null}
       </Pressable>
+      <TaggedLine people={post.tagged} />
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1 }}>{footer}</View>

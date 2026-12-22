@@ -56,6 +56,14 @@ describe('persistence', () => {
     expect(saved.version).toBe(1);
   });
 
+  it('saves the tagged friends too', async () => {
+    const bea = { id: 'user-b', username: 'bea', displayName: 'Bea', avatarPath: null };
+    usePostDraft.getState().setTagged([bea]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const saved = JSON.parse(await AsyncStorage.getItem('post-draft'));
+    expect(saved.state.tagged).toEqual([bea]);
+  });
+
   it('restores a saved draft in a new store (as after an app restart)', async () => {
     await AsyncStorage.setItem(
       'post-draft',

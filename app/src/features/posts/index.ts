@@ -23,6 +23,7 @@ export {
   type DraftPhoto,
   type DraftStep,
   type PostDraft,
+  type TaggedPerson,
 } from './lib/draft';
 export { exifDate } from './lib/exif';
 export { formatConsumedAt, formatServing } from './lib/format';

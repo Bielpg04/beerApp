@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { useSession } from '@/features/auth';
-import { PostComments, PostReactions } from '@/features/feed';
+import { PostComments, PostReactions, PostTags } from '@/features/feed';
 import { DeletePostButton, PostScreen } from '@/features/posts';
 import { AuthorRow } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
@@ -14,7 +14,12 @@ export default function PostRoute() {
   return (
     <PostScreen
       id={id}
-      renderHeader={(post) => <AuthorRow userId={post.authorId} />}
+      renderHeader={(post) => (
+        <>
+          <AuthorRow userId={post.authorId} />
+          <PostTags postId={post.id} />
+        </>
+      )}
       renderActions={(post) => (
         <>
           <PostReactions postId={post.id} />

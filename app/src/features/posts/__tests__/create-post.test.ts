@@ -53,6 +53,19 @@ it('sends when it was drunk and the feed choice when the user set them', async (
   );
 });
 
+it('sends the ids of the tagged friends', async () => {
+  rpc.mockResolvedValue({ data: 'post-4', error: null });
+  const tagged = [
+    { id: 'user-b', username: 'bea', displayName: 'Bea', avatarPath: null },
+    { id: 'user-c', username: 'carles', displayName: null, avatarPath: null },
+  ];
+  await publishPost({ ...draft, tagged }, 'u1', { upload: jest.fn(), remove: jest.fn() });
+  expect(rpc).toHaveBeenCalledWith(
+    'create_post',
+    expect.objectContaining({ tagged_user_ids: ['user-b', 'user-c'] }),
+  );
+});
+
 it('uploads the photo first and attaches it', async () => {
   rpc.mockResolvedValue({ data: 'post-2', error: null });
   const upload = jest.fn().mockResolvedValue(uploaded);

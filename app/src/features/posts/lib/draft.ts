@@ -19,6 +19,14 @@ export type DraftPhoto = {
   exifTakenAt: string | null;
 };
 
+/** A friend tagged in the post (only the public bits). */
+export type TaggedPerson = {
+  id: string;
+  username: string;
+  displayName: string | null;
+  avatarPath: string | null;
+};
+
 export type PostDraft = {
   step: DraftStep;
   beer: BeerSummary | null;
@@ -30,6 +38,7 @@ export type PostDraft = {
   consumedAt: string | null;
   /** null = automatic (off for posts older than 48 h). */
   publishToFeed: boolean | null;
+  tagged: TaggedPerson[];
 };
 
 type DraftActions = {
@@ -40,6 +49,7 @@ type DraftActions = {
   setCaption: (caption: string) => void;
   setConsumedAt: (consumedAt: string | null) => void;
   setPublishToFeed: (publishToFeed: boolean | null) => void;
+  setTagged: (tagged: TaggedPerson[]) => void;
   goTo: (step: DraftStep) => void;
   reset: () => void;
 };
@@ -53,6 +63,7 @@ export const initialDraft: PostDraft = {
   caption: '',
   consumedAt: null,
   publishToFeed: null,
+  tagged: [],
 };
 
 const DRAFT_KEY = 'post-draft';
@@ -71,6 +82,7 @@ export function createPostDraftStore() {
         setCaption: (caption) => set({ caption }),
         setConsumedAt: (consumedAt) => set({ consumedAt }),
         setPublishToFeed: (publishToFeed) => set({ publishToFeed }),
+        setTagged: (tagged) => set({ tagged }),
         goTo: (step) => set({ step }),
         reset: () => set(initialDraft),
       }),
@@ -87,6 +99,7 @@ export function createPostDraftStore() {
           caption,
           consumedAt,
           publishToFeed,
+          tagged,
         }): PostDraft => ({
           step,
           beer,
@@ -96,6 +109,7 @@ export function createPostDraftStore() {
           caption,
           consumedAt,
           publishToFeed,
+          tagged,
         }),
         // A draft saved by another version of the app is dropped rather than guessed at.
         migrate: () => initialDraft,
