@@ -1,6 +1,6 @@
 # Fitxes de les stores (US-1501)
 
-Textos per a App Store Connect i Google Play Console. Les captures, la icona definitiva i el splash els has de fer tu (llista al final).
+Textos i material gràfic per a App Store Connect i Google Play Console. Les captures i el compte de prova els has de fer tu (llista al final).
 
 ## Noms i textos
 
@@ -86,9 +86,19 @@ Els textos (ca/es/en) són a `app/locales/permissions/*.json` (iOS) i a `app/app
 - **Google Play:** "Data safety". Les mateixes dades; xifrades en trànsit; es poden esborrar des de l'app.
 - **URL de la política:** `https://bielpg04.github.io/beerApp/legal/privacy.html`. Cal activar GitHub Pages des de `main` → `/docs`.
 
+## Material gràfic
+
+A `docs/store/assets/`:
+
+- **Icona:** `icon-1024.png` (App Store, sense transparència) i `icon-512-google-play.png`. Pinta d'ambre amb escuma sobre fons _stout_ (`#1A1410`), amb els colors del tema.
+- **Gràfic destacat** 1024×500 (Google Play): `feature-graphic-ca.png`, `-es.png` i `-en.png`.
+
+L'app fa servir la mateixa icona: `app/assets/images/` (Android adaptativa i monocroma, splash i favicon) i `app/assets/expo.icon/` (iOS, capa `glass.svg`). El splash és la pinta sobre `#1A1410`.
+
+Per canviar-la: edita `source/generate-svgs.mjs`, executa `node docs/store/assets/source/generate-svgs.mjs <carpeta>` i rasteritza els SVG a les mides de sobre. Els fons transparents (Android i splash) han de quedar transparents.
+
 ## Material que has de fer tu
 
-- [ ] **Icona** 1024×1024 sense transparència (App Store) i 512×512 (Google Play).
 - [ ] **Captures** (iPhone 6,9" i 6,5"; Android, telèfon), en ca, es i en:
   1. feed amb amics;
   2. registrar una cervesa (escàner);
@@ -96,5 +106,4 @@ Els textos (ca/es/en) són a `app/locales/permissions/*.json` (iOS) i a `app/app
   4. mapa de bars;
   5. estadístiques;
   6. logros.
-- [ ] **Gràfic destacat** 1024×500 (Google Play).
 - [ ] Compte de prova per a App Review: un usuari amb posts i amics, amb inici de sessió per correu.
