@@ -1,5 +1,6 @@
 import { FeedScreen } from '@/features/feed';
+import { NotificationsBell } from '@/features/notifications';
 
 export default function Feed() {
-  return <FeedScreen />;
+  return <FeedScreen headerRight={<NotificationsBell />} />;
 }

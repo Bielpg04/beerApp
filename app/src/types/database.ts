@@ -23,6 +23,34 @@ export type Database = {
   };
   public: {
     Tables: {
+      achievements: {
+        Row: {
+          code: string;
+          icon: string;
+          metric: string;
+          prestige: boolean;
+          sort_order: number;
+          threshold: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          icon: string;
+          metric: string;
+          prestige?: boolean;
+          sort_order: number;
+          threshold: number;
+        };
+        Update: {
+          code?: string;
+          icon?: string;
+          metric?: string;
+          prestige?: boolean;
+          sort_order?: number;
+          threshold?: number;
+        };
+        Relationships: [];
+      };
       app_admins: {
         Row: {
           created_at: string;
@@ -441,6 +469,127 @@ export type Database = {
         };
         Relationships: [];
       };
+      notification_preferences: {
+        Row: {
+          push: boolean;
+          type: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          push?: boolean;
+          type: string;
+          user_id: string;
+        };
+        Update: {
+          push?: boolean;
+          type?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notification_preferences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notification_preferences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notifications: {
+        Row: {
+          achievement_code: string | null;
+          actor_id: string | null;
+          comment_id: string | null;
+          created_at: string;
+          id: string;
+          post_id: string | null;
+          read_at: string | null;
+          type: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          achievement_code?: string | null;
+          actor_id?: string | null;
+          comment_id?: string | null;
+          created_at?: string;
+          id?: string;
+          post_id?: string | null;
+          read_at?: string | null;
+          type: string;
+          user_id: string;
+        };
+        Update: {
+          achievement_code?: string | null;
+          actor_id?: string | null;
+          comment_id?: string | null;
+          created_at?: string;
+          id?: string;
+          post_id?: string | null;
+          read_at?: string | null;
+          type?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notifications_achievement_code_fkey';
+            columns: ['achievement_code'];
+            isOneToOne: false;
+            referencedRelation: 'achievements';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'notifications_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_comment_id_fkey';
+            columns: ['comment_id'];
+            isOneToOne: false;
+            referencedRelation: 'comments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       post_photos: {
         Row: {
           created_at: string;
@@ -654,6 +803,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      push_tokens: {
+        Row: {
+          language: string;
+          platform: string;
+          token: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          language?: string;
+          platform: string;
+          token: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          language?: string;
+          platform?: string;
+          token?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       reactions: {
         Row: {
           created_at: string;
@@ -691,6 +880,50 @@ export type Database = {
           },
           {
             foreignKeyName: 'reactions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_achievements: {
+        Row: {
+          code: string;
+          seen_at: string | null;
+          unlocked_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          seen_at?: string | null;
+          unlocked_at?: string;
+          user_id: string;
+        };
+        Update: {
+          code?: string;
+          seen_at?: string | null;
+          unlocked_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_achievements_code_fkey';
+            columns: ['code'];
+            isOneToOne: false;
+            referencedRelation: 'achievements';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'user_achievements_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'user_achievements_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'public_profiles';
@@ -959,6 +1192,7 @@ export type Database = {
     };
     Functions: {
       accept_friend_request: { Args: { user_id: string }; Returns: undefined };
+      achievement_metrics: { Args: { user_id: string }; Returns: Json };
       add_comment: { Args: { body: string; parent_id?: string; post_id: string }; Returns: string };
       am_i_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
@@ -1058,6 +1292,7 @@ export type Database = {
       create_venue: { Args: { kind?: string; lat: number; lng: number; name: string }; Returns: string };
       decline_friend_request: { Args: { user_id: string }; Returns: undefined };
       delete_comment: { Args: { comment_id: string }; Returns: undefined };
+      evaluate_achievements: { Args: { user_id: string }; Returns: string[] };
       f_unaccent: { Args: { value: string }; Returns: string };
       find_people: {
         Args: { max?: number; q: string };
@@ -1069,6 +1304,7 @@ export type Database = {
           username: string;
         }[];
       };
+      forget_push_tokens: { Args: { tokens: string[] }; Returns: undefined };
       get_feed: {
         Args: { before_created_at?: string; before_id?: string; max?: number };
         Returns: {
@@ -1120,6 +1356,8 @@ export type Database = {
       in_venue_coverage: { Args: { lat: number; lng: number }; Returns: boolean };
       is_blocked_between: { Args: { a: string; b: string }; Returns: boolean };
       is_valid_username: { Args: { candidate: string }; Returns: boolean };
+      mark_achievements_seen: { Args: Record<PropertyKey, never>; Returns: undefined };
+      mark_notifications_read: { Args: { ids?: string[] }; Returns: undefined };
       min_drinking_age: { Args: { country: string }; Returns: number };
       my_blocked_users: {
         Args: Record<PropertyKey, never>;
@@ -1179,6 +1417,30 @@ export type Database = {
           volume_ml: number;
         }[];
       };
+      my_notification_preferences: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          push: boolean;
+          type: string;
+        }[];
+      };
+      my_notifications: {
+        Args: { before?: string; max?: number };
+        Returns: {
+          achievement_code: string;
+          actor_avatar_path: string;
+          actor_display_name: string;
+          actor_id: string;
+          actor_username: string;
+          beer_name: string;
+          comment_id: string;
+          created_at: string;
+          id: string;
+          post_id: string;
+          read_at: string;
+          type: string;
+        }[];
+      };
       my_tagged_posts: {
         Args: { before_created_at?: string; before_id?: string; max?: number };
         Returns: {
@@ -1211,6 +1473,17 @@ export type Database = {
         }[];
       };
       normalize_gtin: { Args: { code: string }; Returns: string };
+      notify: {
+        Args: {
+          achievement?: string;
+          actor?: string;
+          comment?: string;
+          kind: string;
+          post?: string;
+          recipient: string;
+        };
+        Returns: undefined;
+      };
       pending_beers: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1274,7 +1547,18 @@ export type Database = {
           username: string;
         }[];
       };
+      push_targets: {
+        Args: { type: string; user_id: string };
+        Returns: {
+          language: string;
+          token: string;
+        }[];
+      };
       react: { Args: { post_id: string; type: string }; Returns: undefined };
+      register_push_token: {
+        Args: { language?: string; platform: string; token: string };
+        Returns: undefined;
+      };
       remove_friend: { Args: { user_id: string }; Returns: undefined };
       remove_my_tag: { Args: { post_id: string }; Returns: undefined };
       report_price: {
@@ -1329,10 +1613,21 @@ export type Database = {
       };
       send_friend_request: { Args: { user_id: string }; Returns: string };
       set_birthdate: { Args: { birthdate: string; country: string }; Returns: undefined };
+      set_notification_preference: { Args: { push: boolean; type: string }; Returns: undefined };
       start_capture: { Args: { mode: string }; Returns: string };
       supported_currency: { Args: { code: string }; Returns: boolean };
       tagged_people: { Args: { post_id: string; viewer: string }; Returns: Json };
       unblock_user: { Args: { user_id: string }; Returns: undefined };
+      unread_notifications: { Args: Record<PropertyKey, never>; Returns: number };
+      unregister_push_token: { Args: { token: string }; Returns: undefined };
+      unseen_achievements: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          code: string;
+          icon: string;
+          unlocked_at: string;
+        }[];
+      };
       update_post: {
         Args: {
           caption: string;
@@ -1343,6 +1638,18 @@ export type Database = {
           volume_ml: number;
         };
         Returns: undefined;
+      };
+      user_achievement_list: {
+        Args: { user_id: string };
+        Returns: {
+          code: string;
+          icon: string;
+          metric: string;
+          prestige: boolean;
+          threshold: number;
+          unlocked_at: string;
+          value: number;
+        }[];
       };
       username_available: { Args: { candidate: string }; Returns: boolean };
       venue_details: {

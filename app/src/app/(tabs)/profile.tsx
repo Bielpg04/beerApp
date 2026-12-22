@@ -18,6 +18,12 @@ export default function Profile() {
         <>
           <FriendRequestsLink />
           <FriendsLink />
+          <Button title={t('stats.open')} variant="secondary" onPress={() => router.push('/stats')} />
+          <Button
+            title={t('achievements.open')}
+            variant="secondary"
+            onPress={() => router.push('/achievements')}
+          />
           <Button
             title={t('posts.history.title')}
             variant="secondary"

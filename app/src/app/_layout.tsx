@@ -2,7 +2,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
+import { NewAchievementsSheet } from '@/features/achievements';
 import { useRouteState } from '@/features/auth';
+import { usePushNotifications } from '@/features/notifications';
 import { myProfileKey } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
 import { QueryProvider, queryClient } from '@/shared/lib/query-client';
@@ -20,41 +22,54 @@ function RootNavigator() {
   if (state === 'error') return <ConnectionError />;
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={state === 'signedOut'}>
-        <Stack.Screen name="(auth)/login" />
-        <Stack.Screen name="(auth)/verify" />
-      </Stack.Protected>
-      <Stack.Protected guard={state === 'needsAge'}>
-        <Stack.Screen name="onboarding/age" />
-      </Stack.Protected>
-      <Stack.Protected guard={state === 'needsProfile'}>
-        <Stack.Screen name="onboarding/profile" />
-      </Stack.Protected>
-      <Stack.Protected guard={state === 'ready'}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="profile-edit" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="about" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="beer/[id]" options={{ headerShown: true, title: '' }} />
-        <Stack.Screen name="beer/new" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="scan" options={{ presentation: 'fullScreenModal' }} />
-        <Stack.Screen name="capture" options={{ presentation: 'fullScreenModal' }} />
-        <Stack.Screen name="post/[id]/index" options={{ headerShown: true, title: '' }} />
-        <Stack.Screen name="post/[id]/edit" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="user/[id]" options={{ headerShown: true, title: '' }} />
-        <Stack.Screen name="friend-requests" options={{ headerShown: true }} />
-        <Stack.Screen name="friends" options={{ headerShown: true }} />
-        <Stack.Screen name="blocked" options={{ headerShown: true }} />
-        <Stack.Screen name="tagged" options={{ headerShown: true }} />
-        <Stack.Screen name="history" options={{ headerShown: true }} />
-        <Stack.Screen name="stats/index" options={{ headerShown: true }} />
-        <Stack.Screen name="stats/group" options={{ headerShown: true }} />
-        <Stack.Screen name="admin/beers" options={{ headerShown: true }} />
-        <Stack.Screen name="venue/[id]/index" options={{ headerShown: true, title: '' }} />
-        <Stack.Screen name="venue/[id]/update" options={{ presentation: 'modal' }} />
-      </Stack.Protected>
-    </Stack>
+    <>
+      {state === 'ready' ? <SignedIn /> : null}
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={state === 'signedOut'}>
+          <Stack.Screen name="(auth)/login" />
+          <Stack.Screen name="(auth)/verify" />
+        </Stack.Protected>
+        <Stack.Protected guard={state === 'needsAge'}>
+          <Stack.Screen name="onboarding/age" />
+        </Stack.Protected>
+        <Stack.Protected guard={state === 'needsProfile'}>
+          <Stack.Screen name="onboarding/profile" />
+        </Stack.Protected>
+        <Stack.Protected guard={state === 'ready'}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="profile-edit" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="about" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="beer/[id]" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="beer/new" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="scan" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="capture" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="post/[id]/index" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="post/[id]/edit" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="user/[id]" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="friend-requests" options={{ headerShown: true }} />
+          <Stack.Screen name="friends" options={{ headerShown: true }} />
+          <Stack.Screen name="blocked" options={{ headerShown: true }} />
+          <Stack.Screen name="tagged" options={{ headerShown: true }} />
+          <Stack.Screen name="history" options={{ headerShown: true }} />
+          <Stack.Screen name="stats/index" options={{ headerShown: true }} />
+          <Stack.Screen name="stats/group" options={{ headerShown: true }} />
+          <Stack.Screen name="admin/beers" options={{ headerShown: true }} />
+          <Stack.Screen name="venue/[id]/index" options={{ headerShown: true, title: '' }} />
+          <Stack.Screen name="venue/[id]/update" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="achievements" options={{ headerShown: true }} />
+          <Stack.Screen name="notifications/index" options={{ headerShown: true }} />
+          <Stack.Screen name="notifications/settings" options={{ headerShown: true }} />
+        </Stack.Protected>
+      </Stack>
+    </>
   );
+}
+
+/** While signed in: new-achievement announcements and push (token refresh, opening tapped pushes). */
+function SignedIn() {
+  const { i18n } = useTranslation();
+  usePushNotifications(i18n.language);
+  return <NewAchievementsSheet />;
 }
 
 /** Shown when the profile can't be loaded (e.g. offline at launch). */

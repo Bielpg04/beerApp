@@ -36,6 +36,11 @@ export default function UserRoute() {
             variant="secondary"
             onPress={() => router.push(`/stats?user=${profile.id}`)}
           />
+          <Button
+            title={t('achievements.open')}
+            variant="secondary"
+            onPress={() => router.push(`/achievements?user=${profile.id}`)}
+          />
           <ProfilePostsGrid userId={profile.id} />
         </>
       )}
