@@ -395,5 +395,18 @@
       "removeConfirm": "Remove yourself from this post?",
       "removeYes": "Yes, remove me"
     }
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "People or beers",
+    "tabs": {
+      "all": "All",
+      "people": "People",
+      "beers": "Beers"
+    },
+    "recent": "Recent",
+    "clearRecent": "Clear",
+    "hint": "Find friends by name or @username, and beers by name or brand.",
+    "empty": "Nothing found."
   }
 }

@@ -395,5 +395,18 @@
       "removeConfirm": "Vols treure’t d’aquest registre?",
       "removeYes": "Sí, treu-me’n"
     }
+  },
+  "search": {
+    "label": "Cerca",
+    "placeholder": "Persones o cerveses",
+    "tabs": {
+      "all": "Tot",
+      "people": "Persones",
+      "beers": "Cerveses"
+    },
+    "recent": "Recents",
+    "clearRecent": "Esborra",
+    "hint": "Busca amics pel nom o el @usuari, i cerveses pel nom o la marca.",
+    "empty": "No hem trobat res."
   }
 }
