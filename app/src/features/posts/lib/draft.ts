@@ -27,6 +27,9 @@ export type TaggedPerson = {
   avatarPath: string | null;
 };
 
+/** The venue where it was drunk. */
+export type DraftVenue = { id: string; name: string };
+
 export type PostDraft = {
   step: DraftStep;
   beer: BeerSummary | null;
@@ -39,6 +42,7 @@ export type PostDraft = {
   /** null = automatic (off for posts older than 48 h). */
   publishToFeed: boolean | null;
   tagged: TaggedPerson[];
+  venue: DraftVenue | null;
 };
 
 type DraftActions = {
@@ -50,6 +54,7 @@ type DraftActions = {
   setConsumedAt: (consumedAt: string | null) => void;
   setPublishToFeed: (publishToFeed: boolean | null) => void;
   setTagged: (tagged: TaggedPerson[]) => void;
+  setVenue: (venue: DraftVenue | null) => void;
   goTo: (step: DraftStep) => void;
   reset: () => void;
 };
@@ -64,6 +69,7 @@ export const initialDraft: PostDraft = {
   consumedAt: null,
   publishToFeed: null,
   tagged: [],
+  venue: null,
 };
 
 const DRAFT_KEY = 'post-draft';
@@ -83,6 +89,7 @@ export function createPostDraftStore() {
         setConsumedAt: (consumedAt) => set({ consumedAt }),
         setPublishToFeed: (publishToFeed) => set({ publishToFeed }),
         setTagged: (tagged) => set({ tagged }),
+        setVenue: (venue) => set({ venue }),
         goTo: (step) => set({ step }),
         reset: () => set(initialDraft),
       }),
@@ -100,6 +107,7 @@ export function createPostDraftStore() {
           consumedAt,
           publishToFeed,
           tagged,
+          venue,
         }): PostDraft => ({
           step,
           beer,
@@ -110,6 +118,7 @@ export function createPostDraftStore() {
           consumedAt,
           publishToFeed,
           tagged,
+          venue,
         }),
         // A draft saved by another version of the app is dropped rather than guessed at.
         migrate: () => initialDraft,

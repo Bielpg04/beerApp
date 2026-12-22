@@ -28,6 +28,7 @@ const post: Post = {
   verificationLevel: 'unverified',
   createdAt: '2026-11-20T20:15:00.000Z',
   photo: { path: 'user-a/x.jpg', thumbPath: 'user-a/x_thumb.jpg', width: 1080, height: 1440 },
+  venue: null,
 };
 
 async function renderWith(
@@ -70,6 +71,12 @@ it('loads the photo through a signed URL', async () => {
   await renderWith(post);
   expect(await screen.findByLabelText(t('posts.photoLabel', { name: 'Estrella Damm' }))).toBeOnTheScreen();
   expect(mockCreateSignedUrl).toHaveBeenCalledWith('user-a/x.jpg', 3600);
+});
+
+it('shows the venue and opens it', async () => {
+  await renderWith({ ...post, venue: { id: 'v1', name: 'Bar Marsella' } });
+  await fireEvent.press(screen.getByText(t('feed.venue', { name: 'Bar Marsella' })));
+  expect(router.push).toHaveBeenCalledWith('/venue/v1');
 });
 
 it('opens the beer when its name is pressed', async () => {

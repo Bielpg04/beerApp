@@ -30,4 +30,5 @@ export type FeedPost = {
   myReaction: ReactionType | null;
   commentCount: number;
   tagged: Author[];
+  venue: { id: string; name: string } | null;
 };

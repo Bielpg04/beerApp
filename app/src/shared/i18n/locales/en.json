@@ -394,7 +394,8 @@
       "remove": "Remove my tag",
       "removeConfirm": "Remove yourself from this post?",
       "removeYes": "Yes, remove me"
-    }
+    },
+    "venue": "📍 {{name}}"
   },
   "search": {
     "label": "Search",
@@ -408,5 +409,42 @@
     "clearRecent": "Clear",
     "hint": "Find friends by name or @username, and beers by name or brand.",
     "empty": "Nothing found."
+  },
+  "venues": {
+    "picker": {
+      "title": "Where?",
+      "open": "Pick the bar",
+      "at": "📍 At {{name}}",
+      "remove": "Remove",
+      "search": "Search a bar by name",
+      "noLocation": "No location: search the bar by name.",
+      "noneNear": "No bars nearby.",
+      "createHere": "Create “{{name}}” here",
+      "createError": "Couldn’t create the bar."
+    },
+    "map": {
+      "zoomIn": "Zoom in to see the bars.",
+      "center": "Centre on me",
+      "noLocation": "We can’t centre the map without location access.",
+      "webOnly": "The map is only in the app. Here are the bars near you."
+    },
+    "details": {
+      "notFound": "This bar doesn’t exist.",
+      "beers": "Beers logged here",
+      "noBeers": "No beers logged here yet.",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times",
+      "friends": "Your friends drank here"
+    },
+    "beer": {
+      "title": "Where they serve it"
+    },
+    "kind": {
+      "bar": "Bar",
+      "pub": "Pub",
+      "biergarten": "Beer garden",
+      "brewery": "Brewery",
+      "other": "Venue"
+    }
   }
 }

@@ -61,6 +61,11 @@ export function PostCard({ post, footer, now }: PostCardProps) {
         </View>
         {post.caption ? <Text>{post.caption}</Text> : null}
       </Pressable>
+      {post.venue ? (
+        <Text muted accessibilityRole="link" onPress={() => router.push(`/venue/${post.venue!.id}`)}>
+          {t('feed.venue', { name: post.venue.name })}
+        </Text>
+      ) : null}
       <TaggedLine people={post.tagged} />
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>

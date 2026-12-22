@@ -17,4 +17,5 @@ export type Post = {
   verificationLevel: VerificationLevel;
   createdAt: string;
   photo: PostPhoto | null;
+  venue: { id: string; name: string } | null;
 };
