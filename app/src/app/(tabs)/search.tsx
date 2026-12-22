@@ -1,7 +1,5 @@
-import { useTranslation } from '@/shared/i18n';
-import { EmptyState } from '@/shared/ui';
+import { SearchScreen } from '@/features/search';
 
-export default function SearchScreen() {
-  const { t } = useTranslation();
-  return <EmptyState emoji="🔎" title={t('tabs.search')} message={t('common.comingSoon')} />;
+export default function Search() {
+  return <SearchScreen />;
 }

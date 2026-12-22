@@ -1,5 +1,5 @@
 import { getLocales } from 'expo-localization';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { type Language, useTranslation } from '@/shared/i18n';
@@ -12,7 +12,8 @@ import { countriesSortedFor, findCountry } from '../lib/countries';
 
 const deviceCountry = () => findCountry(getLocales()[0]?.regionCode?.toUpperCase())?.code ?? null;
 
-export function AgeScreen() {
+/** `footer` goes under the form (the route puts the responsible drinking notice and legal links). */
+export function AgeScreen({ footer }: { footer?: ReactNode } = {}) {
   const { t, i18n } = useTranslation();
   const { colors, radius, spacing } = useTheme();
   const language = i18n.language as Language;
@@ -145,6 +146,7 @@ export function AgeScreen() {
           ))}
         </ScrollView>
       </Sheet>
+      {footer}
     </Screen>
   );
 }
