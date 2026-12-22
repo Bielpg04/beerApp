@@ -464,6 +464,13 @@
       "helpHint": "Saps què més tenen a {{name}} i quant costa?",
       "notNow": "Ara no",
       "update": "Actualitza la carta"
+    },
+    "filters": {
+      "beer": "Té la cervesa…",
+      "beerSearch": "Busca la cervesa",
+      "clearBeer": "Treu el filtre {{name}}",
+      "tap": "Tirador",
+      "friends": "Hi han begut amics"
     }
   }
 }

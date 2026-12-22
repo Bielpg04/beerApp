@@ -8,13 +8,15 @@ import {
   type MapRef,
 } from '@maplibre/maplibre-react-native';
 import { useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
+import { useBeerSearch } from '@/features/beers';
 import { useTranslation } from '@/shared/i18n';
+import { useDebounced } from '@/shared/lib/use-debounced';
 import { useTheme } from '@/shared/theme';
-import { Button, Card, Sheet, Text } from '@/shared/ui';
+import { Button, Card, Input, Sheet, Text } from '@/shared/ui';
 
-import { useSyncVenues, useVenuesInBbox, type Bounds } from '../api/venues';
+import { useSyncVenues, useVenuesInBbox, type Bounds, type MapFilters } from '../api/venues';
 import { VenueDetails } from '../components/venue-details';
 import { getPosition } from '../lib/location';
 
@@ -37,7 +39,13 @@ export function MapScreen() {
   const [zoom, setZoom] = useState(14);
   const [selected, setSelected] = useState<string | null>(null);
   const [noLocation, setNoLocation] = useState(false);
-  const venues = useVenuesInBbox(zoom >= MIN_VENUE_ZOOM ? bounds : null);
+  const [filters, setFilters] = useState<MapFilters>({});
+  const [beerFilter, setBeerFilter] = useState<{ id: string; name: string } | null>(null);
+  const [pickingBeer, setPickingBeer] = useState(false);
+  const venues = useVenuesInBbox(zoom >= MIN_VENUE_ZOOM ? bounds : null, {
+    ...filters,
+    beerId: beerFilter?.id,
+  });
   const sync = useSyncVenues();
 
   const shape = useMemo(
@@ -134,6 +142,43 @@ export function MapScreen() {
           position: 'absolute',
           left: spacing.lg,
           right: spacing.lg,
+          top: spacing.xxl * 2,
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          gap: spacing.sm,
+        }}
+      >
+        {beerFilter ? (
+          <FilterChip
+            label={`✕ ${beerFilter.name}`}
+            accessibilityLabel={t('venues.filters.clearBeer', { name: beerFilter.name })}
+            selected
+            onPress={() => setBeerFilter(null)}
+          />
+        ) : (
+          <FilterChip
+            label={t('venues.filters.beer')}
+            selected={false}
+            onPress={() => setPickingBeer(true)}
+          />
+        )}
+        <FilterChip
+          label={t('venues.filters.tap')}
+          selected={filters.serving === 'tap'}
+          onPress={() => setFilters((f) => ({ ...f, serving: f.serving === 'tap' ? undefined : 'tap' }))}
+        />
+        <FilterChip
+          label={t('venues.filters.friends')}
+          selected={!!filters.friendsOnly}
+          onPress={() => setFilters((f) => ({ ...f, friendsOnly: !f.friendsOnly }))}
+        />
+      </View>
+
+      <View
+        style={{
+          position: 'absolute',
+          left: spacing.lg,
+          right: spacing.lg,
           bottom: spacing.xl,
           gap: spacing.sm,
         }}
@@ -151,9 +196,89 @@ export function MapScreen() {
         <Button title={t('venues.map.center')} variant="secondary" onPress={() => void center()} />
       </View>
 
+      <BeerFilterSheet
+        visible={pickingBeer}
+        onClose={() => setPickingBeer(false)}
+        onPick={(beer) => {
+          setBeerFilter(beer);
+          setPickingBeer(false);
+        }}
+      />
+
       <Sheet visible={selected !== null} onClose={() => setSelected(null)}>
         {selected ? <VenueDetails id={selected} /> : null}
       </Sheet>
     </View>
+  );
+}
+
+function FilterChip({
+  label,
+  selected,
+  onPress,
+  accessibilityLabel,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+  accessibilityLabel?: string;
+}) {
+  const { colors, radius, spacing } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={{
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.xs,
+        borderRadius: radius.full,
+        backgroundColor: selected ? colors.primary : colors.surface,
+      }}
+    >
+      <Text variant="label">{label}</Text>
+    </Pressable>
+  );
+}
+
+function BeerFilterSheet({
+  visible,
+  onClose,
+  onPick,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  onPick: (beer: { id: string; name: string }) => void;
+}) {
+  const { t } = useTranslation();
+  const { spacing } = useTheme();
+  const [query, setQuery] = useState('');
+  const results = useBeerSearch(useDebounced(query, 300));
+  return (
+    <Sheet visible={visible} onClose={onClose} title={t('venues.filters.beer')}>
+      <Input
+        accessibilityLabel={t('venues.filters.beerSearch')}
+        placeholder={t('venues.filters.beerSearch')}
+        value={query}
+        onChangeText={setQuery}
+      />
+      {query.trim().length >= 2
+        ? results.data?.map((beer) => (
+            <Pressable
+              key={beer.id}
+              accessibilityRole="button"
+              accessibilityLabel={`${beer.name}, ${beer.brand}`}
+              onPress={() => onPick({ id: beer.id, name: beer.name })}
+              style={{ paddingVertical: spacing.xs }}
+            >
+              <Text>{beer.name}</Text>
+              <Text variant="caption" muted>
+                {beer.brand}
+              </Text>
+            </Pressable>
+          ))
+        : null}
+    </Sheet>
   );
 }

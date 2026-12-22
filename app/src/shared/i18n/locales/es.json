@@ -464,6 +464,13 @@
       "helpHint": "¿Sabes qué más tienen en {{name}} y cuánto cuesta?",
       "notNow": "Ahora no",
       "update": "Actualizar la carta"
+    },
+    "filters": {
+      "beer": "Tiene la cerveza…",
+      "beerSearch": "Busca la cerveza",
+      "clearBeer": "Quitar el filtro {{name}}",
+      "tap": "Grifo",
+      "friends": "Han bebido amigos"
     }
   }
 }

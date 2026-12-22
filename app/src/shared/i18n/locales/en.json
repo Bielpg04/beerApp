@@ -464,6 +464,13 @@
       "helpHint": "Do you know what else {{name}} has and how much it costs?",
       "notNow": "Not now",
       "update": "Update the menu"
+    },
+    "filters": {
+      "beer": "Has the beer…",
+      "beerSearch": "Search the beer",
+      "clearBeer": "Remove the {{name}} filter",
+      "tap": "On tap",
+      "friends": "Friends drank here"
     }
   }
 }

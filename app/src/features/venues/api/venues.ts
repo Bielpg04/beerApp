@@ -32,19 +32,28 @@ export function useSyncVenues() {
   });
 }
 
-export function useVenuesInBbox(bounds: Bounds | null) {
+export type MapFilters = { beerId?: string; serving?: 'tap' | 'bottle' | 'can'; friendsOnly?: boolean };
+
+export function useVenuesInBbox(bounds: Bounds | null, filters: MapFilters = {}) {
   return useQuery({
-    queryKey: [...venuesKey, 'bbox', bounds],
+    queryKey: [...venuesKey, 'bbox', bounds, filters],
     enabled: bounds !== null,
     placeholderData: keepPreviousData,
     queryFn: async (): Promise<VenuePoint[]> => {
       const b = bounds!;
-      const { data, error } = await supabase.rpc('venues_in_bbox', {
-        west: b.west,
-        south: b.south,
-        east: b.east,
-        north: b.north,
-      });
+      const args: {
+        west: number;
+        south: number;
+        east: number;
+        north: number;
+        beer_id?: string;
+        serving?: string;
+        friends_only?: boolean;
+      } = { west: b.west, south: b.south, east: b.east, north: b.north };
+      if (filters.beerId) args.beer_id = filters.beerId;
+      if (filters.serving) args.serving = filters.serving;
+      if (filters.friendsOnly) args.friends_only = true;
+      const { data, error } = await supabase.rpc('venues_in_bbox', args);
       if (error) throw error;
       return (data ?? []) as VenuePoint[];
     },
