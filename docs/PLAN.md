@@ -332,7 +332,7 @@ Com a usuari vull afegir una cervesa que vaig beure fa temps.
 - T3 Visualització al `PostCard`
 
 **US-602 · Gestionar on m'han etiquetat** (3)
-- T1 Notificació "X t'ha etiquetat"
+- T1 Safata "On m'han etiquetat" al perfil (la notificació arriba amb US-1301)
 - T2 Treure'm l'etiqueta
 - T3 Botó "**Jo també hi era → registra la meva**": nou post pre-omplert amb bar, data i persones (cervesa a triar)
 
