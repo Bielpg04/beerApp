@@ -278,6 +278,18 @@
       "replaceTitle": "Tienes un registro a medias",
       "replaceHint": "Si continúas, se sustituirá por el nuevo.",
       "replaceYes": "Sustituirlo"
+    },
+    "history": {
+      "title": "Mi historial",
+      "all": "Siempre",
+      "thisMonth": "Este mes",
+      "thisYear": "Este año",
+      "beer": "Cerveza",
+      "venue": "Bar",
+      "friend": "Amigo",
+      "clear": "Quitar el filtro {{name}}",
+      "empty": "No hay ningún registro con estos filtros.",
+      "noOptions": "Todavía no hay ninguno en tu historial."
     }
   },
   "social": {

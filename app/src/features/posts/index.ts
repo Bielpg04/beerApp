@@ -1,5 +1,6 @@
 export { publishPost, type PhotoStorage } from './api/create-post';
 export { deletePost, useDeletePost } from './api/delete-post';
+export { HISTORY_PAGE_SIZE, useMyHistory, type HistoryFilters, type HistoryItem } from './api/history';
 export { usePhotoUrl } from './api/photos';
 export { useThumbUrls } from './api/thumbs';
 export { POSTS_PAGE_SIZE, userPostsKey, useUserPosts } from './api/user-posts';
@@ -33,6 +34,7 @@ export { DeletePostButton } from './components/delete-post-button';
 export { DetailsStep } from './components/details-step';
 export { MeTooButton } from './components/me-too-button';
 export { ProfilePostsGrid, type ProfilePostsGridProps } from './components/profile-posts-grid';
+export { HistoryScreen } from './screens/history-screen';
 export { EditPostScreen } from './screens/edit-post-screen';
 export { NewPostScreen, type NewPostScreenProps } from './screens/new-post-screen';
 export { PostScreen, type PostScreenProps } from './screens/post-screen';

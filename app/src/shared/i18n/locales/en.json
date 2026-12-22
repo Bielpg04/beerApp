@@ -278,6 +278,18 @@
       "replaceTitle": "You have a post in progress",
       "replaceHint": "If you continue, it will be replaced by the new one.",
       "replaceYes": "Replace it"
+    },
+    "history": {
+      "title": "My history",
+      "all": "All time",
+      "thisMonth": "This month",
+      "thisYear": "This year",
+      "beer": "Beer",
+      "venue": "Bar",
+      "friend": "Friend",
+      "clear": "Remove the {{name}} filter",
+      "empty": "No posts match these filters.",
+      "noOptions": "None in your history yet."
     }
   },
   "social": {
