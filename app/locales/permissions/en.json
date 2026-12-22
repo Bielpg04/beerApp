@@ -1,0 +1,5 @@
+{
+  "NSCameraUsageDescription": "BeerApp uses the camera to take your profile picture, photograph your beers and scan barcodes.",
+  "NSPhotoLibraryUsageDescription": "BeerApp uses your photos so you can choose a profile picture or add a photo of your beer.",
+  "NSLocationWhenInUseUsageDescription": "BeerApp uses your location to show bars near you and suggest where you are when you log a beer."
+}
