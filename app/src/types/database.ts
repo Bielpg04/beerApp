@@ -240,6 +240,63 @@ export type Database = {
         };
         Relationships: [];
       };
+      comments: {
+        Row: {
+          author_id: string;
+          body: string;
+          created_at: string;
+          id: string;
+          parent_id: string | null;
+          post_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          body: string;
+          created_at?: string;
+          id?: string;
+          parent_id?: string | null;
+          post_id: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          parent_id?: string | null;
+          post_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'comments_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'comments_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'public_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'comments_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'comments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'comments_post_id_fkey';
+            columns: ['post_id'];
+            isOneToOne: false;
+            referencedRelation: 'posts';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       friendships: {
         Row: {
           accepted_at: string | null;
@@ -552,12 +609,14 @@ export type Database = {
     };
     Functions: {
       accept_friend_request: { Args: { user_id: string }; Returns: undefined };
+      add_comment: { Args: { body: string; parent_id?: string; post_id: string }; Returns: string };
       are_friends: { Args: { a: string; b: string }; Returns: boolean };
       beer_by_barcode: { Args: { code: string }; Returns: string };
       block_user: { Args: { user_id: string }; Returns: undefined };
       can_see_post: { Args: { author: string; published: boolean }; Returns: boolean };
       catalog_register_lookup: { Args: { uid: string }; Returns: boolean };
       catalog_upsert_beer: { Args: { g: Json }; Returns: string };
+      comment_visible_to: { Args: { comment_id: string; viewer: string }; Returns: boolean };
       complete_profile: { Args: { display_name: string; username: string }; Returns: undefined };
       create_post: {
         Args: {
@@ -572,6 +631,7 @@ export type Database = {
         Returns: string;
       };
       decline_friend_request: { Args: { user_id: string }; Returns: undefined };
+      delete_comment: { Args: { comment_id: string }; Returns: undefined };
       f_unaccent: { Args: { value: string }; Returns: string };
       find_people: {
         Args: { max?: number; q: string };
@@ -661,6 +721,20 @@ export type Database = {
         }[];
       };
       normalize_gtin: { Args: { code: string }; Returns: string };
+      post_comments: {
+        Args: { post_id: string };
+        Returns: {
+          author_id: string;
+          avatar_path: string;
+          body: string;
+          can_delete: boolean;
+          created_at: string;
+          display_name: string;
+          id: string;
+          parent_id: string;
+          username: string;
+        }[];
+      };
       post_reaction_summary: {
         Args: { post_id: string };
         Returns: {

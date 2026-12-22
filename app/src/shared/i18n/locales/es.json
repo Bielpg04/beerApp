@@ -316,6 +316,18 @@
       "error": "No se ha podido guardar la reacción.",
       "title": "Reacciones",
       "empty": "Todavía no hay reacciones."
+    },
+    "comments": {
+      "title": "Comentarios",
+      "empty": "Todavía no hay comentarios.",
+      "placeholder": "Escribe un comentario…",
+      "send": "Enviar",
+      "reply": "Responder",
+      "replyingTo": "Respondiendo a {{name}}",
+      "delete": "Borrar",
+      "deleteConfirm": "¿Quieres borrar este comentario?",
+      "deleteYes": "Sí, bórralo",
+      "error": "No se ha podido enviar el comentario."
     }
   }
 }

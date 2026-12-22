@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { useSession } from '@/features/auth';
-import { PostReactions } from '@/features/feed';
+import { PostComments, PostReactions } from '@/features/feed';
 import { DeletePostButton, PostScreen } from '@/features/posts';
 import { AuthorRow } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
@@ -28,6 +28,7 @@ export default function PostRoute() {
               <DeletePostButton post={post} />
             </>
           ) : null}
+          <PostComments postId={post.id} />
         </>
       )}
     />
