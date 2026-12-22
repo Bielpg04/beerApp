@@ -20,7 +20,10 @@ export {
   type DraftStep,
   type PostDraft,
 } from './lib/draft';
+export { exifDate } from './lib/exif';
 export { formatConsumedAt, formatServing } from './lib/format';
+export { defaultPublishToFeed, FEED_DEFAULT_MAX_AGE_MS, isRetroactive, RETRO_AFTER_MS } from './lib/timing';
+export { DetailsStep } from './components/details-step';
 export { NewPostScreen, type NewPostScreenProps } from './screens/new-post-screen';
 export { PostScreen, type PostScreenProps } from './screens/post-screen';
 export type { Post, PostPhoto, Serving, VerificationLevel } from './types';
