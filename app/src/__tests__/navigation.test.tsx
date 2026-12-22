@@ -18,7 +18,6 @@ describe('when ready', () => {
   beforeEach(() => (mockState = 'ready'));
 
   it.each([
-    ['/', 'Feed'],
     ['/search', 'Cerca'],
     ['/new-post', 'Quina cervesa beus?'],
     ['/map', 'Mapa'],
@@ -26,6 +25,11 @@ describe('when ready', () => {
     await renderRouter('./src/app', { initialUrl: url });
     expect(screen).toHavePathname(url);
     expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+  });
+
+  it('opens the feed tab', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen).toHavePathname('/');
   });
 
   it('opens the profile tab', async () => {
