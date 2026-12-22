@@ -758,5 +758,10 @@
     "title": "Drink responsibly",
     "message": "Drink in moderation. BeerApp is for remembering and sharing the beers you try, not for drinking more. Never drink and drive.",
     "more": "More about alcohol (WHO)"
+  },
+  "verification": {
+    "verified": "Verified",
+    "partial": "Partial",
+    "unverified": "Unverified"
   }
 }

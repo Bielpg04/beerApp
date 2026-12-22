@@ -758,5 +758,10 @@
     "title": "Beu amb responsabilitat",
     "message": "Beu amb moderació. BeerApp serveix per recordar i compartir les cerveses que proves, no per beure'n més. Si beus, no condueixis.",
     "more": "Més informació sobre l'alcohol (OMS)"
+  },
+  "verification": {
+    "verified": "Verificada",
+    "partial": "Parcial",
+    "unverified": "No verificada"
   }
 }
