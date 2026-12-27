@@ -230,7 +230,7 @@ export function MapScreen() {
       />
 
       <Sheet visible={selected !== null} onClose={() => setSelected(null)}>
-        {selected ? <VenueDetails id={selected} onOpenPost={() => setSelected(null)} /> : null}
+        {selected ? <VenueDetails id={selected} onNavigate={() => setSelected(null)} /> : null}
       </Sheet>
     </View>
   );

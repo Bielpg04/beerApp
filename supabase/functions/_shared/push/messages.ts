@@ -58,7 +58,7 @@ const bodies: Record<Language, Texts> = {
     comment: (b) => `Ha comentat la teva ${b}`,
     reply: () => 'Ha respost el teu comentari',
     tag: (b) => `T'ha etiquetat en una ${b}`,
-    achievement: () => 'Has desbloquejat un logro nou',
+    achievement: () => 'Has desbloquejat un assoliment nou',
   },
   es: {
     friend_request: () => 'Quiere ser tu amigo',

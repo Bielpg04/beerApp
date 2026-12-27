@@ -165,6 +165,21 @@ it("closes the venue to open a friend's post there", async () => {
   expect(screen.queryByText('Bar Marsella')).toBeNull();
 });
 
+it('closes the venue to update its menu, so it can be opened again', async () => {
+  mockQuery.mockResolvedValue([
+    { type: 'Feature', properties: { id: 'v1' }, geometry: { type: 'Point', coordinates: [2.17, 41.38] } },
+  ]);
+  await renderMap();
+  const tapVenue = () =>
+    act(() => mockMap.props.onPress!({ nativeEvent: { point: [10, 10], lngLat: [2.17, 41.38] } }));
+  await tapVenue();
+  await fireEvent.press(await screen.findByRole('button', { name: t('venues.menu.update') }));
+  expect(router.push).toHaveBeenCalledWith('/venue/v1/update');
+  expect(screen.queryByText('Bar Marsella')).toBeNull();
+  await tapVenue();
+  expect(await screen.findByText('Bar Marsella')).toBeOnTheScreen();
+});
+
 it('zooms into a cluster I tap', async () => {
   mockQuery.mockResolvedValue([
     {

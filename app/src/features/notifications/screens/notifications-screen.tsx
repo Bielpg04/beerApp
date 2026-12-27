@@ -5,7 +5,7 @@ import { ActivityIndicator, FlatList, Pressable, View } from 'react-native';
 import { useTranslation } from '@/shared/i18n';
 import { avatarUrl } from '@/shared/lib/avatars';
 import { useTheme } from '@/shared/theme';
-import { Avatar, Button, EmptyState, Text } from '@/shared/ui';
+import { Avatar, Button, EmptyState, Text, underHeader } from '@/shared/ui';
 
 import { useMarkNotificationsRead, useNotifications } from '../api/notifications';
 import { PushPrompt } from '../components/push-prompt';
@@ -36,6 +36,7 @@ export function NotificationsScreen() {
 
   return (
     <FlatList
+      {...underHeader}
       style={{ backgroundColor: colors.background }}
       data={items}
       keyExtractor={(n) => n.id}

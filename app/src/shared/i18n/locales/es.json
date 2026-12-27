@@ -82,7 +82,7 @@
       "avatar": "Foto de perfil",
       "takePhoto": "Hacer una foto",
       "chooseFromLibrary": "Elegir de la galería",
-      "permissionDenied": "Se necesita permiso para acceder a la cámara o a las fotos. Puedes darlo en Ajustes.",
+      "permissionDenied": "Se necesita permiso para acceder a la cámara. Puedes darlo en Ajustes.",
       "submit": "Empezar"
     }
   },
@@ -240,7 +240,7 @@
       "removePhoto": "Quita la foto",
       "continue": "Sigue",
       "photoPreview": "Foto que publicarás",
-      "photoPermission": "Hace falta permiso para usar la cámara o las fotos. Puedes darlo en Ajustes.",
+      "photoPermission": "Hace falta permiso para usar la cámara. Puedes darlo en Ajustes.",
       "photoGone": "La foto que habías elegido ya no está. Elige otra o sigue sin ella.",
       "discard": "Descarta",
       "discardConfirm": "¿Quieres descartar este registro?",

@@ -82,7 +82,7 @@
       "avatar": "Profile photo",
       "takePhoto": "Take a photo",
       "chooseFromLibrary": "Choose from library",
-      "permissionDenied": "Camera or photo access is needed. You can allow it in Settings.",
+      "permissionDenied": "Camera access is needed. You can allow it in Settings.",
       "submit": "Get started"
     }
   },
@@ -240,7 +240,7 @@
       "removePhoto": "Remove photo",
       "continue": "Continue",
       "photoPreview": "Photo you will post",
-      "photoPermission": "Camera or photo access is needed. You can allow it in Settings.",
+      "photoPermission": "Camera access is needed. You can allow it in Settings.",
       "photoGone": "The photo you picked is no longer there. Choose another or carry on without one.",
       "discard": "Discard",
       "discardConfirm": "Discard this post?",

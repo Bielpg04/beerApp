@@ -82,7 +82,7 @@
       "avatar": "Foto de perfil",
       "takePhoto": "Fes una foto",
       "chooseFromLibrary": "Tria de la galeria",
-      "permissionDenied": "Cal permís per accedir a la càmera o a les fotos. El pots donar a Ajustos.",
+      "permissionDenied": "Cal permís per accedir a la càmera. El pots donar a Ajustos.",
       "submit": "Comença"
     }
   },
@@ -240,7 +240,7 @@
       "removePhoto": "Treu la foto",
       "continue": "Continua",
       "photoPreview": "Foto que publicaràs",
-      "photoPermission": "Cal permís per fer servir la càmera o les fotos. El pots donar a Ajustos.",
+      "photoPermission": "Cal permís per fer servir la càmera. El pots donar a Ajustos.",
       "photoGone": "La foto que havies triat ja no hi és. Tria’n una altra o continua sense.",
       "discard": "Descarta",
       "discardConfirm": "Vols descartar aquest registre?",
@@ -592,15 +592,15 @@
     "open": "Estadístiques"
   },
   "achievements": {
-    "title": "Logros",
-    "open": "Logros",
+    "title": "Assoliments",
+    "open": "Assoliments",
     "unlocked": "{{count}} de {{total}} desbloquejats",
     "progress": "{{value}} / {{threshold}}",
     "verifiedOnly": "Només compten les cerveses verificades 🟢",
     "unlockedOn": "Desbloquejat el {{date}}",
-    "private": "No pots veure els logros d'aquest perfil.",
-    "new_one": "Logro nou!",
-    "new_other": "{{count}} logros nous!",
+    "private": "No pots veure els assoliments d'aquest perfil.",
+    "new_one": "Assoliment nou!",
+    "new_other": "{{count}} assoliments nous!",
     "newClose": "Genial!",
     "items": {
       "first_beer": "Primera cervesa",
@@ -666,7 +666,7 @@
     "bellUnread_one": "Notificacions, {{count}} sense llegir",
     "bellUnread_other": "Notificacions, {{count}} sense llegir",
     "empty": "Encara no tens notificacions",
-    "emptyHint": "Aquí veuràs les sol·licituds, reaccions, comentaris i logros.",
+    "emptyHint": "Aquí veuràs les sol·licituds, reaccions, comentaris i assoliments.",
     "markAllRead": "Marca-les totes com a llegides",
     "someone": "Algú",
     "beer": "cervesa",
@@ -699,7 +699,7 @@
       "comment": "Comentaris",
       "reply": "Respostes",
       "tag": "Etiquetes",
-      "achievement": "Logros"
+      "achievement": "Assoliments"
     }
   },
   "moderation": {
@@ -744,7 +744,7 @@
     "delete": {
       "open": "Esborra el compte",
       "confirm": "Vols esborrar el teu compte?",
-      "cannotUndo": "S'esborraran el teu perfil, els teus registres, fotos, comentaris, reaccions, amistats i logros. No es pot desfer.",
+      "cannotUndo": "S'esborraran el teu perfil, els teus registres, fotos, comentaris, reaccions, amistats i assoliments. No es pot desfer.",
       "confirmYes": "Sí, esborra el meu compte",
       "error": "No s'ha pogut esborrar el compte. Torna-ho a provar."
     },

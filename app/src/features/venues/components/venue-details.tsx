@@ -11,11 +11,11 @@ import { VenueMenu } from './venue-menu';
 /** A venue: what it is, where, its crowdsourced menu and my friends' recent posts there. */
 export function VenueDetails({
   id,
-  onOpenPost,
+  onNavigate,
 }: {
   id: string;
-  /** Runs before opening a post (e.g. to close the sheet that shows this). */
-  onOpenPost?: () => void;
+  /** Runs before opening another screen (e.g. to close the sheet that shows this). */
+  onNavigate?: () => void;
 }) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
@@ -41,7 +41,10 @@ export function VenueDetails({
         <Button
           title={t('venues.menu.update')}
           variant="secondary"
-          onPress={() => router.push(`/venue/${venue.id}/update`)}
+          onPress={() => {
+            onNavigate?.();
+            router.push(`/venue/${venue.id}/update`);
+          }}
         />
       </View>
 
@@ -53,7 +56,7 @@ export function VenueDetails({
               key={post.id}
               accessibilityRole="link"
               onPress={() => {
-                onOpenPost?.();
+                onNavigate?.();
                 router.push(`/post/${post.id}`);
               }}
             >

@@ -88,12 +88,14 @@ describe('keyboard', () => {
     });
   });
 
-  it('a sheet follows the keyboard', async () => {
+  it('a sheet closes the keyboard of the screen behind it, and follows its own', async () => {
+    const dismiss = jest.spyOn(Keyboard, 'dismiss');
     await render(
       <Sheet visible onClose={jest.fn()}>
         <Input label="Bar" />
       </Sheet>,
     );
+    expect(dismiss).toHaveBeenCalledTimes(1);
     expect(listener).toHaveBeenCalled();
   });
 });

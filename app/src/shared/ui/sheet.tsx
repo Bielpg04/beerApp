@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { Keyboard, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from '@/shared/i18n';
@@ -22,6 +22,10 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
   const { colors, radius, spacing } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  // iOS gives the focus back when a modal closes, and the keyboard would cover what was just chosen.
+  useEffect(() => {
+    if (visible) Keyboard.dismiss();
+  }, [visible]);
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior="padding" style={styles.container}>

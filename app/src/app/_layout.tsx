@@ -26,7 +26,7 @@ function RootNavigator() {
   return (
     <>
       {state === 'ready' ? <SignedIn /> : null}
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack screenOptions={{ headerShown: false, headerBackButtonDisplayMode: 'minimal' }}>
         <Stack.Protected guard={state === 'signedOut'}>
           <Stack.Screen name="(auth)/login" />
           <Stack.Screen name="(auth)/verify" />
@@ -38,7 +38,7 @@ function RootNavigator() {
           <Stack.Screen name="onboarding/profile" />
         </Stack.Protected>
         <Stack.Protected guard={state === 'ready'}>
-          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="(tabs)" options={{ title: 'BeerApp' }} />
           <Stack.Screen name="profile-edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="about" options={{ presentation: 'modal' }} />
           <Stack.Screen name="beer/[id]" options={{ headerShown: true, title: '' }} />
