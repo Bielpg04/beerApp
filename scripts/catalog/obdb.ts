@@ -3,8 +3,9 @@ import type { Sql } from 'postgres';
 
 import { IN_SCOPE, brandKey, countryFromName } from '../../supabase/functions/_shared/catalog/index.ts';
 
-const API = 'https://api.openbrewerydb.org/v1/breweries';
-const PAGE_SIZE = 200;
+// The dataset behind their API, published by the project itself. The API answers 403 to
+// GitHub's servers, where the monthly import runs.
+const DATASET_URL = 'https://raw.githubusercontent.com/openbrewerydb/openbrewerydb/master/breweries.json';
 
 export type ObdbBrewery = {
   id: string;
@@ -29,14 +30,14 @@ export type BreweryRow = {
 
 type Fetch = (url: string) => Promise<Response>;
 
-export async function* fetchBreweries(fetchImpl: Fetch = fetch): AsyncGenerator<ObdbBrewery> {
-  for (let page = 1; ; page++) {
-    const res = await fetchImpl(`${API}?per_page=${PAGE_SIZE}&page=${page}`);
-    if (!res.ok) throw new Error(`Open Brewery DB page ${page}: HTTP ${res.status}`);
-    const items = (await res.json()) as ObdbBrewery[];
-    if (items.length === 0) return;
-    yield* items;
+export async function fetchBreweries(fetchImpl: Fetch = fetch): Promise<ObdbBrewery[]> {
+  const res = await fetchImpl(DATASET_URL);
+  if (!res.ok) throw new Error(`Open Brewery DB dataset: HTTP ${res.status}`);
+  const items: unknown = await res.json();
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error('Open Brewery DB dataset: no breweries in the answer');
   }
+  return items as ObdbBrewery[];
 }
 
 export function toBreweryRow(b: ObdbBrewery): BreweryRow | null {
@@ -83,13 +84,8 @@ export async function upsertBreweries(sql: Sql, rows: BreweryRow[]): Promise<num
 export async function importObdb(
   sql: Sql | null,
 ): Promise<{ read: number; inScope: number; written: number }> {
-  let read = 0;
-  const rows: BreweryRow[] = [];
-  for await (const b of fetchBreweries()) {
-    read++;
-    const row = toBreweryRow(b);
-    if (row) rows.push(row);
-  }
+  const breweries = await fetchBreweries();
+  const rows = breweries.map(toBreweryRow).filter((row) => row !== null);
   const written = sql ? await upsertBreweries(sql, rows) : 0;
-  return { read, inScope: rows.length, written };
+  return { read: breweries.length, inScope: rows.length, written };
 }

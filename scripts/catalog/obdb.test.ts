@@ -41,27 +41,34 @@ test('toBreweryRow drops missing coordinates and empty names', () => {
   assert.equal(toBreweryRow({ ...KRONACH, name: '  ' }), null);
 });
 
-test('fetchBreweries reads pages of 200 until an empty page', async () => {
+test('fetchBreweries reads the whole dataset the project publishes', async () => {
   const urls: string[] = [];
-  const pages = [[KRONACH, { ...KRONACH, id: 'b' }], [{ ...KRONACH, id: 'c' }], []];
-  const fakeFetch = async (url: string | URL | Request) => {
-    urls.push(String(url));
-    return new Response(JSON.stringify(pages[urls.length - 1]));
+  const fakeFetch = async (url: string) => {
+    urls.push(url);
+    return new Response(JSON.stringify([KRONACH, { ...KRONACH, id: 'b' }]));
   };
-  const all: ObdbBrewery[] = [];
-  for await (const b of fetchBreweries(fakeFetch)) all.push(b);
+  const all = await fetchBreweries(fakeFetch);
   assert.deepEqual(
     all.map((b) => b.id),
-    ['ae7b3174-8be8-4d53-a3a5-9b8240970eea', 'b', 'c'],
+    ['ae7b3174-8be8-4d53-a3a5-9b8240970eea', 'b'],
   );
-  assert.equal(urls.length, 3);
-  assert.match(urls[0], /per_page=200&page=1$/);
-  assert.match(urls[2], /page=3$/);
+  assert.deepEqual(urls, [
+    'https://raw.githubusercontent.com/openbrewerydb/openbrewerydb/master/breweries.json',
+  ]);
 });
 
 test('fetchBreweries fails loudly on an HTTP error', async () => {
-  const fakeFetch = async () => new Response('nope', { status: 503 });
-  await assert.rejects(async () => {
-    for await (const _ of fetchBreweries(fakeFetch)) void _;
-  }, /503/);
+  await assert.rejects(
+    fetchBreweries(async () => new Response('nope', { status: 503 })),
+    /503/,
+  );
+});
+
+test('fetchBreweries fails loudly when the dataset is not a list of breweries', async () => {
+  for (const body of ['[]', '{"message":"moved"}']) {
+    await assert.rejects(
+      fetchBreweries(async () => new Response(body)),
+      /no breweries/,
+    );
+  }
 });
