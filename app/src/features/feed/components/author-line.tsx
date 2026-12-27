@@ -13,10 +13,13 @@ export function AuthorLine({
   author,
   right,
   size = 36,
+  onNavigate,
 }: {
   author: Author;
   right?: ReactNode;
   size?: number;
+  /** Runs before opening the profile (e.g. to close the sheet that shows this). */
+  onNavigate?: () => void;
 }) {
   const { spacing } = useTheme();
   const name = author.displayName ?? author.username;
@@ -25,7 +28,10 @@ export function AuthorLine({
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={name}
-        onPress={() => router.push(`/user/${author.id}`)}
+        onPress={() => {
+          onNavigate?.();
+          router.push(`/user/${author.id}`);
+        }}
         style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
       >
         <Avatar name={name} uri={avatarUrl(author.avatarPath)} size={size} />

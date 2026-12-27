@@ -56,7 +56,7 @@ function BeerDetails({ beer, children }: { beer: Beer; children?: ReactNode }) {
             justifyContent: 'center',
           }}
         >
-          <Text style={{ fontSize: 72 }}>🍺</Text>
+          <Text style={{ fontSize: 72, lineHeight: 88 }}>🍺</Text>
         </View>
       )}
 

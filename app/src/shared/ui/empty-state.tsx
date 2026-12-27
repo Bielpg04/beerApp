@@ -13,13 +13,21 @@ export interface EmptyStateProps {
 export function EmptyState({ emoji, title, message, children }: EmptyStateProps) {
   return (
     <Screen style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontSize: 56 }} accessibilityElementsHidden importantForAccessibility="no">
+      <Text
+        style={{ fontSize: 56, lineHeight: 68 }}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      >
         {emoji}
       </Text>
-      <Text variant="title" accessibilityRole="header">
+      <Text variant="title" accessibilityRole="header" style={{ textAlign: 'center' }}>
         {title}
       </Text>
-      {message ? <Text muted>{message}</Text> : null}
+      {message ? (
+        <Text muted style={{ textAlign: 'center' }}>
+          {message}
+        </Text>
+      ) : null}
       {children}
     </Screen>
   );

@@ -30,7 +30,9 @@ export function Avatar({ name, uri, size = 40 }: AvatarProps) {
       accessibilityLabel={name}
       style={[shape, { backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }]}
     >
-      <Text style={{ color: colors.onPrimary, fontSize: size * 0.4, fontWeight: '700' }}>
+      <Text
+        style={{ color: colors.onPrimary, fontSize: size * 0.4, lineHeight: size * 0.5, fontWeight: '700' }}
+      >
         {initials(name)}
       </Text>
     </View>

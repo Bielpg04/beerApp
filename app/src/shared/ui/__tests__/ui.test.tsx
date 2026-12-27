@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Keyboard } from 'react-native';
 
-import { Avatar, Button, Input, Sheet, Text, initials } from '@/shared/ui';
+import { Avatar, Button, Input, Screen, Sheet, Text, initials } from '@/shared/ui';
 
 describe('Button', () => {
   it('calls onPress when tapped', async () => {
@@ -59,5 +60,40 @@ describe('Sheet', () => {
     expect(screen.getByText('Cerveses del bar')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('sheet-backdrop'));
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('keyboard', () => {
+  const listener = jest.spyOn(Keyboard, 'addListener');
+  beforeEach(() => listener.mockClear());
+
+  it('a plain screen follows the keyboard', async () => {
+    await render(
+      <Screen>
+        <Input label="Correu" />
+      </Screen>,
+    );
+    expect(listener).toHaveBeenCalled();
+  });
+
+  it('a scrolling screen brings the field into view, and buttons work with the keyboard open', async () => {
+    await render(
+      <Screen scroll testID="screen">
+        <Input label="Correu" />
+      </Screen>,
+    );
+    expect(screen.getByTestId('screen').props).toMatchObject({
+      automaticallyAdjustKeyboardInsets: true,
+      keyboardShouldPersistTaps: 'handled',
+    });
+  });
+
+  it('a sheet follows the keyboard', async () => {
+    await render(
+      <Sheet visible onClose={jest.fn()}>
+        <Input label="Bar" />
+      </Sheet>,
+    );
+    expect(listener).toHaveBeenCalled();
   });
 });

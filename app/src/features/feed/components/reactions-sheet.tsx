@@ -24,7 +24,12 @@ export function ReactionsSheet({
     <Sheet visible={visible} onClose={onClose} title={t('feed.reactions.title')}>
       {reactors.data?.length === 0 ? <Text muted>{t('feed.reactions.empty')}</Text> : null}
       {reactors.data?.map((person) => (
-        <AuthorLine key={person.id} author={person} right={<Text>{REACTION_EMOJI[person.type]}</Text>} />
+        <AuthorLine
+          key={person.id}
+          author={person}
+          onNavigate={onClose}
+          right={<Text>{REACTION_EMOJI[person.type]}</Text>}
+        />
       ))}
     </Sheet>
   );
