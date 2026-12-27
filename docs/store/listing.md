@@ -9,7 +9,7 @@ Textos i material gràfic per a App Store Connect i Google Play Console. Les cap
 | **Nom** (30)                           | BeerApp                                                                       | BeerApp                                                                     | BeerApp                                                             |
 | **Subtítol** (App Store, 30)           | Les teves cerveses i amics                                                    | Tus cervezas y amigos                                                       | Your beers and friends                                              |
 | **Descripció curta** (Google Play, 80) | Registra les cerveses que proves, comparteix-les amb amics i descobreix bars. | Registra las cervezas que pruebas, compártelas con amigos y descubre bares. | Log the beers you try, share them with friends and discover bars.   |
-| **Paraules clau** (App Store, 100)     | cervesa,cerveses,bar,amics,tast,diari,artesana,mapa,logros,estadístiques      | cerveza,cervezas,bar,amigos,cata,diario,artesana,mapa,logros,estadísticas   | beer,beers,bar,friends,tasting,journal,craft,map,achievements,stats |
+| **Paraules clau** (App Store, 100)     | cervesa,cerveses,bar,amics,tast,diari,artesana,mapa,assoliments,estadístiques | cerveza,cervezas,bar,amigos,cata,diario,artesana,mapa,logros,estadísticas   | beer,beers,bar,friends,tasting,journal,craft,map,achievements,stats |
 
 ### Descripció llarga
 
@@ -21,7 +21,7 @@ Textos i material gràfic per a App Store Connect i Google Play Console. Les cap
 > - Mira què beuen els teus amics al feed, reacciona-hi i comenta.
 > - Descobreix bars al mapa i quines cerveses hi serveixen, segons la comunitat.
 > - Consulta les teves estadístiques: països, estils, ratxes i el percentatge del catàleg que has provat.
-> - Desbloqueja logros i verifica els teus registres.
+> - Desbloqueja assoliments i verifica els teus registres.
 >
 > Tu decideixes qui veu el teu perfil (públic o només amics). Pots descarregar les teves dades i esborrar el compte des de l'app.
 >
@@ -57,8 +57,8 @@ Textos i material gràfic per a App Store Connect i Google Play Console. Les cap
 
 ## Classificació d'edat
 
-- **App Store (17+):**
-  - "Consum o referències a alcohol, tabac o drogues": **Freqüent/intens**.
+- **App Store (18+):**
+  - "Consum o referències a alcohol, tabac o drogues": **Freqüent**, que dona [18+](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/).
   - Contingut generat per usuaris: **Sí**. Té report (posts, comentaris i usuaris), bloqueig i moderació (`/admin/reports`).
   - La resta: **Cap**.
 - **Google Play (qüestionari IARC):**
@@ -74,9 +74,9 @@ Textos i material gràfic per a App Store Connect i Google Play Console. Les cap
 | Permís           | Per a què                                                      | On es demana                    |
 | ---------------- | -------------------------------------------------------------- | ------------------------------- |
 | Càmera           | Foto de perfil, foto de la cervesa i escanejar codis de barres | En fer servir aquestes funcions |
-| Fotos            | Triar una foto de perfil o de la cervesa                       | En triar una foto               |
+| Fotos            | Triar una foto de perfil o de la cervesa                       | No en demana: tria el sistema   |
 | Ubicació (en ús) | Bars a prop i verificar el registre                            | En obrir el mapa o triar un bar |
-| Notificacions    | Sol·licituds, reaccions, comentaris, etiquetes i logros        | "Activa les notificacions push" |
+| Notificacions    | Sol·licituds, reaccions, comentaris, etiquetes i assoliments   | "Activa les notificacions push" |
 
 Els textos (ca/es/en) són a `app/locales/permissions/*.json` (iOS) i a `app/app.json`.
 
@@ -105,5 +105,5 @@ Per canviar-la: edita `source/generate-svgs.mjs`, executa `node docs/store/asset
   3. fitxa de cervesa;
   4. mapa de bars;
   5. estadístiques;
-  6. logros.
-- [ ] Compte de prova per a App Review: un usuari amb posts i amics, amb inici de sessió per correu.
+  6. assoliments.
+- [ ] Compte de prova per a App Review: `review@beerapp.example`, que crea `scripts/demo/seed.ts` al projecte de producció ([com es fa](../RELEASING.md#compte-de-demostració)). A "App Review Information", posa-hi l'usuari i la contrasenya, i a les notes: _Tap "I have a password" on the welcome screen._
