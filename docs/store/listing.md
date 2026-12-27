@@ -1,6 +1,6 @@
 # Fitxes de les stores (US-1501)
 
-Textos i material gràfic per a App Store Connect i Google Play Console. Les captures i el compte de prova els has de fer tu (llista al final).
+Textos i material gràfic per a App Store Connect i Google Play Console. Les captures d'iPhone ja hi són; el que queda per fer és a la llista del final.
 
 ## Noms i textos
 
@@ -99,11 +99,6 @@ Per canviar-la: edita `source/generate-svgs.mjs`, executa `node docs/store/asset
 
 ## Material que has de fer tu
 
-- [ ] **Captures** (iPhone 6,9" i 6,5"; Android, telèfon), en ca, es i en:
-  1. feed amb amics;
-  2. registrar una cervesa (escàner);
-  3. fitxa de cervesa;
-  4. mapa de bars;
-  5. estadístiques;
-  6. assoliments.
+- [x] **Captures d'iPhone** de 6,9" (1320 × 2868), en ca, es i en, a [`screenshots/`](screenshots): feed, nova cervesa, fitxa, mapa, estadístiques i assoliments. Apple redueix les de 6,9" per als altres iPhone. Són de l'app amb les dades de demostració, sense fotos de marques reals.
+- [ ] **Captures d'Android** (telèfon, mínim 2), les mateixes pantalles: cal un Android o un emulador.
 - [ ] Compte de prova per a App Review: `review@beerapp.example`, que crea `scripts/demo/seed.ts` al projecte de producció ([com es fa](../RELEASING.md#compte-de-demostració)). A "App Review Information", posa-hi l'usuari i la contrasenya, i a les notes: _Tap "I have a password" on the welcome screen._
