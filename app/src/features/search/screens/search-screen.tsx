@@ -9,7 +9,7 @@ import { useTranslation } from '@/shared/i18n';
 import { avatarUrl } from '@/shared/lib/avatars';
 import { useDebounced } from '@/shared/lib/use-debounced';
 import { useTheme } from '@/shared/theme';
-import { Avatar, Button, Input, Screen, Text } from '@/shared/ui';
+import { Avatar, Button, Chip, Input, Screen, Text } from '@/shared/ui';
 
 import { useSearch, type SearchResult, type SearchScope } from '../api/search';
 import { useRecentSearches } from '../lib/recent';
@@ -19,7 +19,7 @@ const SCOPES: SearchScope[] = ['all', 'people', 'beers'];
 /** One field for people and beers, with tabs, recent searches and direct actions. */
 export function SearchScreen() {
   const { t } = useTranslation();
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState<SearchScope>('all');
   const debounced = useDebounced(query, 300);
@@ -44,21 +44,13 @@ export function SearchScreen() {
       />
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', gap: spacing.sm }}>
         {SCOPES.map((s) => (
-          <Pressable
+          <Chip
             key={s}
-            accessibilityRole="tab"
-            accessibilityLabel={t(`search.tabs.${s}`)}
-            accessibilityState={{ selected: scope === s }}
+            role="tab"
+            label={t(`search.tabs.${s}`)}
+            selected={scope === s}
             onPress={() => setScope(s)}
-            style={{
-              paddingHorizontal: spacing.md,
-              paddingVertical: spacing.xs,
-              borderRadius: radius.full,
-              backgroundColor: scope === s ? colors.primary : colors.surfaceAlt,
-            }}
-          >
-            <Text variant="label">{t(`search.tabs.${s}`)}</Text>
-          </Pressable>
+          />
         ))}
       </View>
 

@@ -37,7 +37,8 @@ export function AboutScreen() {
               accessibilityRole="link"
               accessibilityLabel={source.name}
               onPress={() => void openBrowserAsync(source.url)}
-              style={{ color: colors.primary, fontWeight: '600' }}
+              variant="label"
+              style={{ color: colors.primaryText }}
             >
               {source.name}
             </Text>

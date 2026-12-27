@@ -8,7 +8,7 @@ export default function TabsLayout() {
   const { colors } = useTheme();
 
   return (
-    <NativeTabs tintColor={colors.primary}>
+    <NativeTabs tintColor={colors.primaryText}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
         <NativeTabs.Trigger.Label>{t('tabs.feed')}</NativeTabs.Trigger.Label>

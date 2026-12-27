@@ -33,7 +33,7 @@ export interface SheetProps {
  * when its content doesn't fit. On iOS it covers pushed screens: close it before navigating.
  */
 export function Sheet({ visible, onClose, onClosed, title, children }: SheetProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { colors, radius, sizes, spacing } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   // iOS gives the focus back when a modal closes, and the keyboard would cover what was just chosen.
@@ -69,7 +69,15 @@ export function Sheet({ visible, onClose, onClosed, title, children }: SheetProp
             gap: spacing.md,
           }}
         >
-          <View style={[styles.handle, { backgroundColor: colors.border }]} />
+          <View
+            style={{
+              alignSelf: 'center',
+              width: sizes.sheetHandleWidth,
+              height: sizes.sheetHandleHeight,
+              borderRadius: radius.full,
+              backgroundColor: colors.borderStrong,
+            }}
+          />
           {title ? (
             <Text variant="subtitle" accessibilityRole="header" style={{ paddingHorizontal: spacing.lg }}>
               {title}
@@ -96,5 +104,4 @@ export function Sheet({ visible, onClose, onClosed, title, children }: SheetProp
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'flex-end' },
   scroll: { flexGrow: 0, flexShrink: 1 },
-  handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2 },
 });

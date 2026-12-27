@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
+import { useTheme } from '@/shared/theme';
 import { Button, Text } from '@/shared/ui';
 
 import { isAppleAvailable, signInWithApple, type AppleOptions } from '../api/apple';
@@ -17,15 +18,16 @@ type AppleModule = typeof import('expo-apple-authentication');
 
 /** Apple's official button (required by its guidelines); its module is only loaded on iOS. */
 function AppleButton({ onPress }: { onPress: () => void }) {
+  const { dark, sizes } = useTheme();
   const { AppleAuthenticationButton, AppleAuthenticationButtonStyle, AppleAuthenticationButtonType } =
     // eslint-disable-next-line @typescript-eslint/no-require-imports -- iOS-only native module
     require('expo-apple-authentication') as AppleModule;
   return (
     <AppleAuthenticationButton
       buttonType={AppleAuthenticationButtonType.CONTINUE}
-      buttonStyle={AppleAuthenticationButtonStyle.BLACK}
-      cornerRadius={12}
-      style={{ height: 48 }}
+      buttonStyle={dark ? AppleAuthenticationButtonStyle.WHITE : AppleAuthenticationButtonStyle.BLACK}
+      cornerRadius={sizes.controlMinHeight / 2}
+      style={{ height: sizes.controlMinHeight }}
       onPress={onPress}
     />
   );

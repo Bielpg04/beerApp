@@ -36,7 +36,7 @@ async function positionIfAllowed(): Promise<{ lat: number; lng: number } | null>
  */
 export function CaptureScreen() {
   const { t } = useTranslation();
-  const { colors, spacing } = useTheme();
+  const { colors, radius, spacing } = useTheme();
   const camera = useRef<CameraView>(null);
   const serving = usePostDraft((s) => s.serving);
   const [phase, setPhase] = useState<Phase>(serving ? (serving === 'tap' ? 'photo' : 'scan') : 'serving');
@@ -107,7 +107,7 @@ export function CaptureScreen() {
               style={{
                 flex: 1,
                 padding: spacing.lg,
-                borderRadius: 12,
+                borderRadius: radius.lg,
                 backgroundColor: colors.surfaceAlt,
                 alignItems: 'center',
               }}
@@ -168,7 +168,7 @@ export function CaptureScreen() {
               height: phase === 'scan' ? 140 : 320,
               borderWidth: 3,
               borderColor: colors.primary,
-              borderRadius: 16,
+              borderRadius: radius.lg,
             }}
           />
           <View style={{ gap: spacing.sm }}>

@@ -54,7 +54,13 @@ export interface ScreenProps extends ViewProps {
 export function Screen({ scroll = false, style, children, ...props }: ScreenProps) {
   const { spacing } = useTheme();
   const headerHeight = useContext(HeaderHeightContext) ?? 0;
-  const content = { padding: spacing.lg, gap: spacing.lg };
+  // Room above the title, except below a native header, which already has it.
+  const content = {
+    paddingTop: headerHeight > 0 ? spacing.lg : spacing.xxl,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.lg,
+    gap: spacing.lg,
+  };
   const scrollView = useRef<ScrollViewInstance>(null);
   const scrollToEnd = useCallback(() => scrollView.current?.scrollToEnd({ animated: true }), []);
 

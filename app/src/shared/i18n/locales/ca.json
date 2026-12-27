@@ -313,9 +313,6 @@
       "error": "No s’ha pogut fer la foto. Torna-ho a provar."
     },
     "verification": {
-      "verified": "Verificada",
-      "partial": "Parcial",
-      "unverified": "No verificada",
       "explain": {
         "verified": "Foto feta amb l’app, al moment, al bar i amb la prova del format.",
         "partial": "Foto feta amb l’app, però hi falta alguna prova.",
@@ -766,5 +763,10 @@
     "title": "Beu amb responsabilitat",
     "message": "Beu amb moderació. BeerApp serveix per recordar i compartir les cerveses que proves, no per beure'n més. Si beus, no condueixis.",
     "more": "Més informació sobre l'alcohol (OMS)"
+  },
+  "verification": {
+    "verified": "Verificada",
+    "partial": "Parcial",
+    "unverified": "No verificada"
   }
 }

@@ -1,7 +1,18 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Keyboard, ScrollView } from 'react-native';
 
-import { Avatar, Button, Input, Screen, Sheet, Text, initials, useShowEndOnFocus } from '@/shared/ui';
+import { i18n } from '@/shared/i18n';
+import {
+  Avatar,
+  Button,
+  Input,
+  Screen,
+  Sheet,
+  Text,
+  VerificationBadge,
+  initials,
+  useShowEndOnFocus,
+} from '@/shared/ui';
 
 describe('Button', () => {
   it('calls onPress when tapped', async () => {
@@ -142,5 +153,23 @@ describe('keyboard', () => {
     );
     expect(dismiss).toHaveBeenCalledTimes(1);
     expect(listener).toHaveBeenCalled();
+  });
+});
+
+describe('VerificationBadge', () => {
+  it.each([
+    ['verified', 'Verified'],
+    ['partial', 'Partial'],
+    ['unverified', 'Unverified'],
+  ] as const)('shows the %s level as a word', async (level, word) => {
+    await i18n.changeLanguage('en');
+    await render(<VerificationBadge level={level} />);
+    expect(screen.getByText(word)).toBeOnTheScreen();
+    expect(screen.getByLabelText(word)).toBeOnTheScreen();
+  });
+
+  it('accepts a custom label', async () => {
+    await render(<VerificationBadge level="partial" label="Sense GPS" />);
+    expect(screen.getByText('Sense GPS')).toBeOnTheScreen();
   });
 });

@@ -15,7 +15,7 @@ import { useBeerSearch } from '@/features/beers';
 import { useTranslation } from '@/shared/i18n';
 import { useDebounced } from '@/shared/lib/use-debounced';
 import { useTheme } from '@/shared/theme';
-import { Button, Card, Input, Sheet, Text } from '@/shared/ui';
+import { Button, Card, Chip, Input, Sheet, Text } from '@/shared/ui';
 
 import { useSyncVenues, useVenuesInBbox, type Bounds, type MapFilters } from '../api/venues';
 import { VenueDetails } from '../components/venue-details';
@@ -170,25 +170,29 @@ export function MapScreen() {
         }}
       >
         {beerFilter ? (
-          <FilterChip
+          <Chip
+            floating
             label={`✕ ${beerFilter.name}`}
             accessibilityLabel={t('venues.filters.clearBeer', { name: beerFilter.name })}
             selected
             onPress={() => setBeerFilter(null)}
           />
         ) : (
-          <FilterChip
+          <Chip
+            floating
             label={t('venues.filters.beer')}
             selected={false}
             onPress={() => setPickingBeer(true)}
           />
         )}
-        <FilterChip
+        <Chip
+          floating
           label={t('venues.filters.tap')}
           selected={filters.serving === 'tap'}
           onPress={() => setFilters((f) => ({ ...f, serving: f.serving === 'tap' ? undefined : 'tap' }))}
         />
-        <FilterChip
+        <Chip
+          floating
           label={t('venues.filters.friends')}
           selected={!!filters.friendsOnly}
           onPress={() => setFilters((f) => ({ ...f, friendsOnly: !f.friendsOnly }))}
@@ -229,36 +233,6 @@ export function MapScreen() {
         {selected ? <VenueDetails id={selected} onNavigate={() => setSelected(null)} /> : null}
       </Sheet>
     </View>
-  );
-}
-
-function FilterChip({
-  label,
-  selected,
-  onPress,
-  accessibilityLabel,
-}: {
-  label: string;
-  selected: boolean;
-  onPress: () => void;
-  accessibilityLabel?: string;
-}) {
-  const { colors, radius, spacing } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ selected }}
-      onPress={onPress}
-      style={{
-        paddingHorizontal: spacing.md,
-        paddingVertical: spacing.xs,
-        borderRadius: radius.full,
-        backgroundColor: selected ? colors.primary : colors.surface,
-      }}
-    >
-      <Text variant="label">{label}</Text>
-    </Pressable>
   );
 }
 

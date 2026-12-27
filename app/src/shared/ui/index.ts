@@ -6,5 +6,7 @@ export { Input, type InputProps } from './input';
 export { Screen, underHeader, useShowEndOnFocus, type ScreenProps } from './screen';
 export { Sheet, type SheetProps } from './sheet';
 export { Text, type TextProps } from './text';
+export { VerificationBadge, type VerificationBadgeProps, type VerificationLevel } from './verification-badge';
 export { ProgressBar } from './progress-bar';
+export { Chip, type ChipProps } from './chip';
 export { ChoiceChips, type Choice } from './choice-chips';

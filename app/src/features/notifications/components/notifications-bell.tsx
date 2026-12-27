@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
-import { useTheme } from '@/shared/theme';
+import { fonts, useTheme } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
 import { useUnreadNotifications } from '../api/notifications';
@@ -36,7 +36,7 @@ export function NotificationsBell() {
             alignItems: 'center',
           }}
         >
-          <Text variant="caption" style={{ color: '#fff', fontWeight: '700' }}>
+          <Text variant="caption" style={{ color: colors.onDanger, fontFamily: fonts.bodyBold }}>
             {unread > 99 ? '99+' : String(unread)}
           </Text>
         </View>
