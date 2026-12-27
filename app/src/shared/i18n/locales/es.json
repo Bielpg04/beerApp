@@ -10,6 +10,12 @@
     "connectionErrorHint": "Comprueba tu conexión a internet.",
     "retry": "Reintentar"
   },
+  "camera": {
+    "whyPhoto": "Necesitamos la cámara para hacer la foto de la cerveza.",
+    "continue": "Continuar",
+    "denied": "No tenemos permiso para usar la cámara. Puedes darlo en Ajustes.",
+    "openSettings": "Abrir Ajustes"
+  },
   "tabs": {
     "feed": "Feed",
     "search": "Buscar",
@@ -24,6 +30,10 @@
       "emailLabel": "Correo electrónico",
       "emailPlaceholder": "nombre@ejemplo.com",
       "submit": "Envíame el código",
+      "passwordLabel": "Contraseña",
+      "submitPassword": "Entrar",
+      "usePassword": "Tengo una contraseña",
+      "useCode": "Entrar con un código",
       "google": "Continuar con Google",
       "apple": "Continuar con Apple",
       "or": "o con tu correo"
@@ -42,6 +52,7 @@
       "invalidCode": "El código debe tener 6 dígitos.",
       "codeExpired": "El código es incorrecto o ha caducado. Inténtalo de nuevo o pide uno nuevo.",
       "tooManyEmails": "Has pedido demasiados códigos. Espera unos minutos.",
+      "wrongPassword": "El correo o la contraseña no son correctos.",
       "generic": "Algo ha fallado. Inténtalo de nuevo."
     }
   },
@@ -77,7 +88,7 @@
       "avatar": "Foto de perfil",
       "takePhoto": "Hacer una foto",
       "chooseFromLibrary": "Elegir de la galería",
-      "permissionDenied": "Se necesita permiso para acceder a la cámara o a las fotos. Puedes darlo en Ajustes.",
+      "permissionDenied": "Se necesita permiso para acceder a la cámara. Puedes darlo en Ajustes.",
       "submit": "Empezar"
     }
   },
@@ -114,6 +125,7 @@
     "dataTitle": "Datos",
     "offLicence": "Datos de las cervezas bajo licencia ODbL; imágenes bajo CC BY-SA. © Colaboradores de Open Food Facts.",
     "obdbLicence": "Datos de las cerveceras bajo licencia MIT.",
+    "osmLicence": "Datos de los bares y del mapa bajo licencia ODbL. © Colaboradores de OpenStreetMap.",
     "feedbackTitle": "Comentarios",
     "feedbackHint": "¿Has encontrado un error o tienes una idea? Cuéntalo en GitHub (necesitas una cuenta).",
     "feedback": "Enviar comentarios"
@@ -157,10 +169,7 @@
       "rateLimited": "Has hecho demasiadas búsquedas. Vuelve a intentarlo dentro de un rato.",
       "invalid": "Este código no es válido. Vuelve a escanearlo.",
       "again": "Escanea otra",
-      "cameraWhy": "Necesitamos la cámara para leer el código de barras.",
-      "allowCamera": "Permitir la cámara",
-      "cameraDenied": "No tenemos permiso para usar la cámara. Puedes darlo en Ajustes.",
-      "openSettings": "Abrir Ajustes"
+      "cameraWhy": "Necesitamos la cámara para leer el código de barras."
     },
     "new": {
       "title": "Añade una cerveza",
@@ -216,7 +225,7 @@
       "scan": "Escanea el código de barras",
       "recent": "Tus últimas",
       "noResults": "No la encontramos",
-      "noResultsHint": "Prueba con otra palabra o escanea el código de barras. Pronto podrás añadirla tú.",
+      "noResultsHint": "Prueba con otra palabra, escanea el código de barras o añádela tú.",
       "photoHint": "Puedes añadir una foto o seguir sin ella.",
       "noPhoto": "Sigue sin foto",
       "serving": "¿Cómo la bebes?",
@@ -235,7 +244,7 @@
       "removePhoto": "Quita la foto",
       "continue": "Sigue",
       "photoPreview": "Foto que publicarás",
-      "photoPermission": "Hace falta permiso para usar la cámara o las fotos. Puedes darlo en Ajustes.",
+      "photoPermission": "Hace falta permiso para usar la cámara. Puedes darlo en Ajustes.",
       "photoGone": "La foto que habías elegido ya no está. Elige otra o sigue sin ella.",
       "discard": "Descarta",
       "discardConfirm": "¿Quieres descartar este registro?",
@@ -301,7 +310,6 @@
       "photoGuide": "Ahora haz la foto de la cerveza.",
       "skipScan": "No puedo escanearlo",
       "shoot": "Hacer la foto",
-      "allowCamera": "Permitir la cámara",
       "error": "No se ha podido hacer la foto. Inténtalo de nuevo."
     },
     "verification": {

@@ -10,6 +10,12 @@
     "connectionErrorHint": "Comprova la connexió a internet.",
     "retry": "Torna-ho a provar"
   },
+  "camera": {
+    "whyPhoto": "Necessitem la càmera per fer la foto de la cervesa.",
+    "continue": "Continua",
+    "denied": "No tenim permís per fer servir la càmera. El pots donar a Ajustos.",
+    "openSettings": "Obre Ajustos"
+  },
   "tabs": {
     "feed": "Feed",
     "search": "Cerca",
@@ -24,6 +30,10 @@
       "emailLabel": "Correu electrònic",
       "emailPlaceholder": "nom@exemple.com",
       "submit": "Envia’m el codi",
+      "passwordLabel": "Contrasenya",
+      "submitPassword": "Entra",
+      "usePassword": "Tinc una contrasenya",
+      "useCode": "Entra amb un codi",
       "google": "Continua amb Google",
       "apple": "Continua amb Apple",
       "or": "o amb el teu correu"
@@ -42,6 +52,7 @@
       "invalidCode": "El codi ha de tenir 6 dígits.",
       "codeExpired": "El codi és incorrecte o ha caducat. Torna-ho a provar o demana’n un de nou.",
       "tooManyEmails": "Has demanat massa codis. Espera uns minuts.",
+      "wrongPassword": "El correu o la contrasenya no són correctes.",
       "generic": "Alguna cosa ha fallat. Torna-ho a provar."
     }
   },
@@ -77,7 +88,7 @@
       "avatar": "Foto de perfil",
       "takePhoto": "Fes una foto",
       "chooseFromLibrary": "Tria de la galeria",
-      "permissionDenied": "Cal permís per accedir a la càmera o a les fotos. El pots donar a Ajustos.",
+      "permissionDenied": "Cal permís per accedir a la càmera. El pots donar a Ajustos.",
       "submit": "Comença"
     }
   },
@@ -114,6 +125,7 @@
     "dataTitle": "Dades",
     "offLicence": "Dades de les cerveses sota llicència ODbL; imatges sota CC BY-SA. © Col·laboradors d’Open Food Facts.",
     "obdbLicence": "Dades de les cerveseres sota llicència MIT.",
+    "osmLicence": "Dades dels bars i del mapa sota llicència ODbL. © Col·laboradors d’OpenStreetMap.",
     "feedbackTitle": "Comentaris",
     "feedbackHint": "Has trobat un error o tens una idea? Explica-ho a GitHub (cal un compte).",
     "feedback": "Envia comentaris"
@@ -157,10 +169,7 @@
       "rateLimited": "Has fet massa cerques. Torna-ho a provar d’aquí a una estona.",
       "invalid": "Aquest codi no és vàlid. Torna’l a escanejar.",
       "again": "Escaneja’n una altra",
-      "cameraWhy": "Necessitem la càmera per llegir el codi de barres.",
-      "allowCamera": "Permet la càmera",
-      "cameraDenied": "No tenim permís per fer servir la càmera. El pots donar a Ajustos.",
-      "openSettings": "Obre Ajustos"
+      "cameraWhy": "Necessitem la càmera per llegir el codi de barres."
     },
     "new": {
       "title": "Afegeix una cervesa",
@@ -216,7 +225,7 @@
       "scan": "Escaneja el codi de barres",
       "recent": "Les teves últimes",
       "noResults": "No la trobem",
-      "noResultsHint": "Prova amb una altra paraula o escaneja el codi de barres. Aviat podràs afegir-la tu.",
+      "noResultsHint": "Prova amb una altra paraula, escaneja el codi de barres o afegeix-la tu.",
       "photoHint": "Pots afegir-hi una foto o continuar sense.",
       "noPhoto": "Continua sense foto",
       "serving": "Com la beus?",
@@ -235,7 +244,7 @@
       "removePhoto": "Treu la foto",
       "continue": "Continua",
       "photoPreview": "Foto que publicaràs",
-      "photoPermission": "Cal permís per fer servir la càmera o les fotos. El pots donar a Ajustos.",
+      "photoPermission": "Cal permís per fer servir la càmera. El pots donar a Ajustos.",
       "photoGone": "La foto que havies triat ja no hi és. Tria’n una altra o continua sense.",
       "discard": "Descarta",
       "discardConfirm": "Vols descartar aquest registre?",
@@ -301,7 +310,6 @@
       "photoGuide": "Ara fes la foto de la cervesa.",
       "skipScan": "No puc escanejar-lo",
       "shoot": "Fes la foto",
-      "allowCamera": "Permet la càmera",
       "error": "No s’ha pogut fer la foto. Torna-ho a provar."
     },
     "verification": {
@@ -587,15 +595,15 @@
     "open": "Estadístiques"
   },
   "achievements": {
-    "title": "Logros",
-    "open": "Logros",
+    "title": "Assoliments",
+    "open": "Assoliments",
     "unlocked": "{{count}} de {{total}} desbloquejats",
     "progress": "{{value}} / {{threshold}}",
     "verifiedOnly": "Només compten les cerveses verificades 🟢",
     "unlockedOn": "Desbloquejat el {{date}}",
-    "private": "No pots veure els logros d'aquest perfil.",
-    "new_one": "Logro nou!",
-    "new_other": "{{count}} logros nous!",
+    "private": "No pots veure els assoliments d'aquest perfil.",
+    "new_one": "Assoliment nou!",
+    "new_other": "{{count}} assoliments nous!",
     "newClose": "Genial!",
     "items": {
       "first_beer": "Primera cervesa",
@@ -661,7 +669,7 @@
     "bellUnread_one": "Notificacions, {{count}} sense llegir",
     "bellUnread_other": "Notificacions, {{count}} sense llegir",
     "empty": "Encara no tens notificacions",
-    "emptyHint": "Aquí veuràs les sol·licituds, reaccions, comentaris i logros.",
+    "emptyHint": "Aquí veuràs les sol·licituds, reaccions, comentaris i assoliments.",
     "markAllRead": "Marca-les totes com a llegides",
     "someone": "Algú",
     "beer": "cervesa",
@@ -694,7 +702,7 @@
       "comment": "Comentaris",
       "reply": "Respostes",
       "tag": "Etiquetes",
-      "achievement": "Logros"
+      "achievement": "Assoliments"
     }
   },
   "moderation": {
@@ -739,7 +747,7 @@
     "delete": {
       "open": "Esborra el compte",
       "confirm": "Vols esborrar el teu compte?",
-      "cannotUndo": "S'esborraran el teu perfil, els teus registres, fotos, comentaris, reaccions, amistats i logros. No es pot desfer.",
+      "cannotUndo": "S'esborraran el teu perfil, els teus registres, fotos, comentaris, reaccions, amistats i assoliments. No es pot desfer.",
       "confirmYes": "Sí, esborra el meu compte",
       "error": "No s'ha pogut esborrar el compte. Torna-ho a provar."
     },

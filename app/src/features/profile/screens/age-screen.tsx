@@ -1,6 +1,6 @@
 import { getLocales } from 'expo-localization';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { type Language, useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
@@ -126,25 +126,23 @@ export function AgeScreen({ footer }: { footer?: ReactNode } = {}) {
       </Text>
 
       <Sheet visible={picking} onClose={() => setPicking(false)} title={t('onboarding.age.chooseCountry')}>
-        <ScrollView style={{ maxHeight: 420 }}>
-          {countries.map((c) => (
-            <Pressable
-              key={c.code}
-              accessibilityRole="button"
-              accessibilityState={{ selected: c.code === country }}
-              onPress={() => {
-                setBirthdate.reset();
-                setCountry(c.code);
-                setPicking(false);
-              }}
-              style={{ paddingVertical: spacing.md }}
-            >
-              <Text style={c.code === country ? { color: colors.primary, fontWeight: '700' } : undefined}>
-                {c.name[language]}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        {countries.map((c) => (
+          <Pressable
+            key={c.code}
+            accessibilityRole="button"
+            accessibilityState={{ selected: c.code === country }}
+            onPress={() => {
+              setBirthdate.reset();
+              setCountry(c.code);
+              setPicking(false);
+            }}
+            style={{ paddingVertical: spacing.md }}
+          >
+            <Text style={c.code === country ? { color: colors.primary, fontWeight: '700' } : undefined}>
+              {c.name[language]}
+            </Text>
+          </Pressable>
+        ))}
       </Sheet>
       {footer}
     </Screen>

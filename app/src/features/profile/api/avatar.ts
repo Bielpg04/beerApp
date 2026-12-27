@@ -19,11 +19,9 @@ export class AvatarPermissionError extends Error {
 }
 
 async function pick(source: AvatarSource): Promise<string | null> {
-  const permission =
-    source === 'camera'
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) throw new AvatarPermissionError(source);
+  // The system's photo picker only hands over the chosen photo: it needs no permission.
+  if (source === 'camera' && !(await ImagePicker.requestCameraPermissionsAsync()).granted)
+    throw new AvatarPermissionError(source);
 
   const options: ImagePicker.ImagePickerOptions = {
     mediaTypes: ['images'],

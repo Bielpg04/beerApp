@@ -23,11 +23,9 @@ export class PhotoPermissionError extends Error {
 
 /** Takes or picks a photo. EXIF is only read from the library (it suggests when the beer was drunk). */
 export async function pickPhoto(source: PhotoSource): Promise<DraftPhoto | null> {
-  const permission =
-    source === 'camera'
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) throw new PhotoPermissionError(source);
+  // The system's photo picker only hands over the chosen photo: it needs no permission.
+  if (source === 'camera' && !(await ImagePicker.requestCameraPermissionsAsync()).granted)
+    throw new PhotoPermissionError(source);
 
   const options: ImagePicker.ImagePickerOptions = {
     mediaTypes: ['images'],

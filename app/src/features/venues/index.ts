@@ -39,6 +39,6 @@ export {
   usePosition,
   type Position,
 } from './lib/location';
-export { MAP_STYLE, MapScreen, MIN_VENUE_ZOOM } from './screens/map-screen';
+export { MapScreen, MIN_VENUE_ZOOM } from './screens/map-screen';
 export { MenuUpdateScreen, type MenuUpdateScreenProps } from './screens/menu-update-screen';
 export { VenueScreen } from './screens/venue-screen';

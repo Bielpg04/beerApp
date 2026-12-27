@@ -31,7 +31,6 @@ beforeEach(() => {
   context.resize.mockReturnValue(context);
   context.renderAsync.mockResolvedValue(render);
   render.saveAsync.mockResolvedValue({ uri: 'file:///small.jpg' });
-  picker.requestMediaLibraryPermissionsAsync.mockResolvedValue({ granted: true } as never);
   picker.requestCameraPermissionsAsync.mockResolvedValue({ granted: true } as never);
   picker.launchImageLibraryAsync.mockResolvedValue({
     canceled: false,
@@ -45,6 +44,7 @@ beforeEach(() => {
 it('compresses the picked image to a 512×512 JPEG and uploads it to the user folder', async () => {
   const path = await pickAndUploadAvatar('user-1', 'library', null);
 
+  expect(picker.requestMediaLibraryPermissionsAsync).not.toHaveBeenCalled();
   expect(picker.launchImageLibraryAsync).toHaveBeenCalledWith(
     expect.objectContaining({ allowsEditing: true, aspect: [1, 1] }),
   );

@@ -5,19 +5,20 @@ import { Platform, Pressable, View } from 'react-native';
 import { useTheme } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
-import { MAP_STYLE } from '../screens/map-screen';
+import { useMapStyle } from '../lib/map-style';
 
 export type VisitedVenue = { id: string; name: string; count: number; lng: number; lat: number };
 
 /** The bars someone drank at, on a small map (native only) and as a list. */
 export function VisitedVenuesMap({ venues }: { venues: VisitedVenue[] }) {
   const { colors, radius, spacing } = useTheme();
+  const mapStyle = useMapStyle();
   const first = venues[0];
   return (
     <View style={{ gap: spacing.sm }}>
       {Platform.OS !== 'web' && first ? (
         <View style={{ height: 220, borderRadius: radius.lg, overflow: 'hidden' }}>
-          <Map style={{ flex: 1 }} mapStyle={MAP_STYLE} attribution logo={false}>
+          <Map style={{ flex: 1 }} mapStyle={mapStyle} attribution logo={false}>
             <Camera initialViewState={{ center: [first.lng, first.lat], zoom: 11 }} />
             <GeoJSONSource
               id="visited"

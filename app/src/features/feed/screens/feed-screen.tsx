@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, EmptyState } from '@/shared/ui';
+import { Button, EmptyState, underHeader } from '@/shared/ui';
 
 import { useFeed, useTaggedPosts } from '../api/feed';
 import { PostCard } from '../components/post-card';
@@ -90,6 +90,7 @@ function PostList({
     >
       {top}
       <FlatList
+        {...(safeTop ? null : underHeader)}
         testID="feed-list"
         data={posts}
         keyExtractor={(post) => post.id}

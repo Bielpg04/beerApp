@@ -10,6 +10,12 @@
     "connectionErrorHint": "Check your internet connection.",
     "retry": "Try again"
   },
+  "camera": {
+    "whyPhoto": "We need the camera to take the photo of your beer.",
+    "continue": "Continue",
+    "denied": "We don’t have permission to use the camera. You can allow it in Settings.",
+    "openSettings": "Open Settings"
+  },
   "tabs": {
     "feed": "Feed",
     "search": "Search",
@@ -24,6 +30,10 @@
       "emailLabel": "Email",
       "emailPlaceholder": "name@example.com",
       "submit": "Send me the code",
+      "passwordLabel": "Password",
+      "submitPassword": "Sign in",
+      "usePassword": "I have a password",
+      "useCode": "Sign in with a code",
       "google": "Continue with Google",
       "apple": "Continue with Apple",
       "or": "or with your email"
@@ -42,6 +52,7 @@
       "invalidCode": "The code must have 6 digits.",
       "codeExpired": "The code is wrong or has expired. Try again or request a new one.",
       "tooManyEmails": "You requested too many codes. Wait a few minutes.",
+      "wrongPassword": "The email or password is wrong.",
       "generic": "Something went wrong. Please try again."
     }
   },
@@ -77,7 +88,7 @@
       "avatar": "Profile photo",
       "takePhoto": "Take a photo",
       "chooseFromLibrary": "Choose from library",
-      "permissionDenied": "Camera or photo access is needed. You can allow it in Settings.",
+      "permissionDenied": "Camera access is needed. You can allow it in Settings.",
       "submit": "Get started"
     }
   },
@@ -114,6 +125,7 @@
     "dataTitle": "Data",
     "offLicence": "Beer data under the ODbL licence; images under CC BY-SA. © Open Food Facts contributors.",
     "obdbLicence": "Brewery data under the MIT licence.",
+    "osmLicence": "Bar and map data under the ODbL licence. © OpenStreetMap contributors.",
     "feedbackTitle": "Feedback",
     "feedbackHint": "Found a bug or have an idea? Tell us on GitHub (you need an account).",
     "feedback": "Send feedback"
@@ -157,10 +169,7 @@
       "rateLimited": "You’ve done too many lookups. Try again in a while.",
       "invalid": "This code isn’t valid. Scan it again.",
       "again": "Scan another",
-      "cameraWhy": "We need the camera to read the barcode.",
-      "allowCamera": "Allow camera",
-      "cameraDenied": "We don’t have permission to use the camera. You can allow it in Settings.",
-      "openSettings": "Open Settings"
+      "cameraWhy": "We need the camera to read the barcode."
     },
     "new": {
       "title": "Add a beer",
@@ -216,7 +225,7 @@
       "scan": "Scan the barcode",
       "recent": "Your latest",
       "noResults": "We can’t find it",
-      "noResultsHint": "Try another word or scan the barcode. Soon you’ll be able to add it yourself.",
+      "noResultsHint": "Try another word, scan the barcode or add it yourself.",
       "photoHint": "You can add a photo or carry on without one.",
       "noPhoto": "Continue without a photo",
       "serving": "How are you drinking it?",
@@ -235,7 +244,7 @@
       "removePhoto": "Remove photo",
       "continue": "Continue",
       "photoPreview": "Photo you will post",
-      "photoPermission": "Camera or photo access is needed. You can allow it in Settings.",
+      "photoPermission": "Camera access is needed. You can allow it in Settings.",
       "photoGone": "The photo you picked is no longer there. Choose another or carry on without one.",
       "discard": "Discard",
       "discardConfirm": "Discard this post?",
@@ -301,7 +310,6 @@
       "photoGuide": "Now take the photo of the beer.",
       "skipScan": "I can’t scan it",
       "shoot": "Take the photo",
-      "allowCamera": "Allow the camera",
       "error": "Couldn’t take the photo. Please try again."
     },
     "verification": {

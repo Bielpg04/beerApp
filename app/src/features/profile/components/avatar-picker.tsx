@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
@@ -22,9 +22,17 @@ export function AvatarPicker({ userId, name, path, replaces, onChange }: AvatarP
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const chosen = useRef<AvatarSource | null>(null);
 
-  const choose = async (source: AvatarSource) => {
+  const choose = (source: AvatarSource) => {
+    chosen.current = source;
     setOpen(false);
+  };
+
+  const upload = async () => {
+    const source = chosen.current;
+    chosen.current = null;
+    if (!source) return;
     setError(null);
     setBusy(true);
     try {
@@ -60,16 +68,21 @@ export function AvatarPicker({ userId, name, path, replaces, onChange }: AvatarP
           {error}
         </Text>
       ) : null}
-      <Sheet visible={open} onClose={() => setOpen(false)} title={t('onboarding.profile.avatar')}>
+      <Sheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        onClosed={() => void upload()}
+        title={t('onboarding.profile.avatar')}
+      >
         <Button
           title={t('onboarding.profile.takePhoto')}
           variant="secondary"
-          onPress={() => void choose('camera')}
+          onPress={() => choose('camera')}
         />
         <Button
           title={t('onboarding.profile.chooseFromLibrary')}
           variant="secondary"
-          onPress={() => void choose('library')}
+          onPress={() => choose('library')}
         />
       </Sheet>
     </View>

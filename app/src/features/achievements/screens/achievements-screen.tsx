@@ -2,7 +2,7 @@ import { FlatList } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, EmptyState, Text } from '@/shared/ui';
+import { Button, EmptyState, Text, underHeader } from '@/shared/ui';
 
 import { useAchievements } from '../api/achievements';
 import { AchievementTile } from '../components/achievement-tile';
@@ -26,6 +26,7 @@ export function AchievementsScreen({ userId }: { userId: string }) {
   const unlocked = list.data.filter((a) => a.unlocked_at !== null).length;
   return (
     <FlatList
+      {...underHeader}
       style={{ backgroundColor: colors.background }}
       data={list.data}
       keyExtractor={(a) => a.code}

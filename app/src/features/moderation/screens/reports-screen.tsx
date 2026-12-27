@@ -4,7 +4,7 @@ import { FlatList, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, Card, EmptyState, Sheet, Text } from '@/shared/ui';
+import { Button, Card, EmptyState, Sheet, Text, underHeader } from '@/shared/ui';
 
 import { useAmIAdmin, useOpenReports, useResolveReport, type OpenReport } from '../api/moderation';
 
@@ -28,6 +28,7 @@ export function ReportsScreen() {
   return (
     <>
       <FlatList
+        {...underHeader}
         style={{ backgroundColor: colors.background }}
         data={reports.data}
         keyExtractor={(r) => `${r.target_type}:${r.target_id}`}

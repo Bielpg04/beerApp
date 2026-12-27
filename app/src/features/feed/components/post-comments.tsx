@@ -1,9 +1,9 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { Keyboard, Pressable, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, Input, Sheet, Text } from '@/shared/ui';
+import { Button, Input, Sheet, Text, useShowEndOnFocus } from '@/shared/ui';
 
 import { useAddComment, useComments, useDeleteComment, type Comment } from '../api/comments';
 import { relativeTime } from '../lib/relative-time';
@@ -25,6 +25,7 @@ export function PostComments({
   const comments = useComments(postId);
   const add = useAddComment(postId);
   const remove = useDeleteComment(postId);
+  const showEnd = useShowEndOnFocus();
   const [text, setText] = useState('');
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
   const [deleting, setDeleting] = useState<Comment | null>(null);
@@ -46,6 +47,7 @@ export function PostComments({
         onSuccess: () => {
           setText('');
           setReplyTo(null);
+          Keyboard.dismiss();
         },
       },
     );
@@ -94,6 +96,7 @@ export function PostComments({
         placeholder={t('feed.comments.placeholder')}
         value={text}
         onChangeText={setText}
+        onFocus={showEnd}
         maxLength={MAX_LENGTH}
         multiline
       />
