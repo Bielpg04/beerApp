@@ -66,6 +66,7 @@ npm run catalog:import -- --source off --off-file dump.csv.gz   # amb un bolcat 
 CATALOG_DB_URL=<url del session pooler> npm run catalog:import -- --source all   # dev/prod
 ```
 
+- Les cerveseres surten del [fitxer que publica Open Brewery DB](https://github.com/openbrewerydb/openbrewerydb), no de la seva API: l'API rebutja (403) els servidors de GitHub.
 - Al núvol ho fa la GitHub Action **Catalog import** cada mes (o a mà amb _Run workflow_).
 - L'informe llista les cerveses que han agrupat diversos productes: revisa-les per detectar fusions errònies.
 - Conflictes (codis d'una mateixa cervesa repartits entre dues fitxes) → taula `catalog_import.conflicts`; es fusionen a mà amb `select catalog_import.merge_beers('<duplicat>', '<bona>');`.
