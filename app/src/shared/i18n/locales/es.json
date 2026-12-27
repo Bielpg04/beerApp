@@ -481,7 +481,7 @@
     "details": {
       "notFound": "Este bar no existe.",
       "beers": "La carta",
-      "friends": "Tus amigos han bebido aquí"
+      "friends": "Últimas cervezas tuyas y de amigos"
     },
     "beer": {
       "title": "Dónde la sirven"
@@ -520,7 +520,7 @@
       "beerSearch": "Busca la cerveza",
       "clearBeer": "Quitar el filtro {{name}}",
       "tap": "Grifo",
-      "friends": "Han bebido amigos"
+      "friends": "Tuyos y de amigos"
     }
   },
   "stats": {

@@ -32,6 +32,8 @@ export function Avatar({ name, uri, size }: AvatarProps) {
       style={[shape, { backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }]}
     >
       <Text
+        // The circle doesn't grow with the text size, so its letters can't either.
+        allowFontScaling={false}
         style={{
           color: colors.onPrimary,
           fontFamily: fonts.displayHeavy,

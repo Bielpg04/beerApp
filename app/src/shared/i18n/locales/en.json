@@ -481,7 +481,7 @@
     "details": {
       "notFound": "This bar doesn’t exist.",
       "beers": "The menu",
-      "friends": "Your friends drank here"
+      "friends": "Latest beers by you and friends"
     },
     "beer": {
       "title": "Where they serve it"
@@ -520,7 +520,7 @@
       "beerSearch": "Search the beer",
       "clearBeer": "Remove the {{name}} filter",
       "tap": "On tap",
-      "friends": "Friends drank here"
+      "friends": "Yours and friends’"
     }
   },
   "stats": {

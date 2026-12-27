@@ -44,7 +44,7 @@ export function NotificationsScreen() {
       ListHeaderComponent={
         <View style={{ gap: spacing.sm, marginBottom: spacing.sm }}>
           <PushPrompt />
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
             {items.some((n) => !n.read_at) ? (
               <Button
                 title={t('notifications.markAllRead')}
@@ -108,7 +108,12 @@ function NotificationRow({
       }}
     >
       {n.type === 'achievement' || !n.actor_id ? (
-        <Text style={{ fontSize: 28, lineHeight: 40, width: 40, textAlign: 'center' }}>🏆</Text>
+        <Text
+          allowFontScaling={false}
+          style={{ fontSize: 28, lineHeight: 40, width: 40, textAlign: 'center' }}
+        >
+          🏆
+        </Text>
       ) : (
         <Avatar name={actor} uri={avatarUrl(n.actor_avatar_path)} size={40} />
       )}

@@ -50,6 +50,7 @@ export function Button({
           backgroundColor: state.pressed && variant === 'primary' ? colors.primaryPressed : background,
           borderRadius: radius.full,
           paddingHorizontal: spacing.xl,
+          paddingVertical: spacing.sm,
           opacity: isDisabled ? opacity.disabled : state.pressed ? opacity.pressed : 1,
         },
         typeof style === 'function' ? style(state) : style,
@@ -59,7 +60,7 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={foreground} />
       ) : (
-        <Text variant="label" style={{ color: foreground }}>
+        <Text variant="label" style={{ color: foreground, textAlign: 'center' }}>
           {title}
         </Text>
       )}
