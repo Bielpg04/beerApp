@@ -31,3 +31,19 @@ jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(async () => undefined) })
 
 // Sentry is native; the root layout starts it only with a DSN.
 jest.mock('@sentry/react-native', () => ({ init: jest.fn(), wrap: (c: unknown) => c }));
+
+// The preset's Modal never says it has closed; the iOS one does (Sheet's onClosed waits for it).
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const React = jest.requireActual('react');
+  const { default: Preset } = jest.requireActual('@react-native/jest-preset/jest/mocks/Modal');
+  function Modal(props: { visible?: boolean; onDismiss?: () => void }) {
+    const { visible = true, onDismiss } = props;
+    const was = React.useRef(visible);
+    React.useEffect(() => {
+      if (was.current && !visible) onDismiss?.();
+      was.current = visible;
+    }, [visible, onDismiss]);
+    return React.createElement(Preset, props);
+  }
+  return { __esModule: true, default: Modal };
+});

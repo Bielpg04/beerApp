@@ -1,5 +1,14 @@
-import { useEffect, type ReactNode } from 'react';
-import { Keyboard, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useRef, type ReactNode } from 'react';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from '@/shared/i18n';
@@ -10,6 +19,11 @@ import { Text } from './text';
 export interface SheetProps {
   visible: boolean;
   onClose: () => void;
+  /**
+   * Runs once it is off the screen. Open the photo picker, the share sheet… from here: iOS can't
+   * present anything while the sheet is still closing, and the call would never come back.
+   */
+  onClosed?: () => void;
   title?: string;
   children: ReactNode;
 }
@@ -18,7 +32,7 @@ export interface SheetProps {
  * Simple bottom sheet built on Modal: slides up, closes on backdrop tap or back button, and scrolls
  * when its content doesn't fit. On iOS it covers pushed screens: close it before navigating.
  */
-export function Sheet({ visible, onClose, title, children }: SheetProps) {
+export function Sheet({ visible, onClose, onClosed, title, children }: SheetProps) {
   const { colors, radius, spacing } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -26,8 +40,16 @@ export function Sheet({ visible, onClose, title, children }: SheetProps) {
   useEffect(() => {
     if (visible) Keyboard.dismiss();
   }, [visible]);
+
+  // Only iOS tells when a modal is gone; elsewhere there is nothing to wait for.
+  const wasVisible = useRef(visible);
+  useEffect(() => {
+    if (wasVisible.current && !visible && Platform.OS !== 'ios') onClosed?.();
+    wasVisible.current = visible;
+  }, [visible, onClosed]);
+
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onDismiss={onClosed}>
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <Pressable
           testID="sheet-backdrop"

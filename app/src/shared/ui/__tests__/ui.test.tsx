@@ -61,6 +61,19 @@ describe('Sheet', () => {
     await fireEvent.press(screen.getByTestId('sheet-backdrop'));
     expect(onClose).toHaveBeenCalled();
   });
+
+  it('says when it is off the screen, only after closing', async () => {
+    const onClosed = jest.fn();
+    const sheet = (visible: boolean) => (
+      <Sheet visible={visible} onClose={jest.fn()} onClosed={onClosed}>
+        <Text>Moritz</Text>
+      </Sheet>
+    );
+    const { rerender } = await render(sheet(true));
+    expect(onClosed).not.toHaveBeenCalled();
+    await rerender(sheet(false));
+    expect(onClosed).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('keyboard', () => {
