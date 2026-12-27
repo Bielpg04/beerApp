@@ -17,7 +17,7 @@ import { myProfileKey } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
 import { QueryProvider, queryClient } from '@/shared/lib/query-client';
 import { initSentry } from '@/shared/lib/sentry';
-import { fonts, ThemeProvider } from '@/shared/theme';
+import { fonts, NavigationTheme, ThemeProvider } from '@/shared/theme';
 import { Button, EmptyState } from '@/shared/ui';
 
 initSentry();
@@ -117,7 +117,9 @@ export default function RootLayout() {
   return (
     <QueryProvider>
       <ThemeProvider>
-        <RootNavigator fontsReady={fontsReady} />
+        <NavigationTheme>
+          <RootNavigator fontsReady={fontsReady} />
+        </NavigationTheme>
       </ThemeProvider>
     </QueryProvider>
   );
