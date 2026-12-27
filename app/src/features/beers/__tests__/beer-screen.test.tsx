@@ -65,7 +65,7 @@ it('copes with a beer that only has a name and a brand', async () => {
 
 it('shows a country outside Europe by its flag and code', async () => {
   await renderWith({ ...westmalle, country: 'JP' });
-  expect(screen.getByText('🇯🇵 JP')).toBeOnTheScreen();
+  expect(screen.getByText('🇯🇵 Japó')).toBeOnTheScreen();
 });
 
 it('marks a beer I added that is pending review', async () => {

@@ -15,7 +15,7 @@ export { AuthorRow } from './components/author-row';
 export { AvatarPicker } from './components/avatar-picker';
 export { UsernameField } from './components/username-field';
 export { isOldEnough, minDrinkingAge, parseBirthdate, toIsoDate } from './lib/age';
-export { COUNTRIES, countriesSortedFor, findCountry, type Country } from './lib/countries';
+export { COUNTRIES, countriesSortedFor, countryName, findCountry, type Country } from './lib/countries';
 export {
   bioSchema,
   displayNameSchema,
