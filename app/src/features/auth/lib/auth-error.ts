@@ -17,6 +17,7 @@ export type AuthErrorKey =
   | 'auth.errors.codeExpired'
   | 'auth.errors.tooManyEmails'
   | 'auth.errors.invalidEmail'
+  | 'auth.errors.wrongPassword'
   | 'auth.errors.generic';
 
 const KEYS: Record<string, AuthErrorKey> = {
@@ -24,6 +25,7 @@ const KEYS: Record<string, AuthErrorKey> = {
   over_email_send_rate_limit: 'auth.errors.tooManyEmails',
   over_request_rate_limit: 'auth.errors.tooManyEmails',
   email_address_invalid: 'auth.errors.invalidEmail',
+  invalid_credentials: 'auth.errors.wrongPassword',
 };
 
 /** Translation key for an auth failure; unknown errors get a generic message. */

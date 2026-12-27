@@ -7,8 +7,9 @@ import {
   type CameraRef,
   type MapRef,
 } from '@maplibre/maplibre-react-native';
-import { useMemo, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, Pressable, View } from 'react-native';
+import { SafeAreaView } from 'react-native-screens/experimental';
 
 import { useBeerSearch } from '@/features/beers';
 import { useTranslation } from '@/shared/i18n';
@@ -19,8 +20,8 @@ import { Button, Card, Input, Sheet, Text } from '@/shared/ui';
 import { useSyncVenues, useVenuesInBbox, type Bounds, type MapFilters } from '../api/venues';
 import { VenueDetails } from '../components/venue-details';
 import { getPosition } from '../lib/location';
+import { MAP_FONT, useMapStyle } from '../lib/map-style';
 
-export const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 /** Barcelona, when the location is unknown. */
 const DEFAULT_CENTER: [number, number] = [2.1734, 41.3851];
 /** Below this zoom the map shows no venues (too many, and too big an area to sync). */
@@ -33,12 +34,15 @@ type PressEvt = { nativeEvent: { point: [number, number]; lngLat: [number, numbe
 export function MapScreen() {
   const { t } = useTranslation();
   const { colors, spacing } = useTheme();
+  const mapStyle = useMapStyle();
   const mapRef = useRef<MapRef>(null);
   const cameraRef = useRef<CameraRef>(null);
   const [bounds, setBounds] = useState<Bounds | null>(null);
   const [zoom, setZoom] = useState(14);
   const [selected, setSelected] = useState<string | null>(null);
   const [noLocation, setNoLocation] = useState(false);
+  // MapLibre's dot asks for the permission by itself, so it only shows once we know we have it.
+  const [showMe, setShowMe] = useState(false);
   const [filters, setFilters] = useState<MapFilters>({});
   const [beerFilter, setBeerFilter] = useState<{ id: string; name: string } | null>(null);
   const [pickingBeer, setPickingBeer] = useState(false);
@@ -89,27 +93,40 @@ export function MapScreen() {
 
   const center = async () => {
     const position = await getPosition();
-    if (!position) {
-      setNoLocation(true);
-      return;
-    }
-    setNoLocation(false);
+    setNoLocation(!position);
+    if (!position) return;
+    setShowMe(true);
     cameraRef.current?.flyTo({ center: [position.lng, position.lat], zoom: 15, duration: 600 });
   };
+
+  // Opens where I am; without a location it stays on the default place.
+  useEffect(() => {
+    let active = true;
+    void getPosition().then((position) => {
+      if (!active || !position) return;
+      setShowMe(true);
+      cameraRef.current?.flyTo({ center: [position.lng, position.lat], zoom: 15, duration: 0 });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <View style={{ flex: 1 }}>
       <Map
         ref={mapRef}
         style={{ flex: 1 }}
-        mapStyle={MAP_STYLE}
+        mapStyle={mapStyle}
         attribution
+        // Under the filters: at the bottom the button would cover it, and OSM must be credited.
+        attributionPosition={{ top: spacing.xxl * 3, right: spacing.lg }}
         logo={false}
         onRegionDidChange={onRegion as never}
         onPress={((e: PressEvt) => void onPress(e)) as never}
       >
         <Camera ref={cameraRef} initialViewState={{ center: DEFAULT_CENTER, zoom: 14 }} />
-        <UserLocation />
+        {showMe ? <UserLocation /> : null}
         <GeoJSONSource id="venues" data={shape} cluster clusterRadius={40} clusterMaxZoom={15}>
           <Layer
             id="venue-clusters"
@@ -121,7 +138,11 @@ export function MapScreen() {
             id="venue-cluster-count"
             type="symbol"
             filter={['has', 'point_count']}
-            layout={{ 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 12 }}
+            layout={{
+              'text-field': ['get', 'point_count_abbreviated'],
+              'text-size': 12,
+              'text-font': MAP_FONT,
+            }}
           />
           <Layer
             id="venue-points"
@@ -174,27 +195,26 @@ export function MapScreen() {
         />
       </View>
 
-      <View
-        style={{
-          position: 'absolute',
-          left: spacing.lg,
-          right: spacing.lg,
-          bottom: spacing.xl,
-          gap: spacing.sm,
-        }}
+      {/* iOS draws the map behind the tab bar; Android already keeps the screen above it. */}
+      <SafeAreaView
+        edges={{ bottom: Platform.OS === 'ios' }}
+        pointerEvents="box-none"
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'flex-end' }}
       >
-        {zoom < MIN_VENUE_ZOOM ? (
-          <Card>
-            <Text style={{ textAlign: 'center' }}>{t('venues.map.zoomIn')}</Text>
-          </Card>
-        ) : null}
-        {noLocation ? (
-          <Card>
-            <Text style={{ textAlign: 'center' }}>{t('venues.map.noLocation')}</Text>
-          </Card>
-        ) : null}
-        <Button title={t('venues.map.center')} variant="secondary" onPress={() => void center()} />
-      </View>
+        <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+          {zoom < MIN_VENUE_ZOOM ? (
+            <Card>
+              <Text style={{ textAlign: 'center' }}>{t('venues.map.zoomIn')}</Text>
+            </Card>
+          ) : null}
+          {noLocation ? (
+            <Card>
+              <Text style={{ textAlign: 'center' }}>{t('venues.map.noLocation')}</Text>
+            </Card>
+          ) : null}
+          <Button title={t('venues.map.center')} variant="secondary" onPress={() => void center()} />
+        </View>
+      </SafeAreaView>
 
       <BeerFilterSheet
         visible={pickingBeer}
@@ -206,7 +226,7 @@ export function MapScreen() {
       />
 
       <Sheet visible={selected !== null} onClose={() => setSelected(null)}>
-        {selected ? <VenueDetails id={selected} /> : null}
+        {selected ? <VenueDetails id={selected} onNavigate={() => setSelected(null)} /> : null}
       </Sheet>
     </View>
   );

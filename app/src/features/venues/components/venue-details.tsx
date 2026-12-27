@@ -9,7 +9,14 @@ import { useVenueDetails } from '../api/details';
 import { VenueMenu } from './venue-menu';
 
 /** A venue: what it is, where, its crowdsourced menu and my friends' recent posts there. */
-export function VenueDetails({ id }: { id: string }) {
+export function VenueDetails({
+  id,
+  onNavigate,
+}: {
+  id: string;
+  /** Runs before opening another screen (e.g. to close the sheet that shows this). */
+  onNavigate?: () => void;
+}) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const details = useVenueDetails(id);
@@ -34,7 +41,10 @@ export function VenueDetails({ id }: { id: string }) {
         <Button
           title={t('venues.menu.update')}
           variant="secondary"
-          onPress={() => router.push(`/venue/${venue.id}/update`)}
+          onPress={() => {
+            onNavigate?.();
+            router.push(`/venue/${venue.id}/update`);
+          }}
         />
       </View>
 
@@ -42,7 +52,14 @@ export function VenueDetails({ id }: { id: string }) {
         <View style={{ gap: spacing.xs }}>
           <Text variant="label">{t('venues.details.friends')}</Text>
           {venue.friendPosts.map((post) => (
-            <Pressable key={post.id} accessibilityRole="link" onPress={() => router.push(`/post/${post.id}`)}>
+            <Pressable
+              key={post.id}
+              accessibilityRole="link"
+              onPress={() => {
+                onNavigate?.();
+                router.push(`/post/${post.id}`);
+              }}
+            >
               <Text>
                 {post.authorName} <Text muted>· {post.beerName}</Text>
               </Text>

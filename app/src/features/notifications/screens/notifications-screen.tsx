@@ -5,7 +5,7 @@ import { ActivityIndicator, FlatList, Pressable, View } from 'react-native';
 import { useTranslation } from '@/shared/i18n';
 import { avatarUrl } from '@/shared/lib/avatars';
 import { useTheme } from '@/shared/theme';
-import { Avatar, Button, EmptyState, Text } from '@/shared/ui';
+import { Avatar, Button, EmptyState, Text, underHeader } from '@/shared/ui';
 
 import { useMarkNotificationsRead, useNotifications } from '../api/notifications';
 import { PushPrompt } from '../components/push-prompt';
@@ -36,6 +36,7 @@ export function NotificationsScreen() {
 
   return (
     <FlatList
+      {...underHeader}
       style={{ backgroundColor: colors.background }}
       data={items}
       keyExtractor={(n) => n.id}
@@ -43,7 +44,7 @@ export function NotificationsScreen() {
       ListHeaderComponent={
         <View style={{ gap: spacing.sm, marginBottom: spacing.sm }}>
           <PushPrompt />
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
             {items.some((n) => !n.read_at) ? (
               <Button
                 title={t('notifications.markAllRead')}
@@ -107,7 +108,12 @@ function NotificationRow({
       }}
     >
       {n.type === 'achievement' || !n.actor_id ? (
-        <Text style={{ fontSize: 28, lineHeight: 40, width: 40, textAlign: 'center' }}>🏆</Text>
+        <Text
+          allowFontScaling={false}
+          style={{ fontSize: 28, lineHeight: 40, width: 40, textAlign: 'center' }}
+        >
+          🏆
+        </Text>
       ) : (
         <Avatar name={actor} uri={avatarUrl(n.actor_avatar_path)} size={40} />
       )}

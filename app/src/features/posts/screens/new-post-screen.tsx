@@ -113,18 +113,25 @@ export function NewPostScreen({
 
   return (
     <Screen scroll>
-      <View
-        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}
-      >
-        {previous ? (
-          <Button title={t('posts.new.back')} variant="ghost" onPress={() => draft.goTo(previous)} />
-        ) : (
-          <View />
-        )}
-        {hasDraftContent(draft) ? (
-          <Button title={t('posts.new.discard')} variant="ghost" onPress={() => setConfirmDiscard(true)} />
-        ) : null}
-      </View>
+      {previous || hasDraftContent(draft) ? (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: 48,
+          }}
+        >
+          {previous ? (
+            <Button title={t('posts.new.back')} variant="ghost" onPress={() => draft.goTo(previous)} />
+          ) : (
+            <View />
+          )}
+          {hasDraftContent(draft) ? (
+            <Button title={t('posts.new.discard')} variant="ghost" onPress={() => setConfirmDiscard(true)} />
+          ) : null}
+        </View>
+      ) : null}
       <Text variant="title" accessibilityRole="header">
         {t(TITLE[draft.step])}
       </Text>

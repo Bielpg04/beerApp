@@ -6,7 +6,8 @@ export interface Country {
 }
 
 // Europe + United States (the regions BeerApp covers).
-const DATA: [code: string, ca: string, es: string, en: string][] = [
+type Row = [code: string, ca: string, es: string, en: string];
+const DATA: Row[] = [
   ['AD', 'Andorra', 'Andorra', 'Andorra'],
   ['AL', 'Albània', 'Albania', 'Albania'],
   ['AT', 'Àustria', 'Austria', 'Austria'],
@@ -53,10 +54,39 @@ const DATA: [code: string, ca: string, es: string, en: string][] = [
   ['XK', 'Kosovo', 'Kosovo', 'Kosovo'],
 ];
 
-export const COUNTRIES: Country[] = DATA.map(([code, ca, es, en]) => ({ code, name: { ca, es, en } }));
+// Beers also come from countries the app doesn't cover: only their names are needed.
+const ELSEWHERE: Row[] = [
+  ['AR', 'Argentina', 'Argentina', 'Argentina'],
+  ['AU', 'Austràlia', 'Australia', 'Australia'],
+  ['BR', 'Brasil', 'Brasil', 'Brazil'],
+  ['CA', 'Canadà', 'Canadá', 'Canada'],
+  ['CN', 'Xina', 'China', 'China'],
+  ['CU', 'Cuba', 'Cuba', 'Cuba'],
+  ['IN', 'Índia', 'India', 'India'],
+  ['JP', 'Japó', 'Japón', 'Japan'],
+  ['KR', 'Corea del Sud', 'Corea del Sur', 'South Korea'],
+  ['MA', 'Marroc', 'Marruecos', 'Morocco'],
+  ['MX', 'Mèxic', 'México', 'Mexico'],
+  ['NZ', 'Nova Zelanda', 'Nueva Zelanda', 'New Zealand'],
+  ['RU', 'Rússia', 'Rusia', 'Russia'],
+  ['TH', 'Tailàndia', 'Tailandia', 'Thailand'],
+  ['TR', 'Turquia', 'Turquía', 'Turkey'],
+  ['VN', 'Vietnam', 'Vietnam', 'Vietnam'],
+  ['ZA', 'Sud-àfrica', 'Sudáfrica', 'South Africa'],
+];
+
+const toCountry = ([code, ca, es, en]: Row): Country => ({ code, name: { ca, es, en } });
+
+/** Countries a user can live in. */
+export const COUNTRIES: Country[] = DATA.map(toCountry);
+
+const NAMES = new Map([...DATA, ...ELSEWHERE].map((row) => [row[0], toCountry(row).name]));
 
 export function countriesSortedFor(language: Language): Country[] {
   return [...COUNTRIES].sort((a, b) => a.name[language].localeCompare(b.name[language], language));
 }
 
 export const findCountry = (code: string | null | undefined) => COUNTRIES.find((c) => c.code === code);
+
+/** Name of any country, also outside COUNTRIES; the code if we don't know it. Hermes has no Intl.DisplayNames. */
+export const countryName = (code: string, language: Language): string => NAMES.get(code)?.[language] ?? code;

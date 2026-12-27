@@ -61,7 +61,6 @@ beforeEach(() => {
   mockBucket.upload.mockResolvedValue({ data: {}, error: null });
   mockBucket.remove.mockResolvedValue({ data: [], error: null });
   picker.requestCameraPermissionsAsync.mockResolvedValue({ granted: true } as never);
-  picker.requestMediaLibraryPermissionsAsync.mockResolvedValue({ granted: true } as never);
   globalThis.fetch = jest
     .fn()
     .mockResolvedValue({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) });
@@ -152,7 +151,13 @@ it('picks from the library and returns null when cancelled', async () => {
   expect(picker.launchImageLibraryAsync).toHaveBeenCalledWith(expect.objectContaining({ exif: true }));
 });
 
-it('fails clearly without permission', async () => {
+it('picks from the library without asking for access to it', async () => {
+  picker.launchImageLibraryAsync.mockResolvedValue({ canceled: true, assets: null } as never);
+  await pickPhoto('library');
+  expect(picker.requestMediaLibraryPermissionsAsync).not.toHaveBeenCalled();
+});
+
+it('fails clearly without permission for the camera', async () => {
   picker.requestCameraPermissionsAsync.mockResolvedValue({ granted: false } as never);
   await expect(pickPhoto('camera')).rejects.toBeInstanceOf(PhotoPermissionError);
   expect(picker.launchCameraAsync).not.toHaveBeenCalled();

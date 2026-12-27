@@ -13,7 +13,7 @@ type CameraProps = {
   barcodeScannerSettings?: unknown;
 };
 let mockCameraProps: CameraProps = {};
-let mockPermission: { granted: boolean; canAskAgain: boolean } | null = { granted: true, canAskAgain: true };
+let mockPermission = { status: 'granted', granted: true, canAskAgain: true };
 const mockRequestPermission = jest.fn();
 
 jest.mock('expo-camera', () => ({
@@ -38,7 +38,7 @@ beforeAll(() => i18n.changeLanguage('ca'));
 beforeEach(() => {
   jest.clearAllMocks();
   mockCameraProps = {};
-  mockPermission = { granted: true, canAskAgain: true };
+  mockPermission = { status: 'granted', granted: true, canAskAgain: true };
 });
 
 it('reads only beer barcode types', async () => {
@@ -103,19 +103,27 @@ it('scans again after a result', async () => {
   expect(router.replace).toHaveBeenCalledWith('/beer/b2');
 });
 
-it('asks for the camera when it may', async () => {
-  mockPermission = { granted: false, canAskAgain: true };
+it('asks for the camera by itself, with no button of ours before the system question', async () => {
+  mockPermission = { status: 'undetermined', granted: false, canAskAgain: true };
   await render(<ScanScreen />);
-  await fireEvent.press(screen.getByRole('button', { name: t('beers.scan.allowCamera') }));
-  expect(mockRequestPermission).toHaveBeenCalled();
+  expect(mockRequestPermission).toHaveBeenCalledTimes(1);
+  expect(screen.queryByRole('button', { name: t('camera.continue') })).toBeNull();
+});
+
+it('can ask again after a no, where the system allows it', async () => {
+  mockPermission = { status: 'denied', granted: false, canAskAgain: true };
+  await render(<ScanScreen />);
+  expect(mockRequestPermission).not.toHaveBeenCalled();
+  await fireEvent.press(screen.getByRole('button', { name: t('camera.continue') }));
+  expect(mockRequestPermission).toHaveBeenCalledTimes(1);
 });
 
 it('sends to the settings when the camera was denied for good', async () => {
-  mockPermission = { granted: false, canAskAgain: false };
+  mockPermission = { status: 'denied', granted: false, canAskAgain: false };
   const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue();
   await render(<ScanScreen />);
-  expect(screen.getByText(t('beers.scan.cameraDenied'))).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('button', { name: t('beers.scan.openSettings') }));
+  expect(screen.getByText(t('camera.denied'))).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: t('camera.openSettings') }));
   expect(openSettings).toHaveBeenCalled();
 });
 

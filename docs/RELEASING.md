@@ -10,11 +10,42 @@
 - Projecte Expo: [`@bili04/beerapp`](https://expo.dev/accounts/bili04/projects/beerapp)
 - Regió Supabase: `eu-west-1` (Irlanda), pla Free
 - Les variables `EXPO_PUBLIC_SUPABASE_URL` i `EXPO_PUBLIC_SUPABASE_KEY` (publishable) ja estan creades a cada entorn d'EAS.
-- Aplicar migracions al núvol (primer a dev, després a prod):
-  ```bash
-  supabase db push --remote=txznwvkrpiuqgbzskpdw   # dev
-  supabase db push --remote=jvikptbacskqebxkblxx   # prod
-  ```
+
+## Posar el núvol al dia
+
+El que hi ha al repositori no arriba sol als projectes de Supabase. Cal fer-ho **abans de la primera build** i cada vegada que canviïn `supabase/migrations`, `supabase/config.toml` o `supabase/functions`. Primer a dev i després a prod, canviant el `--remote`:
+
+```bash
+supabase db push --remote=txznwvkrpiuqgbzskpdw
+supabase config diff --remote=txznwvkrpiuqgbzskpdw
+supabase config push --remote=txznwvkrpiuqgbzskpdw
+supabase functions deploy --remote=txznwvkrpiuqgbzskpdw
+```
+
+- **Migracions abans que configuració.** `config push` activa la confirmació del correu, i la migració `clear_unproven_password` és la que evita que algú reservi amb una contrasenya el correu d'una altra persona.
+- **Sense `config push`, no es pot entrar a l'app:** el projecte envia codis de 8 dígits i l'app en demana 6, amb els correus per defecte en anglès.
+- **Primer l'SMTP.** Al pla gratuït, els projectes nous [no poden canviar les plantilles de correu](https://supabase.com/docs/guides/auth/auth-email-templates) sense un SMTP propi: `config push` falla sencer amb `entitlement_required`, i mentrestant s'envia el correu per defecte de Supabase, pensat per entrar amb un enllaç, i no el nostre amb el codi.
+- **Estat (27 de desembre de 2026), igual a dev i a prod:** hi ha totes les migracions, les 4 funcions i la configuració d'entrada, excepte les plantilles de correu. Quan hi hagi SMTP, només cal repetir `config push`.
+
+### Correu (SMTP), imprescindible
+
+El correu de Supabase només arriba als membres de l'organització i envia [2 missatges per hora](https://supabase.com/docs/guides/auth/auth-smtp). Amb qualsevol altra adreça, el registre falla. Cal un servei de correu (Resend, Brevo, Postmark, Amazon SES…) amb un domini verificat:
+
+1. Dashboard → Authentication → Emails → SMTP Settings: servidor, usuari, contrasenya i remitent.
+2. Authentication → Rate Limits: puja el límit de correus per hora. Posa el mateix valor a `email_sent` de `supabase/config.toml`; si no, el pròxim `config push` el torna a 2.
+3. Desactiva el seguiment d'enllaços (_link tracking_) del servei.
+
+## Compte de demostració
+
+Serveix per a la revisió d'Apple i de Google (els revisors no poden llegir el codi del correu) i per a les captures. Crea `review@beerapp.example` amb quatre amics, registres, comentaris i assoliments. Si es torna a executar, només substitueix aquests cinc usuaris.
+
+```bash
+DEMO_API_URL=<url> DEMO_SECRET_KEY=<clau secreta> DEMO_DB_URL=<connexió> DEMO_PASSWORD=<contrasenya> node scripts/demo/seed.ts
+```
+
+- S'entra amb "Tinc una contrasenya", a la pantalla d'inici.
+- `DEMO_LANGUAGE` (`ca`, `es`, `en`) tria l'idioma dels textos, i `DEMO_LAT` i `DEMO_LNG`, la zona dels bars.
+- Necessita el catàleg importat. Els bars surten dels que ja s'han carregat a la zona: obre-hi el mapa de l'app abans.
 
 ## Configuració inicial (un sol cop, ja feta)
 
@@ -102,16 +133,9 @@ psql "$DB_URL" -f backup/roles.sql -f backup/schema.sql -f backup/data.sql
 - **Android:** projecte de Firebase amb el `google-services.json` (`expo.android.googleServicesFile`) i la clau FCM v1 a EAS.
 - **A cada projecte de Supabase:**
   ```bash
-  supabase functions deploy push-dispatch --project-ref <ref>
-  supabase secrets set PUSH_WEBHOOK_SECRET=<secret> --project-ref <ref>
+  supabase secrets set PUSH_WEBHOOK_SECRET=<secret> --remote=<ref>
   ```
   Després, _Database Webhooks_: taula `notifications`, event `INSERT`, Edge Function `push-dispatch`, capçalera `x-push-secret: <secret>`.
-
-### Esborrar el compte (S12)
-
-```bash
-supabase functions deploy delete-account --project-ref <ref>
-```
 
 ### Sentry (errors)
 

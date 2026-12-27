@@ -73,4 +73,6 @@ it('lists who reacted and how, and opens their profile', async () => {
   expect(rpc).toHaveBeenCalledWith('post_reactions', { post_id: 'p1' });
   await fireEvent.press(screen.getByText('Bea'));
   expect(router.push).toHaveBeenCalledWith('/user/user-b');
+  // The sheet covers pushed screens on iOS, so it has to close.
+  expect(screen.queryByText('Bea')).toBeNull();
 });

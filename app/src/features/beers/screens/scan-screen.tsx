@@ -1,12 +1,14 @@
-import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
+import { CameraView, type BarcodeScanningResult } from 'expo-camera';
 import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useReducer, useRef } from 'react';
-import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTranslation } from '@/shared/i18n';
+import { CameraGate } from '@/shared/lib/camera-gate';
 import { useTheme } from '@/shared/theme';
-import { Button, Card, EmptyState, Text } from '@/shared/ui';
+import { Button, Card, Text } from '@/shared/ui';
 
 import { findBeerByBarcode } from '../api/find-by-barcode';
 import { initialScanState, scanReducer, type ScanState } from '../lib/scan-state';
@@ -30,7 +32,6 @@ export interface ScanScreenProps {
 
 export function ScanScreen({ onFound, onAddBeer }: ScanScreenProps = {}) {
   const { t } = useTranslation();
-  const [permission, requestPermission] = useCameraPermissions();
   const [state, dispatch] = useReducer(scanReducer, initialScanState);
   // The camera can fire again before React re-renders with the new state.
   const busy = useRef(false);
@@ -66,35 +67,23 @@ export function ScanScreen({ onFound, onAddBeer }: ScanScreenProps = {}) {
     });
   };
 
-  if (!permission) return <EmptyState emoji="📷" title={t('common.loading')} />;
-  if (!permission.granted) {
-    return permission.canAskAgain ? (
-      <EmptyState emoji="📷" title={t('beers.scan.title')} message={t('beers.scan.cameraWhy')}>
-        <Button title={t('beers.scan.allowCamera')} onPress={() => void requestPermission()} />
-        <Button title={t('common.close')} variant="ghost" onPress={() => router.back()} />
-      </EmptyState>
-    ) : (
-      <EmptyState emoji="📷" title={t('beers.scan.title')} message={t('beers.scan.cameraDenied')}>
-        <Button title={t('beers.scan.openSettings')} onPress={() => void Linking.openSettings()} />
-        <Button title={t('common.close')} variant="ghost" onPress={() => router.back()} />
-      </EmptyState>
-    );
-  }
-
   return (
-    <View style={{ flex: 1, backgroundColor: 'black' }}>
-      <CameraView
-        style={StyleSheet.absoluteFill}
-        facing="back"
-        barcodeScannerSettings={{ barcodeTypes: [...BARCODE_TYPES] }}
-        onBarcodeScanned={state.kind === 'scanning' ? onScanned : undefined}
-      />
-      <SafeAreaView style={{ flex: 1, justifyContent: 'space-between', padding: 16 }}>
-        <Button title={t('common.close')} variant="secondary" onPress={() => router.back()} />
-        <ScanFrame />
-        <ScanPanel state={state} onRetry={() => dispatch({ type: 'retry' })} onAddBeer={onAddBeer} />
-      </SafeAreaView>
-    </View>
+    <CameraGate title={t('beers.scan.title')} why={t('beers.scan.cameraWhy')} onClose={() => router.back()}>
+      <View style={{ flex: 1, backgroundColor: 'black' }}>
+        <StatusBar style="light" />
+        <CameraView
+          style={StyleSheet.absoluteFill}
+          facing="back"
+          barcodeScannerSettings={{ barcodeTypes: [...BARCODE_TYPES] }}
+          onBarcodeScanned={state.kind === 'scanning' ? onScanned : undefined}
+        />
+        <SafeAreaView style={{ flex: 1, justifyContent: 'space-between', padding: 16 }}>
+          <Button title={t('common.close')} variant="secondary" onPress={() => router.back()} />
+          <ScanFrame />
+          <ScanPanel state={state} onRetry={() => dispatch({ type: 'retry' })} onAddBeer={onAddBeer} />
+        </SafeAreaView>
+      </View>
+    </CameraGate>
   );
 }
 

@@ -12,6 +12,7 @@ import { LegalLinks, Link, ResponsibleDrinking } from '../components/notices';
 const SOURCES = [
   { name: 'Open Food Facts', url: 'https://world.openfoodfacts.org', licenceKey: 'about.offLicence' },
   { name: 'Open Brewery DB', url: 'https://www.openbrewerydb.org', licenceKey: 'about.obdbLicence' },
+  { name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', licenceKey: 'about.osmLicence' },
 ] as const;
 
 export function AboutScreen() {

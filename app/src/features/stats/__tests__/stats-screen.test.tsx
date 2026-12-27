@@ -46,6 +46,8 @@ beforeEach(() => {
         return { data: [{ key: 'total', label: 'total', drunk: 3, total: 8911 }], error: null };
       if (args.dimension === 'brewery')
         return { data: [{ key: 'br1', label: 'Damm', drunk: 2, total: 40 }], error: null };
+      if (args.dimension === 'country')
+        return { data: [{ key: 'BE', label: 'BE', drunk: 1, total: 175 }], error: null };
       return { data: [], error: null };
     }
     if (fn === 'catalog_group_beers')
@@ -73,6 +75,15 @@ it('shows the share of the catalog and opens a group', async () => {
   expect(await screen.findByText(t('stats.catalog.total', { drunk: 3, total: '8.911' }))).toBeOnTheScreen();
   await fireEvent.press(await screen.findByRole('button', { name: 'Damm, 2/40' }));
   expect(router.push).toHaveBeenCalledWith('/stats/group?user=u1&dimension=brewery&key=br1&label=Damm');
+});
+
+it('names the countries without Intl.DisplayNames, which Hermes lacks', async () => {
+  const displayNames = jest.spyOn(Intl, 'DisplayNames').mockImplementation(() => {
+    throw new TypeError('undefined is not a constructor');
+  });
+  await renderUi(<StatsScreen userId="u1" now={new Date('2026-12-05T12:00:00Z')} />);
+  expect(await screen.findByText('Bèlgica')).toBeOnTheScreen();
+  displayNames.mockRestore();
 });
 
 it('draws the calendar, streaks, tops and the usual companion', async () => {

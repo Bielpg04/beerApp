@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { countryName } from '@/features/profile';
 import type { Language } from '@/shared/i18n';
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
@@ -206,12 +207,4 @@ function CatalogGroups({ userId, dimension }: { userId: string; dimension: Exclu
       ) : null}
     </View>
   );
-}
-
-function countryName(code: string, language: Language): string {
-  try {
-    return new Intl.DisplayNames([language], { type: 'region' }).of(code) ?? code;
-  } catch {
-    return code;
-  }
 }

@@ -32,6 +32,10 @@ export function PhotoStep({ photo, busy, error, onPick, onRemove, onContinue }: 
           style={{
             aspectRatio: photo.width / photo.height,
             maxHeight: 420,
+            // A portrait photo gets narrower than the screen when the height is limited.
+            alignSelf: 'center',
+            width: '100%',
+            maxWidth: (420 * photo.width) / photo.height,
             borderRadius: radius.lg,
             backgroundColor: colors.surface,
           }}

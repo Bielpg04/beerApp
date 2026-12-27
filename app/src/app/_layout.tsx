@@ -9,6 +9,7 @@ import { myProfileKey } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
 import { QueryProvider, queryClient } from '@/shared/lib/query-client';
 import { initSentry } from '@/shared/lib/sentry';
+import { NavigationTheme } from '@/shared/theme';
 import { Button, EmptyState } from '@/shared/ui';
 
 initSentry();
@@ -26,7 +27,7 @@ function RootNavigator() {
   return (
     <>
       {state === 'ready' ? <SignedIn /> : null}
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack screenOptions={{ headerShown: false, headerBackButtonDisplayMode: 'minimal' }}>
         <Stack.Protected guard={state === 'signedOut'}>
           <Stack.Screen name="(auth)/login" />
           <Stack.Screen name="(auth)/verify" />
@@ -38,7 +39,7 @@ function RootNavigator() {
           <Stack.Screen name="onboarding/profile" />
         </Stack.Protected>
         <Stack.Protected guard={state === 'ready'}>
-          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="(tabs)" options={{ title: 'BeerApp' }} />
           <Stack.Screen name="profile-edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="about" options={{ presentation: 'modal' }} />
           <Stack.Screen name="beer/[id]" options={{ headerShown: true, title: '' }} />
@@ -91,7 +92,9 @@ function ConnectionError() {
 export default function RootLayout() {
   return (
     <QueryProvider>
-      <RootNavigator />
+      <NavigationTheme>
+        <RootNavigator />
+      </NavigationTheme>
     </QueryProvider>
   );
 }
