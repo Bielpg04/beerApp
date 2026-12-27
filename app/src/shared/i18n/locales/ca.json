@@ -10,6 +10,12 @@
     "connectionErrorHint": "Comprova la connexió a internet.",
     "retry": "Torna-ho a provar"
   },
+  "camera": {
+    "whyPhoto": "Necessitem la càmera per fer la foto de la cervesa.",
+    "continue": "Continua",
+    "denied": "No tenim permís per fer servir la càmera. El pots donar a Ajustos.",
+    "openSettings": "Obre Ajustos"
+  },
   "tabs": {
     "feed": "Feed",
     "search": "Cerca",
@@ -163,10 +169,7 @@
       "rateLimited": "Has fet massa cerques. Torna-ho a provar d’aquí a una estona.",
       "invalid": "Aquest codi no és vàlid. Torna’l a escanejar.",
       "again": "Escaneja’n una altra",
-      "cameraWhy": "Necessitem la càmera per llegir el codi de barres.",
-      "allowCamera": "Permet la càmera",
-      "cameraDenied": "No tenim permís per fer servir la càmera. El pots donar a Ajustos.",
-      "openSettings": "Obre Ajustos"
+      "cameraWhy": "Necessitem la càmera per llegir el codi de barres."
     },
     "new": {
       "title": "Afegeix una cervesa",
@@ -222,7 +225,7 @@
       "scan": "Escaneja el codi de barres",
       "recent": "Les teves últimes",
       "noResults": "No la trobem",
-      "noResultsHint": "Prova amb una altra paraula o escaneja el codi de barres. Aviat podràs afegir-la tu.",
+      "noResultsHint": "Prova amb una altra paraula, escaneja el codi de barres o afegeix-la tu.",
       "photoHint": "Pots afegir-hi una foto o continuar sense.",
       "noPhoto": "Continua sense foto",
       "serving": "Com la beus?",
@@ -307,7 +310,6 @@
       "photoGuide": "Ara fes la foto de la cervesa.",
       "skipScan": "No puc escanejar-lo",
       "shoot": "Fes la foto",
-      "allowCamera": "Permet la càmera",
       "error": "No s’ha pogut fer la foto. Torna-ho a provar."
     },
     "verification": {

@@ -10,6 +10,12 @@
     "connectionErrorHint": "Check your internet connection.",
     "retry": "Try again"
   },
+  "camera": {
+    "whyPhoto": "We need the camera to take the photo of your beer.",
+    "continue": "Continue",
+    "denied": "We don’t have permission to use the camera. You can allow it in Settings.",
+    "openSettings": "Open Settings"
+  },
   "tabs": {
     "feed": "Feed",
     "search": "Search",
@@ -163,10 +169,7 @@
       "rateLimited": "You’ve done too many lookups. Try again in a while.",
       "invalid": "This code isn’t valid. Scan it again.",
       "again": "Scan another",
-      "cameraWhy": "We need the camera to read the barcode.",
-      "allowCamera": "Allow camera",
-      "cameraDenied": "We don’t have permission to use the camera. You can allow it in Settings.",
-      "openSettings": "Open Settings"
+      "cameraWhy": "We need the camera to read the barcode."
     },
     "new": {
       "title": "Add a beer",
@@ -222,7 +225,7 @@
       "scan": "Scan the barcode",
       "recent": "Your latest",
       "noResults": "We can’t find it",
-      "noResultsHint": "Try another word or scan the barcode. Soon you’ll be able to add it yourself.",
+      "noResultsHint": "Try another word, scan the barcode or add it yourself.",
       "photoHint": "You can add a photo or carry on without one.",
       "noPhoto": "Continue without a photo",
       "serving": "How are you drinking it?",
@@ -307,7 +310,6 @@
       "photoGuide": "Now take the photo of the beer.",
       "skipScan": "I can’t scan it",
       "shoot": "Take the photo",
-      "allowCamera": "Allow the camera",
       "error": "Couldn’t take the photo. Please try again."
     },
     "verification": {
