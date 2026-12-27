@@ -80,7 +80,7 @@ it('shows the verification badge with what was checked', async () => {
     verificationLevel: 'verified',
     verification: { in_app: true, fresh: true, near_venue: true, format_evidence: true },
   });
-  await fireEvent.press(screen.getByRole('button', { name: t('posts.verification.verified') }));
+  await fireEvent.press(screen.getByRole('button', { name: t('verification.verified') }));
   expect(screen.getByText(t('posts.verification.checks.in_app_yes'))).toBeOnTheScreen();
 });
 

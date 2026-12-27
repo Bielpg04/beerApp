@@ -120,7 +120,7 @@ describe('VerificationBadge', () => {
         details={{ in_app: true, fresh: true, near_venue: false, format_evidence: true, distance_m: 420 }}
       />,
     );
-    await fireEvent.press(screen.getByRole('button', { name: t('posts.verification.partial') }));
+    await fireEvent.press(screen.getByRole('button', { name: t('verification.partial') }));
     expect(
       screen.getByText(t('posts.verification.checks.near_venue_no', { distance: 420 })),
     ).toBeOnTheScreen();

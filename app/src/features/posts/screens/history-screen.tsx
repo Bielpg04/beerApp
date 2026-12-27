@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { useTranslation } from '@/shared/i18n';
 import { useTheme } from '@/shared/theme';
-import { Button, EmptyState, Screen, Sheet, Text } from '@/shared/ui';
+import { Button, Chip, EmptyState, Screen, Sheet, Text } from '@/shared/ui';
 
 import { useMyHistory, type HistoryFilters, type HistoryItem, type Named } from '../api/history';
 import { formatConsumedAt, formatServing } from '../lib/format';
@@ -27,7 +27,7 @@ function distinct(items: Named[]): Named[] {
 /** My history: every post I logged (also off the feed), by month, with filters. */
 export function HistoryScreen({ now }: { now?: Date } = {}) {
   const { t, i18n } = useTranslation();
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const [period, setPeriod] = useState<Period>('all');
   const [filters, setFilters] = useState<Omit<HistoryFilters, 'since'>>({});
   const [picker, setPicker] = useState<Picker>(null);
@@ -54,21 +54,7 @@ export function HistoryScreen({ now }: { now?: Date } = {}) {
   };
 
   const chip = (label: string, selected: boolean, onPress: () => void, a11y?: string) => (
-    <Pressable
-      key={a11y ?? label}
-      accessibilityRole="button"
-      accessibilityLabel={a11y ?? label}
-      accessibilityState={{ selected }}
-      onPress={onPress}
-      style={{
-        paddingHorizontal: spacing.md,
-        paddingVertical: spacing.xs,
-        borderRadius: radius.full,
-        backgroundColor: selected ? colors.primary : colors.surfaceAlt,
-      }}
-    >
-      <Text variant="label">{label}</Text>
-    </Pressable>
+    <Chip key={a11y ?? label} label={label} selected={selected} onPress={onPress} accessibilityLabel={a11y} />
   );
 
   return (

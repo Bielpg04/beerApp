@@ -313,9 +313,6 @@
       "error": "No se ha podido hacer la foto. Inténtalo de nuevo."
     },
     "verification": {
-      "verified": "Verificada",
-      "partial": "Parcial",
-      "unverified": "No verificada",
       "explain": {
         "verified": "Foto hecha con la app, al momento, en el bar y con la prueba del formato.",
         "partial": "Foto hecha con la app, pero falta alguna prueba.",

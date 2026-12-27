@@ -313,9 +313,6 @@
       "error": "No s’ha pogut fer la foto. Torna-ho a provar."
     },
     "verification": {
-      "verified": "Verificada",
-      "partial": "Parcial",
-      "unverified": "No verificada",
       "explain": {
         "verified": "Foto feta amb l’app, al moment, al bar i amb la prova del format.",
         "partial": "Foto feta amb l’app, però hi falta alguna prova.",

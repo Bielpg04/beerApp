@@ -33,7 +33,7 @@ export function ChoiceChips<T extends string | number>({
               paddingHorizontal: spacing.md,
               borderRadius: radius.full,
               borderWidth: 1,
-              borderColor: selected ? colors.primary : colors.border,
+              borderColor: selected ? colors.primary : colors.borderStrong,
               backgroundColor: selected ? colors.primary : colors.surface,
             }}
           >

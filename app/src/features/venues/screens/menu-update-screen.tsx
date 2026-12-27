@@ -5,7 +5,7 @@ import { useBeerSearch, type BeerSummary } from '@/features/beers';
 import { useTranslation } from '@/shared/i18n';
 import { useDebounced } from '@/shared/lib/use-debounced';
 import { useTheme } from '@/shared/theme';
-import { Button, Card, Input, Screen, Text } from '@/shared/ui';
+import { Button, Card, Chip, Input, Screen, Text } from '@/shared/ui';
 
 import { useReportPrice, useReportVenueBeer, useVenueMenu, type Serving } from '../api/menu';
 
@@ -181,35 +181,5 @@ function AddBeer({ onAdd }: { onAdd: (beer: BeerSummary, serving: Serving) => vo
         </>
       )}
     </Card>
-  );
-}
-
-function Chip({
-  label,
-  selected,
-  onPress,
-  role = 'button',
-}: {
-  label: string;
-  selected: boolean;
-  onPress: () => void;
-  role?: 'button' | 'radio';
-}) {
-  const { colors, radius, spacing } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole={role}
-      accessibilityLabel={label}
-      accessibilityState={role === 'radio' ? { checked: selected } : { selected }}
-      onPress={onPress}
-      style={{
-        paddingHorizontal: spacing.md,
-        paddingVertical: spacing.xs,
-        borderRadius: radius.full,
-        backgroundColor: selected ? colors.primary : colors.surfaceAlt,
-      }}
-    >
-      <Text variant="label">{label}</Text>
-    </Pressable>
   );
 }

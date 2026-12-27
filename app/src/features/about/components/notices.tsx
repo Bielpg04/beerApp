@@ -13,7 +13,8 @@ export function Link({ label, url }: { label: string; url: string }) {
       accessibilityRole="link"
       accessibilityLabel={label}
       onPress={() => void openBrowserAsync(url)}
-      style={{ color: colors.primary, fontWeight: '600' }}
+      variant="label"
+      style={{ color: colors.primaryText }}
     >
       {label}
     </Text>

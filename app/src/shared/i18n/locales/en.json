@@ -313,9 +313,6 @@
       "error": "Couldn’t take the photo. Please try again."
     },
     "verification": {
-      "verified": "Verified",
-      "partial": "Partial",
-      "unverified": "Not verified",
       "explain": {
         "verified": "Photo taken with the app, right then, at the bar and with proof of the format.",
         "partial": "Photo taken with the app, but some proof is missing.",

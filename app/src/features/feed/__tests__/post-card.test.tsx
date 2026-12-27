@@ -100,7 +100,7 @@ it('shows where it was drunk and opens the venue', async () => {
 
 it('shows the verification level', async () => {
   await renderCard({ verification_level: 'partial' });
-  expect(screen.getByText(t('posts.verification.partial'))).toBeOnTheScreen();
+  expect(screen.getByText(t('verification.partial'))).toBeOnTheScreen();
 });
 
 it('counts the reactions', () => {

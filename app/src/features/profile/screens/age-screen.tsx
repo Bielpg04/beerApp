@@ -138,7 +138,10 @@ export function AgeScreen({ footer }: { footer?: ReactNode } = {}) {
             }}
             style={{ paddingVertical: spacing.md }}
           >
-            <Text style={c.code === country ? { color: colors.primary, fontWeight: '700' } : undefined}>
+            <Text
+              variant={c.code === country ? 'label' : 'body'}
+              style={c.code === country ? { color: colors.primaryText } : undefined}
+            >
               {c.name[language]}
             </Text>
           </Pressable>
