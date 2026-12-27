@@ -119,6 +119,7 @@
     "dataTitle": "Data",
     "offLicence": "Beer data under the ODbL licence; images under CC BY-SA. © Open Food Facts contributors.",
     "obdbLicence": "Brewery data under the MIT licence.",
+    "osmLicence": "Bar and map data under the ODbL licence. © OpenStreetMap contributors.",
     "feedbackTitle": "Feedback",
     "feedbackHint": "Found a bug or have an idea? Tell us on GitHub (you need an account).",
     "feedback": "Send feedback"

@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
+import { useColorScheme } from 'react-native';
 
 import { i18n } from '@/shared/i18n';
 import { supabase } from '@/shared/lib/supabase';
@@ -134,6 +135,15 @@ it('loads the venues of what I see when close enough, and fills the area from OS
   expect(supabase.functions.invoke).toHaveBeenCalledWith('venues-sync', {
     body: { west: 2.16, south: 41.37, east: 2.18, north: 41.39 },
   });
+});
+
+it('follows the light and dark mode', async () => {
+  await renderMap();
+  expect(mockMap.props.mapStyle).toMatch(/liberty$/);
+  (useColorScheme as jest.Mock).mockReturnValue('dark');
+  await renderMap();
+  expect(mockMap.props.mapStyle).toMatch(/dark$/);
+  (useColorScheme as jest.Mock).mockReturnValue('light');
 });
 
 it('asks me to zoom in when the map is too far out', async () => {

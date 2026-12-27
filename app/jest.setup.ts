@@ -1,3 +1,4 @@
+import { timeoutManager } from '@tanstack/react-query';
 import mockAsyncStorage from '@react-native-async-storage/async-storage/jest/async-storage-mock';
 import mockSafeAreaContext from 'react-native-safe-area-context/jest/mock';
 
@@ -46,4 +47,16 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     return React.createElement(Preset, props);
   }
   return { __esModule: true, default: Modal };
+});
+
+// TanStack Query keeps a 5-minute timer for every finished query and mutation; Jest would wait for it.
+const unref = <T>(timer: T): T => {
+  (timer as { unref?: () => void }).unref?.();
+  return timer;
+};
+timeoutManager.setTimeoutProvider({
+  setTimeout: (callback, delay) => unref(setTimeout(callback, delay)),
+  clearTimeout: (timer) => clearTimeout(timer),
+  setInterval: (callback, delay) => unref(setInterval(callback, delay)),
+  clearInterval: (timer) => clearInterval(timer),
 });

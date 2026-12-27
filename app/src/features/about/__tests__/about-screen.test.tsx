@@ -18,10 +18,11 @@ it('shows the app version', async () => {
   expect(screen.getByText(t('about.version', { version: '1.2.3' }))).toBeTruthy();
 });
 
-it('credits Open Food Facts and Open Brewery DB with their licences', async () => {
+it('credits every open data source with its licence', async () => {
   await render(<AboutScreen />);
   expect(screen.getByText(t('about.offLicence'))).toBeTruthy();
   expect(screen.getByText(t('about.obdbLicence'))).toBeTruthy();
+  expect(screen.getByText(t('about.osmLicence'))).toBeTruthy();
 });
 
 it('opens the sources in the browser', async () => {

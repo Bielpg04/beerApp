@@ -119,6 +119,7 @@
     "dataTitle": "Datos",
     "offLicence": "Datos de las cervezas bajo licencia ODbL; imágenes bajo CC BY-SA. © Colaboradores de Open Food Facts.",
     "obdbLicence": "Datos de las cerveceras bajo licencia MIT.",
+    "osmLicence": "Datos de los bares y del mapa bajo licencia ODbL. © Colaboradores de OpenStreetMap.",
     "feedbackTitle": "Comentarios",
     "feedbackHint": "¿Has encontrado un error o tienes una idea? Cuéntalo en GitHub (necesitas una cuenta).",
     "feedback": "Enviar comentarios"

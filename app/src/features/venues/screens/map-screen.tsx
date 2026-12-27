@@ -20,13 +20,8 @@ import { Button, Card, Input, Sheet, Text } from '@/shared/ui';
 import { useSyncVenues, useVenuesInBbox, type Bounds, type MapFilters } from '../api/venues';
 import { VenueDetails } from '../components/venue-details';
 import { getPosition } from '../lib/location';
+import { MAP_FONT, useMapStyle } from '../lib/map-style';
 
-export const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
-/**
- * MapLibre's default font is not on this tile server, and a missing font hides the whole source
- * (no venues at all, not just no label). Every text layer has to use one the style has.
- */
-export const MAP_FONT = ['Noto Sans Bold'];
 /** Barcelona, when the location is unknown. */
 const DEFAULT_CENTER: [number, number] = [2.1734, 41.3851];
 /** Below this zoom the map shows no venues (too many, and too big an area to sync). */
@@ -39,6 +34,7 @@ type PressEvt = { nativeEvent: { point: [number, number]; lngLat: [number, numbe
 export function MapScreen() {
   const { t } = useTranslation();
   const { colors, spacing } = useTheme();
+  const mapStyle = useMapStyle();
   const mapRef = useRef<MapRef>(null);
   const cameraRef = useRef<CameraRef>(null);
   const [bounds, setBounds] = useState<Bounds | null>(null);
@@ -121,7 +117,7 @@ export function MapScreen() {
       <Map
         ref={mapRef}
         style={{ flex: 1 }}
-        mapStyle={MAP_STYLE}
+        mapStyle={mapStyle}
         attribution
         // Under the filters: at the bottom the button would cover it, and OSM must be credited.
         attributionPosition={{ top: spacing.xxl * 3, right: spacing.lg }}
