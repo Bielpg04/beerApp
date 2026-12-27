@@ -49,6 +49,19 @@ describe('Avatar', () => {
   });
 });
 
+describe('large text', () => {
+  it('keeps the initials inside the avatar, and centres a button on two lines', async () => {
+    await render(
+      <>
+        <Avatar name="Núria Demo" />
+        <Button title="Escaneja el codi de barres" onPress={jest.fn()} />
+      </>,
+    );
+    expect(screen.getByText('ND').props.allowFontScaling).toBe(false);
+    expect(screen.getByText('Escaneja el codi de barres')).toHaveStyle({ textAlign: 'center' });
+  });
+});
+
 describe('Sheet', () => {
   it('renders content when visible and closes from the backdrop', async () => {
     const onClose = jest.fn();

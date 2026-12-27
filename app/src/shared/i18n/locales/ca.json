@@ -484,7 +484,7 @@
     "details": {
       "notFound": "Aquest bar no existeix.",
       "beers": "La carta",
-      "friends": "Els teus amics hi han begut"
+      "friends": "Últimes cerveses teves i d’amics"
     },
     "beer": {
       "title": "On la serveixen"
@@ -523,7 +523,7 @@
       "beerSearch": "Busca la cervesa",
       "clearBeer": "Treu el filtre {{name}}",
       "tap": "Tirador",
-      "friends": "Hi han begut amics"
+      "friends": "Teus i d’amics"
     }
   },
   "stats": {
