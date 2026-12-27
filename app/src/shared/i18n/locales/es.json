@@ -24,6 +24,10 @@
       "emailLabel": "Correo electrónico",
       "emailPlaceholder": "nombre@ejemplo.com",
       "submit": "Envíame el código",
+      "passwordLabel": "Contraseña",
+      "submitPassword": "Entrar",
+      "usePassword": "Tengo una contraseña",
+      "useCode": "Entrar con un código",
       "google": "Continuar con Google",
       "apple": "Continuar con Apple",
       "or": "o con tu correo"
@@ -42,6 +46,7 @@
       "invalidCode": "El código debe tener 6 dígitos.",
       "codeExpired": "El código es incorrecto o ha caducado. Inténtalo de nuevo o pide uno nuevo.",
       "tooManyEmails": "Has pedido demasiados códigos. Espera unos minutos.",
+      "wrongPassword": "El correo o la contraseña no son correctos.",
       "generic": "Algo ha fallado. Inténtalo de nuevo."
     }
   },

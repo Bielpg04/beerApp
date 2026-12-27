@@ -24,6 +24,10 @@
       "emailLabel": "Correu electrònic",
       "emailPlaceholder": "nom@exemple.com",
       "submit": "Envia’m el codi",
+      "passwordLabel": "Contrasenya",
+      "submitPassword": "Entra",
+      "usePassword": "Tinc una contrasenya",
+      "useCode": "Entra amb un codi",
       "google": "Continua amb Google",
       "apple": "Continua amb Apple",
       "or": "o amb el teu correu"
@@ -42,6 +46,7 @@
       "invalidCode": "El codi ha de tenir 6 dígits.",
       "codeExpired": "El codi és incorrecte o ha caducat. Torna-ho a provar o demana’n un de nou.",
       "tooManyEmails": "Has demanat massa codis. Espera uns minuts.",
+      "wrongPassword": "El correu o la contrasenya no són correctes.",
       "generic": "Alguna cosa ha fallat. Torna-ho a provar."
     }
   },

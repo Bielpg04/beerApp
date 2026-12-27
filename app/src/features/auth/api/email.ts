@@ -20,6 +20,15 @@ export async function verifyEmailCode(email: string, code: string): Promise<void
 }
 
 /**
+ * Signs in with a password. Only accounts we create by hand have one: App Review can't read the
+ * emailed code (docs/RELEASING.md).
+ */
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  const { error } = await supabase.auth.signInWithPassword({ email: normalize(email), password });
+  throwIfError(error);
+}
+
+/**
  * Ends the session on this device. Local scope removes the stored session even offline
  * (the server-side refresh token simply expires); cached data is cleared only afterwards.
  */

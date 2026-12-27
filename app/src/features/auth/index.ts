@@ -1,5 +1,5 @@
 export { isAppleAvailable, signInWithApple, type AppleOptions } from './api/apple';
-export { sendEmailCode, signOut, verifyEmailCode } from './api/email';
+export { sendEmailCode, signInWithPassword, signOut, verifyEmailCode } from './api/email';
 export { googleConfigFromEnv, isGoogleConfigured, signInWithGoogle, type GoogleConfig } from './api/google';
 export { SocialButtons, type SocialButtonsProps } from './components/social-buttons';
 export { useRouteState } from './hooks/use-route-state';
