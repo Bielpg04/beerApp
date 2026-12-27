@@ -1,6 +1,7 @@
 import { CameraView } from 'expo-camera';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -123,6 +124,7 @@ export function CaptureScreen() {
   return (
     <CameraGate title={t('posts.new.takePhoto')} why={t('camera.whyPhoto')} onClose={() => router.back()}>
       <View style={{ flex: 1, backgroundColor: '#000' }}>
+        <StatusBar style="light" />
         <CameraView
           ref={camera}
           style={{ flex: 1 }}

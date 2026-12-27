@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Keyboard } from 'react-native';
+import { Keyboard, ScrollView } from 'react-native';
 
-import { Avatar, Button, Input, Screen, Sheet, Text, initials } from '@/shared/ui';
+import { Avatar, Button, Input, Screen, Sheet, Text, initials, useShowEndOnFocus } from '@/shared/ui';
 
 describe('Button', () => {
   it('calls onPress when tapped', async () => {
@@ -99,6 +99,25 @@ describe('keyboard', () => {
       automaticallyAdjustKeyboardInsets: true,
       keyboardShouldPersistTaps: 'handled',
     });
+  });
+
+  it('shows the end of the screen, where the send button is, once the keyboard is up', async () => {
+    const scrollToEnd = jest.spyOn(ScrollView.prototype as never, 'scrollToEnd' as never);
+    function LastField() {
+      return <Input label="Comentari" onFocus={useShowEndOnFocus()} />;
+    }
+    await render(
+      <Screen scroll>
+        <LastField />
+      </Screen>,
+    );
+    listener.mockClear();
+    await fireEvent(screen.getByLabelText('Comentari'), 'focus');
+    expect(scrollToEnd).not.toHaveBeenCalled();
+    const [event, shown] = listener.mock.calls[0]!;
+    expect(event).toBe('keyboardDidShow');
+    (shown as () => void)();
+    expect(scrollToEnd).toHaveBeenCalledTimes(1);
   });
 
   it('a sheet closes the keyboard of the screen behind it, and follows its own', async () => {

@@ -1,5 +1,6 @@
 import { CameraView, type BarcodeScanningResult } from 'expo-camera';
 import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useReducer, useRef } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -69,6 +70,7 @@ export function ScanScreen({ onFound, onAddBeer }: ScanScreenProps = {}) {
   return (
     <CameraGate title={t('beers.scan.title')} why={t('beers.scan.cameraWhy')} onClose={() => router.back()}>
       <View style={{ flex: 1, backgroundColor: 'black' }}>
+        <StatusBar style="light" />
         <CameraView
           style={StyleSheet.absoluteFill}
           facing="back"

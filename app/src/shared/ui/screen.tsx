@@ -1,11 +1,13 @@
 import { HeaderHeightContext } from 'expo-router/react-navigation';
-import { useContext, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useRef, type ReactNode } from 'react';
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
   View,
+  type ScrollViewInstance,
   type ScrollViewProps,
   type ViewProps,
 } from 'react-native';
@@ -24,6 +26,23 @@ export const underHeader = {
   contentInsetAdjustmentBehavior: 'automatic',
 } satisfies Partial<ScrollViewProps>;
 
+const ScrollToEnd = createContext<() => void>(() => {});
+
+/**
+ * An onFocus for a field at the end of a scroll screen with its button below: iOS only brings the
+ * text being typed above the keyboard, and the button would stay hidden.
+ */
+export function useShowEndOnFocus(): () => void {
+  const scrollToEnd = useContext(ScrollToEnd);
+  return useCallback(() => {
+    if (Keyboard.isVisible()) return scrollToEnd();
+    const shown = Keyboard.addListener('keyboardDidShow', () => {
+      shown.remove();
+      scrollToEnd();
+    });
+  }, [scrollToEnd]);
+}
+
 export interface ScreenProps extends ViewProps {
   scroll?: boolean;
 }
@@ -36,6 +55,8 @@ export function Screen({ scroll = false, style, children, ...props }: ScreenProp
   const { spacing } = useTheme();
   const headerHeight = useContext(HeaderHeightContext) ?? 0;
   const content = { padding: spacing.lg, gap: spacing.lg };
+  const scrollView = useRef<ScrollViewInstance>(null);
+  const scrollToEnd = useCallback(() => scrollView.current?.scrollToEnd({ animated: true }), []);
 
   if (scroll)
     return (
@@ -48,6 +69,7 @@ export function Screen({ scroll = false, style, children, ...props }: ScreenProp
           style={styles.fill}
         >
           <ScrollView
+            ref={scrollView}
             automaticallyAdjustKeyboardInsets
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode={IOS ? 'interactive' : 'on-drag'}
@@ -55,7 +77,7 @@ export function Screen({ scroll = false, style, children, ...props }: ScreenProp
             contentContainerStyle={[content, style]}
             {...props}
           >
-            {children}
+            <ScrollToEnd.Provider value={scrollToEnd}>{children}</ScrollToEnd.Provider>
           </ScrollView>
         </KeyboardAvoidingView>
       </Safe>
