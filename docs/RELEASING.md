@@ -24,6 +24,8 @@ supabase functions deploy --remote=txznwvkrpiuqgbzskpdw
 
 - **Migracions abans que configuració.** `config push` activa la confirmació del correu, i la migració `clear_unproven_password` és la que evita que algú reservi amb una contrasenya el correu d'una altra persona.
 - **Sense `config push`, no es pot entrar a l'app:** el projecte envia codis de 8 dígits i l'app en demana 6, amb els correus per defecte en anglès.
+- **Primer l'SMTP.** Al pla gratuït, els projectes nous [no poden canviar les plantilles de correu](https://supabase.com/docs/guides/auth/auth-email-templates) sense un SMTP propi: `config push` falla sencer amb `entitlement_required`, i mentrestant s'envia el correu per defecte de Supabase, pensat per entrar amb un enllaç, i no el nostre amb el codi.
+- **Estat (27 de desembre de 2026), igual a dev i a prod:** hi ha totes les migracions, les 4 funcions i la configuració d'entrada, excepte les plantilles de correu. Quan hi hagi SMTP, només cal repetir `config push`.
 
 ### Correu (SMTP), imprescindible
 
