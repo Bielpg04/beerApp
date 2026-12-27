@@ -9,6 +9,7 @@ import { myProfileKey } from '@/features/profile';
 import { useTranslation } from '@/shared/i18n';
 import { QueryProvider, queryClient } from '@/shared/lib/query-client';
 import { initSentry } from '@/shared/lib/sentry';
+import { NavigationTheme } from '@/shared/theme';
 import { Button, EmptyState } from '@/shared/ui';
 
 initSentry();
@@ -91,7 +92,9 @@ function ConnectionError() {
 export default function RootLayout() {
   return (
     <QueryProvider>
-      <RootNavigator />
+      <NavigationTheme>
+        <RootNavigator />
+      </NavigationTheme>
     </QueryProvider>
   );
 }
